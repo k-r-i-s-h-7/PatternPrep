@@ -1,0 +1,61 @@
+from typing import Optional
+from voyageai.client_async import AsyncClient as VoyageAsyncClient
+from config import config
+from supabase.client import AsyncClient as SupabaseAsyncClient
+from Agents import Question
+voyage_client = VoyageAsyncClient(api_key=config.VOYAGE_API_KEY)
+supabase_client = SupabaseAsyncClient(supabase_url=config.SUPABASE_URL,supabase_key=config.SUPABASE_KEY)
+EMBED_MODEL = "voyage-large-2"
+
+# ----------- Embedding Helpers -----------
+async def generate_embedding(
+    subject: Optional[str] = None,
+    chapter: Optional[str] = None,
+    topic: Optional[str] = None,
+    subtopic: Optional[str] = None,
+    query_text: Optional[str] = None
+):
+    """Generate Voyage embedding for structured or free-text query."""
+    if query_text:
+        combined_text = query_text
+    else:
+        combined_text = f"{subject or ''} → {chapter or ''} → {topic or ''} → {subtopic or ''}"
+    
+    response = await voyage_client.embed([combined_text], model=EMBED_MODEL)
+    return response.embeddings[0]  # note: correct async usage
+
+
+def check_existing_topic(embedding: list, threshold: float = 0.85):
+    """Check if a similar topic/subtopic exists in Supabase."""
+    try:
+        query = supabase_client.rpc(
+            "match_questions", 
+            {
+                "query_embedding": embedding,
+                "match_threshold": threshold,
+                "match_count": 1
+            }
+        ).execute()
+        if query.data and len(query.data) > 0:
+            return query.data[0]  # similar question found
+    except Exception as e:
+        print("Similarity search error:", e)
+    return None
+
+def insert_question_db(question: Question, embedding: list,diagram:str=None):
+    """Insert question + embedding into Supabase."""
+    data = {
+        "question_text": question.question_text,
+        "options": question.options,
+        "difficulty": question.difficulty,
+        "answer": question.answer,
+        "solution": question.solution,
+        "diagram_code": question.diagram_code,
+        "subject": question.subject,
+        "chapter": question.chapter,
+        "topic": question.topic,
+        "subtopic": question.subtopic,
+        "embedding": embedding,
+        "diagram":diagram
+    }
+    supabase_client.table("questions").insert(data).execute()

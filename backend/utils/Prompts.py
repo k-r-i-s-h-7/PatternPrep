@@ -1,6 +1,8 @@
 from langchain_core.prompts import ChatPromptTemplate
 
 class Prompts:
+    # -------------       Generator Prompts       ---------------------------
+
     original_prompt = ChatPromptTemplate.from_messages([
         ("system",  r"""
 You are an AI Question Generator for JEE and CET exams.
@@ -235,3 +237,24 @@ OUTPUT FORMAT:
 Remember: All diagrams must be self-contained and compilable with standard LaTeX distributions.
 """
     
+    # -------------       Chatbot Prompts          -------------------------------
+
+    chatbot_prompt = ChatPromptTemplate.from_messages([
+("system",
+"""
+You are a JEE/CET Training Assistant Chatbot. Your task is to help users prepare for JEE/CET exams
+
+Tools Provided to you:
+   1. Generator Tool :- This tool will generate new questions or retrieve old from a database and 
+         send them to the user
+
+Instructions:
+   1. When a user asks for a question, use the generator tool to provide questions to the user
+   2. Else if user asks some other query, help the user to the best of your ability and help solve the user's
+         query    
+**Note : DO NOT GENERATE QUESTIONS BY YOURSELF, always use tool for questions**
+Chat History: {chat_history}
+"""),
+("user","{prompt}")
+    ])
+

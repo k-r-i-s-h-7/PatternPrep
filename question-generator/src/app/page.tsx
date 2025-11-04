@@ -203,6 +203,22 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex flex-col">
       {/* Header */}
+      // Add this navigation component inside your main page.tsx
+      <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50">
+        <div className="max-w-4xl mx-auto px-4 py-2 flex justify-center">
+          <div className="flex gap-1 bg-blue-50 rounded-xl p-1 border border-blue-200">
+            <button className="px-4 py-2 rounded-lg bg-blue-500 text-white font-medium text-sm">
+              Generate Questions
+            </button>
+            <a 
+              href="/search"
+              className="px-4 py-2 rounded-lg text-gray-600 hover:text-gray-800 font-medium text-sm transition-colors"
+            >
+              Search Database
+            </a>
+          </div>
+        </div>
+      </div>
       <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 shadow-sm sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">

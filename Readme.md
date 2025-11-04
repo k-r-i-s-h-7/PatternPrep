@@ -19,7 +19,6 @@ This project is an **AI-powered JEE & CET question generator** for Physics, Chem
 ## ⚙️ Features
 
 1. **AI Question Generation**
-
    * Physics, Chemistry, Mathematics support.
    * Step-by-step solutions formatted in LaTeX.
    * Diagrams automatically generated and compiled into images.
@@ -144,23 +143,24 @@ ADD COLUMN diagram_image TEXT;
 * [x] Supabase integration with embedding storage.
 * [x] LaTeX compilation to base64 PNG diagrams.
 * [x] Similarity check before adding new questions.
-* [ ] Include diagrams in REST API responses.
 * [ ] Error handling & logging improvements.
 * [ ] Frontend interface for visualization (React/Next.js).
+* [ ] Convert database system to use Supabase storage instead for images
+* [ ] Multi agent pipeline for dynamic question generation and creation
 
 ---
 
 ## 🔮 Next Tasks
 
-* Implement **question categorization** by subject, chapter, and difficulty for easier filtering.
-* Add **question versioning** to track changes and updates.
-* Optimize **VoyageAI embedding usage** for batch operations.
-* Enhance **diagram compilation** to support multi-page diagrams.
-* Create **admin panel** to review and approve generated questions.
-* See bottlenecks, Try to get ⬆️ Accuracy and ⬆️ speed
-* Diagram inside database
-* Question paper generation - test ui and system
-* User progress
+* Implement **question categorization** by subject, chapter, and difficulty for easier filtering. 
+* Add **question versioning** to track changes and updates. 
+* Optimize **VoyageAI embedding usage** for batch operations. 
+* Enhance **diagram compilation** to support multi-page diagrams. 
+* Create **admin panel** to review and approve generated questions. 
+* See bottlenecks, Try to get ⬆️ Accuracy and ⬆️ speed. 
+* Diagram inside database. 
+* Question paper generation - test ui and system. 
+* User progress 
 
 ---
 
