@@ -1,3 +1,4 @@
+# /Agents/Graph.py
 # from IPython.display import Image,display
 from langchain_core.messages import AIMessageChunk,message_chunk_to_message
 from Agents import generate_questions as question_generator
@@ -10,17 +11,21 @@ from langchain_groq import ChatGroq
 from utils import Prompts
 from langgraph.graph.message import add_messages
 from langgraph.graph import StateGraph,START,END
-
+import uuid
 from langchain_core.tools import tool
+from models import Question
 
 logging = get_logger(__name__)
+
 # from app
-# === Define State ===
+# === Define State ===  
+
 class State(TypedDict):
     input: str
     messages: Annotated[List, add_messages]
     chat_history: list
     websocket:WebSocket
+    final_msg:str
 
 
 # === Define Tool ===
@@ -43,10 +48,12 @@ class Agents:
         self.Generator_prompt = Prompts.original_prompt
         self.Chatbot_prompt = Prompts.chatbot_prompt
         self.chatbot = self.Chatbot_prompt | self.model.bind_tools([get_questions])
+        self.generator = self.Generator_prompt | self.model2.with_structured_output(Question)
 
 
     async def chatbot_node(self, state: State):
         """Chatbot node logic (can use the prompt and model)"""
+        id = uuid.uuid4()
         input_msg = state["input"]
         chat_history = state["chat_history"]
         websocket = state["websocket"]
@@ -54,6 +61,7 @@ class Agents:
         content_tokens = []
         chunks = AIMessageChunk("")
         async for chunk in self.chatbot.astream({
+            ""
             "prompt":input_msg,
             "chat_history":chat_history
         }):
@@ -64,23 +72,40 @@ class Agents:
                     finish_reason = chunk.response_metadata.get("finish_reason")
 
                 # await asyncio.sleep(0)
-                await websocket.send_json({
+                send = {
+                    "type": "chat",
+                    "id":str(id),
                     "content": chunk.content,
-                    "finish": "yes" if finish_reason=="STOP" else "no"
+                    "finish": "yes" if (finish_reason=="stop" or finish_reason=="STOP") else "no"
+                }
+                logging.info(f"The sent response is : {send}")
+                await websocket.send_json({
+                    "type": "chat",
+                    "id":str(id),
+                    "content": chunk.content,
+                    "finish": "yes" if (finish_reason=="stop" or finish_reason=="STOP") else "no"
                 })
+                logging.info(f"Content sent in websocket : {chunk.content}")
         final_msg = message_chunk_to_message(chunks)
         logging.info(f"Final message is : {final_msg.content}")
-        return {"messages": final_msg}
+        return {"messages": final_msg, "final_msg":final_msg}
 
     async def generate_questions(self,state:State):
+        logging.info("Entered generator node: ")
         message:AIMessage = state["messages"][-1]
         websocket = state["websocket"]
         tool_call = message.tool_calls[0]
         name = tool_call["name"]
         args = tool_call["args"]
         topic = args["topic"]
-        question = await question_generator(websocket,self.chatbot,topic)
-        return question
+        type = args["type"]
+        if type == "PYQ":
+            pass
+        else:
+            question = await question_generator(websocket,self.generator,topic)
+            logging.info(f"The question generated is : {question}")
+
+        return {"final_msg":str(question)}
 
     async def router(self, state: State):
         """Decide next step based on message tool calls."""

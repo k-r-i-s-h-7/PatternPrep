@@ -1,8 +1,9 @@
+# /database/Embeddings.py
 from typing import Optional
 from voyageai.client_async import AsyncClient as VoyageAsyncClient
 from config import config, get_logger
 from supabase.client import AsyncClient as SupabaseAsyncClient
-from Agents import Question
+from models import Question
 voyage_client = VoyageAsyncClient(api_key=config.VOYAGE_API_KEY)
 supabase_client = SupabaseAsyncClient(supabase_url=config.SUPABASE_URL,supabase_key=config.SUPABASE_KEY)
 EMBED_MODEL = "voyage-large-2"
@@ -30,10 +31,10 @@ async def generate_embedding(
         logging.error(f"Error generating embeddings : {e}",exc_info=True)
 
 
-def check_existing_topic(embedding: list, threshold: float = 0.85):
+async def check_existing_topic(embedding: list, threshold: float = 0.85):
     """Check if a similar topic/subtopic exists in Supabase."""
     try:
-        query = supabase_client.rpc(
+        query = await supabase_client.rpc(
             "match_questions", 
             {
                 "query_embedding": embedding,
@@ -47,7 +48,7 @@ def check_existing_topic(embedding: list, threshold: float = 0.85):
         logging.error(f"Similarity search error: {e}")
     return None
 
-def insert_question_db(question: Question, embedding: list,diagram:str=None):
+async def insert_question_db(question: Question, embedding: list,diagram:str=None):
     """Insert question + embedding into Supabase."""
     try:
         data = {
@@ -64,6 +65,6 @@ def insert_question_db(question: Question, embedding: list,diagram:str=None):
             "embedding": embedding,
             "diagram":diagram
         }
-        supabase_client.table("questions").insert(data).execute()
+        await supabase_client.table("questions").insert(data).execute()
     except Exception as e:
         logging.error(f"Error inserting question : {e}",exc_info=True)

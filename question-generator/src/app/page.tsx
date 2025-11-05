@@ -15,12 +15,13 @@ interface Question {
 
 interface Message {
   id: string;
-  type: "user" | "question" | "feedback";
+  type: "user" | "question" | "feedback" | "chat";
   content: Question | string;
   showSolution?: boolean;
   userAnswer?: string;
   isCorrect?: boolean;
   timeSpent?: number;
+  isComplete?: boolean;
 }
 
 export default function Home() {
@@ -28,12 +29,14 @@ export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [status, setStatus] = useState("Disconnected");
   const [isLoading, setIsLoading] = useState(false);
+  const [loadingType, setLoadingType] = useState<"question" | "chat" | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [timer, setTimer] = useState(0);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const ws = useRef<WebSocket | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const streamingMessageIdRef = useRef<string | null>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -67,32 +70,85 @@ export default function Home() {
       setStatus("Error ⚠️");
     };
 
-    socket.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        if (data.question_text) {
-          setMessages((prev) => [
+    // In the socket.onmessage handler, modify the chat message logic:
+
+socket.onmessage = (event) => {
+  try {
+    const data = JSON.parse(event.data);
+    
+    if (data.type === "question") {
+      setMessages((prev) => [
             ...prev,
             {
               id: Date.now().toString(),
               type: "question",
               content: data,
               showSolution: false,
+              isComplete: true,
             },
           ]);
           setStatus("Question received 🎯");
           setIsLoading(false);
+          setLoadingType(null);
           setSelectedOption(null);
           setTimer(0);
           setIsTimerRunning(true);
-        } else {
-          setStatus(event.data);
-        }
-      } catch {
-        setStatus(event.data);
-        setIsLoading(false);
+          streamingMessageIdRef.current = null;
+    } else if (data.type === "chat") {
+      const messageId = data.id || streamingMessageIdRef.current || Date.now().toString();
+      const isFinished = data.finish === "yes" || data.finsih === "stop";
+      
+      // Set streaming reference on first chunk
+      if (!streamingMessageIdRef.current) {
+        streamingMessageIdRef.current = messageId;
       }
-    };
+      
+      setMessages((prev) => {
+        const existingIdx = prev.findIndex(
+          (msg) => msg.id === messageId && msg.type === "chat"
+        );
+        
+        if (existingIdx >= 0) {
+          // Update existing streaming message with concatenated content
+          const updated = [...prev];
+          updated[existingIdx] = {
+            ...updated[existingIdx],
+            content: (updated[existingIdx].content as string) + data.content,
+            isComplete: isFinished,
+          };
+          return updated;
+        } else {
+          // Create new chat message
+          return [
+            ...prev,
+            {
+              id: messageId,
+              type: "chat",
+              content: data.content || "",
+              isComplete: isFinished,
+            },
+          ];
+        }
+      });
+
+      // Update loading state
+      if (isFinished) {
+        setIsLoading(false);
+        setLoadingType(null);
+        streamingMessageIdRef.current = null;
+      } else {
+        setIsLoading(true);
+        setLoadingType("chat");
+        setStatus("Receiving response...");
+      }
+    }
+  } catch (err) {
+    console.error("Error parsing message:", err);
+    setStatus(event.data);
+    setIsLoading(false);
+    setLoadingType(null);
+  }
+};
 
     ws.current = socket;
     return () => socket.close();
@@ -112,6 +168,7 @@ export default function Home() {
       setTopic("");
       setStatus("Generating question...");
       setIsLoading(true);
+      setLoadingType("question");
       ws.current.send(topic);
     } else {
       alert("WebSocket is not connected");
@@ -119,7 +176,7 @@ export default function Home() {
   };
 
   const handleAnswer = (question: Question, option: string, optionIndex: number) => {
-    if (selectedOption) return; // Prevent multiple answers
+    if (selectedOption) return;
     
     setIsTimerRunning(false);
     const isCorrect = option === question.answer;
@@ -127,7 +184,6 @@ export default function Home() {
     
     setSelectedOption(optionLetter);
     
-    // Add feedback message
     setMessages((prev) => [
       ...prev,
       {
@@ -137,10 +193,10 @@ export default function Home() {
         userAnswer: optionLetter,
         isCorrect,
         timeSpent: timer,
+        isComplete: true,
       },
     ]);
 
-    // Auto-show solution after 1.5 seconds if wrong
     if (!isCorrect) {
       setTimeout(() => {
         setMessages((prev) =>
@@ -160,27 +216,36 @@ export default function Home() {
     );
   };
 
-  const renderWithLatex = (text: string) => {
-    if (!text) return null;
+  const renderWithLatex = (text: any) => {
+  // Handle non-string inputs
+  if (typeof text !== 'string') {
+    if (text === null || text === undefined) {
+      return null;
+    }
+    // Convert other types to string
+    text = String(text);
+  }
+  text = String(text)
+  if (!text.trim()) return null;
 
-    const blockParts = text.split(/(\$\$[^$]+\$\$)/g);
+  const blockParts = text.split(/(\$\$[^$]+\$\$)/g);
 
-    return blockParts.map((block, i) => {
-      if (block.startsWith("$$") && block.endsWith("$$")) {
-        const math = block.slice(2, -2);
-        return <BlockMath key={i} math={math} />;
+  return blockParts.map((block:String, i:number) => {
+    if (block.startsWith("$$") && block.endsWith("$$")) {
+      const math = block.slice(2, -2);
+      return <BlockMath key={i} math={math} />;
+    }
+
+    const inlineParts = block.split(/(\$[^$]+\$)/g);
+    return inlineParts.map((part, j) => {
+      if (part.startsWith("$") && part.endsWith("$")) {
+        const math = part.slice(1, -1);
+        return <InlineMath key={`${i}-${j}`} math={math} />;
       }
-
-      const inlineParts = block.split(/(\$[^$]+\$)/g);
-      return inlineParts.map((part, j) => {
-        if (part.startsWith("$") && part.endsWith("$")) {
-          const math = part.slice(1, -1);
-          return <InlineMath key={`${i}-${j}`} math={math} />;
-        }
-        return <span key={`${i}-${j}`}>{part}</span>;
-      });
+      return <span key={`${i}-${j}`}>{part}</span>;
     });
-  };
+  });
+};
 
   const getDifficultyColor = (difficulty: number) => {
     if (difficulty <= 3) return "bg-green-100 text-green-800 border-green-200";
@@ -201,9 +266,8 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex flex-col">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 flex flex-col">
       {/* Header */}
-      // Add this navigation component inside your main page.tsx
       <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50">
         <div className="max-w-4xl mx-auto px-4 py-2 flex justify-center">
           <div className="flex gap-1 bg-blue-50 rounded-xl p-1 border border-blue-200">
@@ -219,14 +283,15 @@ export default function Home() {
           </div>
         </div>
       </div>
+      
       <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 shadow-sm sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+            <div className="w-12 h-12 bg-linear-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
               <Brain className="w-7 h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <h1 className="text-2xl font-bold bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
                 Quantum Quiz
               </h1>
               <p className="text-xs text-gray-500 flex items-center gap-1">
@@ -259,7 +324,7 @@ export default function Home() {
         {messages.length === 0 ? (
           <div className="h-full flex items-center justify-center py-12">
             <div className="text-center max-w-md">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-100 to-indigo-200 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <div className="w-20 h-20 bg-linear-to-br from-blue-100 to-indigo-200 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
                 <Sparkles className="w-10 h-10 text-blue-600" />
               </div>
               <h2 className="text-3xl font-bold text-gray-800 mb-3">
@@ -284,8 +349,26 @@ export default function Home() {
                 }`}
               >
                 {msg.type === "user" ? (
-                  <div className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-2xl rounded-tr-sm px-5 py-3 max-w-xs lg:max-w-md shadow-lg transform hover:scale-105 transition-transform duration-200">
-                    <p className="text-sm font-medium">{msg.content}</p>
+                  <div className="bg-linear-to-br from-blue-500 to-indigo-600 text-white rounded-2xl rounded-tr-sm px-5 py-3 max-w-xs lg:max-w-md shadow-lg transform hover:scale-105 transition-transform duration-200">
+                    <p className="text-sm font-medium">{typeof msg.content === 'string' ? msg.content : ''}</p>
+                  </div>
+                ) : msg.type === "chat" ? (
+                  <div className="bg-white rounded-2xl rounded-tl-sm shadow-xl p-6 max-w-2xl border border-blue-100/50 hover:border-blue-200 transition-all duration-300">
+                    <div className="flex items-start gap-3 mb-3">
+                      <Brain className="w-5 h-5 text-indigo-600 shrink-0 mt-1" />
+                      <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-100 px-3 py-1 rounded-full">
+                        Assistant Response
+                      </span>
+                    </div>
+                    <div className="text-gray-800 leading-relaxed">
+                      {renderWithLatex(msg.content as string)}
+                    </div>
+                    {!msg.isComplete && (
+                      <div className="mt-4 flex items-center gap-2">
+                        <div className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></div>
+                        <span className="text-xs text-gray-500">Still receiving response...</span>
+                      </div>
+                    )}
                   </div>
                 ) : msg.type === "feedback" ? (
                   <div className={`flex items-center gap-3 px-6 py-4 rounded-2xl border-2 shadow-lg transform transition-all duration-300 ${
@@ -294,9 +377,9 @@ export default function Home() {
                       : "bg-red-50 border-red-300 text-red-800"
                   }`}>
                     {msg.isCorrect ? (
-                      <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0" />
+                      <CheckCircle className="w-6 h-6 text-green-500 shrink-0" />
                     ) : (
-                      <XCircle className="w-6 h-6 text-red-500 flex-shrink-0" />
+                      <XCircle className="w-6 h-6 text-red-500 shrink-0" />
                     )}
                     <div>
                       <p className="font-semibold">
@@ -381,7 +464,7 @@ export default function Home() {
                                       : "bg-white border-blue-200 hover:border-blue-400 hover:bg-blue-50/50"
                                   } disabled:cursor-default disabled:transform-none disabled:hover:scale-100`}
                                 >
-                                  <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold border-2 ${
+                                  <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold border-2 ${
                                     isSelected
                                       ? showCorrect
                                         ? "bg-green-500 text-white border-green-500"
@@ -404,7 +487,7 @@ export default function Home() {
                                     {renderWithLatex(opt)}
                                   </span>
                                   {showCorrect && (
-                                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-1" />
+                                    <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-1" />
                                   )}
                                   {showIncorrect && (
                                     <XCircle className="w-5 h-5 text-red-500 shrink-0 mt-1" />
@@ -422,8 +505,8 @@ export default function Home() {
                           onClick={() => toggleSolution(msg.id)}
                           className={`w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-[1.02] ${
                             msg.showSolution
-                              ? "bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg shadow-green-200"
-                              : "bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-300"
+                              ? "bg-linear-to-br from-green-500 to-emerald-600 text-white shadow-lg shadow-green-200"
+                              : "bg-linear-to-br from-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-300"
                           }`}
                         >
                           {msg.showSolution ? (
@@ -441,7 +524,7 @@ export default function Home() {
 
                         {msg.showSolution && (
                           <div className="mt-5 space-y-5 animate-fadeIn">
-                            <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-5">
+                            <div className="bg-linear-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-5">
                               <div className="flex items-center gap-3 mb-3">
                                 <CheckCircle className="w-6 h-6 text-green-500" />
                                 <span className="font-bold text-green-800 text-lg">
@@ -455,7 +538,7 @@ export default function Home() {
                                 <Lightbulb className="w-4 h-4" />
                                 Step-by-Step Solution
                               </h3>
-                              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl border-2 border-blue-200 text-gray-800 leading-relaxed space-y-3">
+                              <div className="bg-linear-to-br from-blue-50 to-indigo-50 p-5 rounded-xl border-2 border-blue-200 text-gray-800 leading-relaxed space-y-3">
                                 {renderWithLatex(
                                   (msg.content as Question).solution
                                 )}
@@ -494,7 +577,7 @@ export default function Home() {
                       <div className="w-2 h-6 bg-blue-400 rounded-full animate-wave" style={{ animationDelay: '600ms' }}></div>
                     </div>
                     <div className="text-gray-600 font-medium">
-                      Crafting your question...
+                      {loadingType === "question" ? "Crafting your question..." : "Getting response..."}
                     </div>
                   </div>
                 </div>
@@ -520,7 +603,7 @@ export default function Home() {
             <button
               onClick={sendPrompt}
               disabled={isLoading || !topic.trim()}
-              className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 disabled:from-gray-400 disabled:to-gray-500 text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 disabled:hover:scale-100 disabled:cursor-not-allowed text-lg"
+              className="bg-linear-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 disabled:from-gray-400 disabled:to-gray-500 text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 disabled:hover:scale-100 disabled:cursor-not-allowed text-lg"
             >
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

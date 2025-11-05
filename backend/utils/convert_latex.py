@@ -30,6 +30,7 @@ async def compile_latex_to_png(latex_code: str) -> str:
             page = doc.load_page(0)
             pix = page.get_pixmap(dpi=300)
             pix.save(png_path)
+            doc.close()
 
             # Encode PNG to base64
             with open(png_path, "rb") as img_file:
