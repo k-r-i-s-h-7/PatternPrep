@@ -49,12 +49,17 @@ chain = Prompts.original_prompt | llm_out
 @app.websocket("/ws/question")
 async def question_websocket(websocket: WebSocket):
     await websocket.accept()
-    
+    chat_history = []
     while True:
         user_prompt = await websocket.receive_text()
-        graph.get_response()
+        graph = Agents()
+        graph.build_graph()
+        response = await graph.get_response(input=user_prompt,chat_history=chat_history,messages=[],websocket=websocket)
+        chat_history.append(("user",user_prompt))
+        chat_history.append(("chatbot",response))
 
-        
+
+
 
 
 # ----------- REST Endpoint to Get Questions -----------

@@ -3,14 +3,15 @@ from fastapi import WebSocket,WebSocketDisconnect
 
 from database import generate_embedding,check_existing_topic,insert_question_db
 from utils import compile_latex_to_png
-
-
+from config import get_logger
+logging  = get_logger(__name__)
 async def generate_questions(websocket, chain,topic):
     try:
 
             try:
                
                 res = await chain.ainvoke({"prompt": topic})
+                logging.info("Response retrieved successfully")
                 embedding = await generate_embedding(res.subject, res.chapter, res.topic, res.subtopic)
                 existing = check_existing_topic(embedding)
                 if existing:

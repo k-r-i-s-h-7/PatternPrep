@@ -139,15 +139,12 @@ ADD COLUMN diagram_image TEXT;
 
 ## 🏗️ Current Tasks
 
-* [x] WebSocket interface for real-time question generation.
-* [x] Supabase integration with embedding storage.
-* [x] LaTeX compilation to base64 PNG diagrams.
-* [x] Similarity check before adding new questions.
-* [ ] Error handling & logging improvements.
-* [ ] Frontend interface for visualization (React/Next.js).
 * [ ] Convert database system to use Supabase storage instead for images
-* [ ] Multi agent pipeline for dynamic question generation and creation
-
+* [ ] Chatbot system design:
+    - Redis
+    - Supabase Database
+    - Authentication setup
+    - 
 ---
 
 ## 🔮 Next Tasks

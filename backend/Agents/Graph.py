@@ -4,16 +4,17 @@ from Agents import generate_questions as question_generator
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from typing import List, Optional,TypedDict, Annotated
 from langchain_google_genai import ChatGoogleGenerativeAI
-from config import config
+from config import config, get_logger
 from langchain_core.messages import AIMessage
 from langchain_groq import ChatGroq
-from backend.utils import Prompts
+from utils import Prompts
 from langgraph.graph.message import add_messages
 from langgraph.graph import StateGraph,START,END
 
 from langchain_core.tools import tool
+
+logging = get_logger(__name__)
 # from app
-    
 # === Define State ===
 class State(TypedDict):
     input: str
@@ -48,7 +49,8 @@ class Agents:
         """Chatbot node logic (can use the prompt and model)"""
         input_msg = state["input"]
         chat_history = state["chat_history"]
-        print(f"Input in _llm_response is:{input_msg}")
+        websocket = state["websocket"]
+        logging.info(f"Input in _llm_response is:{input_msg}")
         content_tokens = []
         chunks = AIMessageChunk("")
         async for chunk in self.chatbot.astream({
@@ -62,12 +64,12 @@ class Agents:
                     finish_reason = chunk.response_metadata.get("finish_reason")
 
                 # await asyncio.sleep(0)
-                await self.websocket.send_json({
+                await websocket.send_json({
                     "content": chunk.content,
                     "finish": "yes" if finish_reason=="STOP" else "no"
                 })
         final_msg = message_chunk_to_message(chunks)
-        print(final_msg)
+        logging.info(f"Final message is : {final_msg.content}")
         return {"messages": final_msg}
 
     async def generate_questions(self,state:State):
@@ -104,13 +106,14 @@ class Agents:
 
         # Compile the graph
         self.app = graph.compile()
+        logging.info("Graph compiled successfully")
 
         # Display the LangGraph structure as Mermaid PNG
         # display(Image(data=app.get_graph().draw_mermaid_png()))
 
         return self.app
     async def get_response(self, input:str,chat_history:List,messages:dict,websocket:WebSocket):
-        res = self.app.ainvoke({
+        res = await self.app.ainvoke({
             "input":input,
             "chat_history":chat_history,
             "messages":messages,
@@ -119,5 +122,5 @@ class Agents:
         return res
 
 
-graph = Agents
-graph = Agents.build_graph()
+graph = Agents()
+graph.build_graph()
