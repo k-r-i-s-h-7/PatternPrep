@@ -1700,3 +1700,5 @@ This corresponds to the second option provided in the question. The diagram you 
 [32m[92mINFO[0m: app - The chat histroy is : [('user', 'Hello'), ('chatbot', AIMessage(content="Hello! I'm your JEE/CET Training Assistant. How can I help you prepare for your exams today? Do you need some practice questions, or something else?\n", additional_kwargs={}, response_metadata={'safety_ratings': [], 'grounding_metadata': {}, 'model_provider': 'google_genai', 'finish_reason': 'STOP', 'model_name': 'gemini-2.5-flash'}, id='lc_run--6b86e4a7-22f3-4258-ab4b-c258c775a0dd', usage_metadata={'input_tokens': 235, 'output_tokens': 34, 'total_tokens': 269, 'input_token_details': {'cache_read': 0}}))] - 2025-11-05 20:47:38,401[0m
 [32m[92mINFO[0m: Agents.Graph - Graph compiled successfully - 2025-11-05 21:08:03,259[0m
 [32m[92mINFO[0m: Agents.Graph - Graph compiled successfully - 2025-11-05 21:08:04,354[0m
+[32m[92mINFO[0m: Agents.Graph - Graph compiled successfully - 2025-11-05 21:08:31,821[0m
+[32m[92mINFO[0m: Agents.Graph - Graph compiled successfully - 2025-11-05 21:08:34,810[0m

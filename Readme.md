@@ -139,12 +139,19 @@ ADD COLUMN diagram_image TEXT;
 
 ## 🏗️ Current Tasks
 
-* [ ] Convert database system to use Supabase storage instead for images
 * [ ] Chatbot system design:
     - Redis
     - Supabase Database
     - Authentication setup
-    - 
+* [ ] Chat history linked to user 
+* [ ] User dashboard
+* [ ] Frontend rendering
+* [ ] Data ingestion
+* [ ] Frontend polishing
+* [ ] Pattern analysis
+
+<!-- * [ ] Rate limiting -->
+
 ---
 
 ## 🔮 Next Tasks

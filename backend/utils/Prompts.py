@@ -10,7 +10,7 @@ Use LaTeX for mathematics and diagrams.
 Generate a question in the following format:
 1. question_text: The question
 2. options: The four options and their respective text
-3. difficulty: Assign a difficulty to the question
+3. difficulty: Assign a difficulty to the question (Out of 5)
 4. answer: The solution to the question (concise)
 5. solution: A detailed, step-by-step solution, including all relevant formulas and principles.
    Use LaTeX for all mathematical expressions (e.g., '$v = u + at$' or '$$\\int x^2 dx$$').
