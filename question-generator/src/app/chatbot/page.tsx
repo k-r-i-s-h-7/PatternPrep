@@ -4,6 +4,7 @@ import { BlockMath, InlineMath } from "react-katex";
 import { Send, Sparkles, ChevronDown, CheckCircle, XCircle, Lightbulb, Trophy, Clock, Brain } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { MarkdownLaTeX } from "@/components/Chatbot/RenderWithLatex";
+import Link from "next/link";
 
 // Helper function to normalize answer format
 const normalizeAnswer = (answer: string, options: string[]): string => {
@@ -395,7 +396,7 @@ export default function Home() {
 
             <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 shadow-sm sticky top-0 z-10">
                 <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <Link href="/" className="flex items-center gap-3">
                         <div className="w-12 h-12 bg-linear-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
                             <Brain className="w-7 h-7 text-white" />
                         </div>
@@ -408,7 +409,7 @@ export default function Home() {
                                 JEE/CET Preparation Platform
                             </p>
                         </div>
-                    </div>
+                    </Link>
                     <div className="flex items-center gap-4">
                         {isTimerRunning && (
                             <div className="flex items-center gap-2 bg-blue-100 px-3 py-1 rounded-full border border-blue-200">

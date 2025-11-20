@@ -308,7 +308,7 @@ export default function Dashboard() {
             {/* Header */}
             <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <Link href="/" className="flex items-center gap-3">
                         <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
                             <Brain className="w-7 h-7 text-white" />
                         </div>
@@ -321,7 +321,7 @@ export default function Dashboard() {
                                 JEE/CET Preparation Platform
                             </p>
                         </div>
-                    </div>
+                    </Link>
 
                     <div className="flex items-center gap-4">
                         <nav className="flex gap-1 bg-blue-50 rounded-xl p-1 border border-blue-200">
