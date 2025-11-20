@@ -4,6 +4,46 @@ import { BlockMath, InlineMath } from "react-katex";
 import { Send, Sparkles, ChevronDown, CheckCircle, XCircle, Lightbulb, Trophy, Clock, Brain } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { MarkdownLaTeX } from "@/components/Chatbot/RenderWithLatex";
+
+// Helper function to normalize answer format
+const normalizeAnswer = (answer: string, options: string[]): string => {
+  if (!answer || !options || options.length === 0) return 'A';
+  
+  if (/^[A-D]$/i.test(answer.trim())) {
+    return answer.trim().toUpperCase();
+  }
+  
+  const letterMatch = answer.match(/^([A-D])\s*[\)\.]?\s*/i);
+  if (letterMatch) {
+    return letterMatch[1].toUpperCase();
+  }
+  
+  const optionMatch = answer.match(/Option_?(\d+)/i);
+  if (optionMatch) {
+    const index = parseInt(optionMatch[1]);
+    if (index >= 0 && index < options.length) {
+      return String.fromCharCode(65 + index);
+    }
+  }
+  
+  const cleanAnswer = answer.replace(/^[A-D]\s*[\)\.]?\s*/i, '').trim();
+  
+  for (let i = 0; i < options.length; i++) {
+    const cleanOption = options[i].replace(/^[A-D]\s*[\)\.]?\s*/i, '').trim();
+    if (cleanOption === cleanAnswer || cleanOption.replace(/\s+/g, '') === cleanAnswer.replace(/\s+/g, '')) {
+      return String.fromCharCode(65 + i);
+    }
+  }
+  
+  const firstChar = answer.charAt(0).toUpperCase();
+  return /[A-D]/.test(firstChar) ? firstChar : 'A';
+};
+
+// Helper function to clean option text
+const cleanOptionText = (option: string): string => {
+  return option.replace(/^[A-D]\s*[\)\.]?\s*/i, '').trim();
+};
+
 interface Question {
     id: string;
     question_text: string;
@@ -211,8 +251,9 @@ export default function Home() {
         if (selectedOption) return;
 
         setIsTimerRunning(false);
-        const isCorrect = option === question.answer;
+        const normalizedAnswer = normalizeAnswer(question.answer, question.options);
         const optionLetter = String.fromCharCode(65 + optionIndex);
+        const isCorrect = optionLetter === normalizedAnswer;
 
         setSelectedOption(optionLetter);
 
@@ -508,9 +549,11 @@ export default function Home() {
                                                 <div className="space-y-3">
                                                     {(msg.content as Question).options.map(
                                                         (opt, idx) => {
+                                                            const question = msg.content as Question;
+                                                            const normalizedAnswer = normalizeAnswer(question.answer, question.options);
                                                             const optionLetter = String.fromCharCode(65 + idx);
                                                             const isSelected = selectedOption === optionLetter;
-                                                            const isCorrect = optionLetter === (msg.content as Question).answer;
+                                                            const isCorrect = optionLetter === normalizedAnswer;
                                                             const showCorrect = selectedOption && isCorrect;
                                                             const showIncorrect = isSelected && !isCorrect;
 
@@ -547,7 +590,7 @@ export default function Home() {
                                                                         : "text-gray-700"
                                                                         }`}>
                                                                         {/* {renderWithLatex(opt)} */}
-                                                                        <MarkdownLaTeX text={opt} />
+                                                                        <MarkdownLaTeX text={cleanOptionText(opt)} />
 
                                                                     </span>
                                                                     {showCorrect && (
