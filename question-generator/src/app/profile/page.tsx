@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import {
-    Brain,
     Trophy,
     BookOpen,
     BarChart3,
@@ -18,6 +17,7 @@ import {
     Hash,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { supabase } from "../lib/supabase";
 import { calculateStreak, getNextStreakMilestone, type StreakData } from "@/lib/streakUtils";
 
@@ -322,12 +322,18 @@ export default function Dashboard() {
             <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <Brain className="w-7 h-7 text-white" />
+                        <div className="w-12 h-12 flex items-center justify-center">
+                            <Image 
+                                src="/logo.svg" 
+                                alt="PatternPrep Logo" 
+                                width={48} 
+                                height={48}
+                                className="object-contain"
+                            />
                         </div>
                         <div>
                             <h1 className="text-2xl font-bold bg-gradient-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                                Quantum Quiz
+                                PatternPrep
                             </h1>
                             <p className="text-xs text-gray-500 flex items-center gap-1">
                                 <Trophy className="w-3 h-3" />
@@ -704,7 +710,7 @@ export default function Dashboard() {
             {/* Footer */}
             <div className="bg-white/80 border-t border-blue-200/50 mt-12">
                 <div className="max-w-7xl mx-auto px-4 py-6 text-center text-gray-600 text-sm">
-                    <p>© 2024 Quantum Quiz. Empowering JEE/CET aspirants with AI-powered learning.</p>
+                    <p>© 2024 PatternPrep. Empowering JEE/CET aspirants with AI-powered learning.</p>
                 </div>
             </div>
         </div>

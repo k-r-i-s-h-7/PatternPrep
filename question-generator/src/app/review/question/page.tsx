@@ -17,6 +17,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { supabase } from "@/app/lib/supabase";
 import LatexRenderer from "@/components/LatexRenderer";
 import DifficultyBadge from "@/components/DifficultyBadge";
@@ -340,12 +341,18 @@ export default function ReviewQuestionPage() {
             </div>
 
             <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                <Brain className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 flex items-center justify-center">
+                <Image 
+                  src="/logo.svg" 
+                  alt="PatternPrep Logo" 
+                  width={40} 
+                  height={40}
+                  className="object-contain"
+                />
               </div>
               <div>
                 <h1 className="text-lg font-bold bg-gradient-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                  Quantum Quiz
+                  PatternPrep
                 </h1>
               </div>
             </Link>

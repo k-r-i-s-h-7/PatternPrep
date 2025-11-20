@@ -86,7 +86,7 @@ const Login: React.FC = () => {
           </div>
           <div>
             <h1 className="text-xl font-bold bg-gradient-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              Quantum Quiz
+              PatternPrep
             </h1>
             <p className="text-xs text-gray-500 flex items-center gap-1">
               <FaTrophy className="w-2 h-2" />

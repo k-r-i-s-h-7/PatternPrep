@@ -97,7 +97,7 @@ export default function LandingPage() {
       name: "Rahul Sharma",
       exam: "JEE Advanced 2024",
       score: "AIR 247",
-      text: "Quantum Quiz's AI-generated questions helped me identify my weak areas and improve my problem-solving speed significantly.",
+      text: "PatternPrep's AI-generated questions helped me identify my weak areas and improve my problem-solving speed significantly.",
       avatar: "RS"
     },
     {
@@ -114,13 +114,6 @@ export default function LandingPage() {
       text: "The adaptive learning feature focused exactly on what I needed. My accuracy improved from 65% to 89% in 2 months.",
       avatar: "AK"
     }
-  ];
-
-  const stats = [
-    { number: "50,000+", label: "Active Students" },
-    { number: "1.2M+", label: "Questions Generated" },
-    { number: "94%", label: "Success Rate" },
-    { number: "2.5x", label: "Faster Learning" }
   ];
 
   return (
@@ -140,18 +133,18 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight text-center">
                 Master Competitive Exams
                 <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent block">
                   With AI Precision
                 </span>
               </h1>
 
-              <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed text-center">
                 Generate personalized questions, get instant feedback, and track your progress with our intelligent learning platform designed for JEE and CET aspirants.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Link 
                   href="/chatbot"
                   className="bg-linear-to-br from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 text-lg"
@@ -168,16 +161,6 @@ export default function LandingPage() {
                   <Play className="w-5 h-5" />
                   View Dashboard
                 </Link>
-              </div>
-
-              {/* Stats */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto">
-                {stats.map((stat, index) => (
-                  <div key={index} className="text-center">
-                    <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">{stat.number}</div>
-                    <div className="text-sm text-gray-600">{stat.label}</div>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
@@ -198,7 +181,7 @@ export default function LandingPage() {
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               Why Choose{" "}
               <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                Quantum Quiz?
+                PatternPrep?
               </span>
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -312,7 +295,7 @@ export default function LandingPage() {
               </span>
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Join thousands of students who have achieved their dream ranks with Quantum Quiz
+              Join thousands of students who have achieved their dream ranks with PatternPrep
             </p>
           </div>
 
@@ -356,7 +339,7 @@ export default function LandingPage() {
             Ready to Transform Your Preparation?
           </h2>
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-            Join 50,000+ students who are already using Quantum Quiz to ace their competitive exams.
+            Join thousands of students who are already using PatternPrep to ace their competitive exams.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -393,7 +376,7 @@ export default function LandingPage() {
                   <Brain className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold">Quantum Quiz</h3>
+                  <h3 className="text-lg font-bold">PatternPrep</h3>
                   <p className="text-gray-400 text-sm">JEE/CET Preparation</p>
                 </div>
               </div>
@@ -432,7 +415,7 @@ export default function LandingPage() {
           </div>
 
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
-            <p>© 2024 Quantum Quiz. All rights reserved. Made with ❤️ for aspiring engineers.</p>
+            <p>© 2024 PatternPrep. All rights reserved. Made with ❤️ for aspiring engineers.</p>
           </div>
         </div>
       </footer>

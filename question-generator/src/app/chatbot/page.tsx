@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { BlockMath, InlineMath } from "react-katex";
-import { Send, Sparkles, ChevronDown, CheckCircle, XCircle, Lightbulb, Trophy, Clock, Brain } from "lucide-react";
+import { Send, Sparkles, ChevronDown, CheckCircle, XCircle, Lightbulb, Trophy, Clock } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { MarkdownLaTeX } from "@/components/Chatbot/RenderWithLatex";
 import Link from "next/link";
+import Image from "next/image";
 import { updateStreakInProfile } from "@/lib/streakUtils";
 
 // Helper function to normalize answer format
@@ -403,12 +404,18 @@ export default function Home() {
             <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 shadow-sm sticky top-0 z-10">
                 <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-linear-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <Brain className="w-7 h-7 text-white" />
+                        <div className="w-12 h-12 flex items-center justify-center">
+                            <Image 
+                                src="/logo.svg" 
+                                alt="PatternPrep Logo" 
+                                width={48} 
+                                height={48}
+                                className="object-contain"
+                            />
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                                Quantum Quiz
+                            <h1 className="text-2xl font-bold bg-gradient-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                                PatternPrep
                             </h1>
                             <p className="text-xs text-gray-500 flex items-center gap-1">
                                 <Trophy className="w-3 h-3" />
@@ -469,7 +476,7 @@ export default function Home() {
                                 ) : msg.type === "chat" ? (
                                     <div className="bg-white rounded-2xl rounded-tl-sm shadow-xl p-6 max-w-2xl border border-blue-100/50 hover:border-blue-200 transition-all duration-300">
                                         <div className="flex items-start gap-3 mb-3">
-                                            <Brain className="w-5 h-5 text-indigo-600 shrink-0 mt-1" />
+                                            <Lightbulb className="w-5 h-5 text-indigo-600 shrink-0 mt-1" />
                                             <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-100 px-3 py-1 rounded-full">
                                                 Assistant Response
                                             </span>

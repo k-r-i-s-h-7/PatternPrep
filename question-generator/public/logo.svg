@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" width="768" height="768">
+  <defs>
+    <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff9500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff6b00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Network/Graph structure representing connected patterns -->
+  <!-- Top node -->
+  <circle cx="384" cy="188" r="40" fill="url(#orangeGradient)"/>
+  
+  <!-- Second layer - 3 nodes -->
+  <circle cx="260" cy="280" r="38" fill="url(#orangeGradient)"/>
+  <circle cx="384" cy="280" r="38" fill="url(#orangeGradient)"/>
+  <circle cx="508" cy="280" r="38" fill="url(#orangeGradient)"/>
+  
+  <!-- Third layer - 3 nodes -->
+  <circle cx="260" cy="410" r="38" fill="url(#orangeGradient)"/>
+  <circle cx="384" cy="360" r="38" fill="url(#orangeGradient)"/>
+  <circle cx="508" cy="410" r="38" fill="url(#orangeGradient)"/>
+  
+  <!-- Fourth layer - 2 nodes -->
+  <circle cx="324" cy="488" r="36" fill="url(#orangeGradient)"/>
+  <circle cx="444" cy="488" r="36" fill="url(#orangeGradient)"/>
+  
+  <!-- Bottom node -->
+  <circle cx="384" cy="580" r="40" fill="url(#orangeGradient)"/>
+  
+  <!-- Connecting lines -->
+  <g stroke="url(#orangeGradient)" stroke-width="12" stroke-linecap="round" opacity="0.9">
+    <!-- Top to second layer -->
+    <line x1="384" y1="228" x2="260" y2="242"/>
+    <line x1="384" y1="228" x2="384" y2="242"/>
+    <line x1="384" y1="228" x2="508" y2="242"/>
+    
+    <!-- Second layer interconnections -->
+    <line x1="260" y1="280" x2="384" y2="280"/>
+    <line x1="384" y1="280" x2="508" y2="280"/>
+    <line x1="260" y1="280" x2="508" y2="280"/>
+    
+    <!-- Second to third layer -->
+    <line x1="260" y1="318" x2="260" y2="372"/>
+    <line x1="260" y1="318" x2="384" y2="322"/>
+    <line x1="384" y1="318" x2="384" y2="322"/>
+    <line x1="508" y1="318" x2="508" y2="372"/>
+    <line x1="508" y1="318" x2="384" y2="322"/>
+    <line x1="260" y1="318" x2="508" y2="372"/>
+    <line x1="508" y1="318" x2="260" y2="372"/>
+    
+    <!-- Third layer interconnections -->
+    <line x1="260" y1="410" x2="384" y2="360"/>
+    <line x1="384" y1="360" x2="508" y2="410"/>
+    <line x1="260" y1="410" x2="508" y2="410"/>
+    
+    <!-- Third to fourth layer -->
+    <line x1="260" y1="448" x2="324" y2="452"/>
+    <line x1="384" y1="398" x2="324" y2="452"/>
+    <line x1="384" y1="398" x2="444" y2="452"/>
+    <line x1="508" y1="448" x2="444" y2="452"/>
+    
+    <!-- Fourth layer interconnection -->
+    <line x1="324" y1="488" x2="444" y2="488"/>
+    
+    <!-- Fourth to bottom -->
+    <line x1="324" y1="524" x2="384" y2="540"/>
+    <line x1="444" y1="524" x2="384" y2="540"/>
+  </g>
+</svg>

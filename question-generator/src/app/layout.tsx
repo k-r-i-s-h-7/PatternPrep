@@ -6,7 +6,7 @@ import { AuthProvider } from '@/components/Auth/AuthContext'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Quantum Quiz - JEE/CET Preparation',
+  title: 'PatternPrep - JEE/CET Preparation',
   description: 'AI-powered JEE and CET exam preparation platform',
 }
 

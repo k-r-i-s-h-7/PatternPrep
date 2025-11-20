@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { Brain, Trophy, Rocket } from "lucide-react";
+import Image from "next/image";
+import { Trophy, Rocket } from "lucide-react";
 import { useAuth } from "@/components/Auth/AuthContext";
 
 export default function Navbar() {
@@ -19,14 +20,19 @@ export default function Navbar() {
 
       {/* LOGO */}
       <Link href="/" className="flex items-center gap-3">
-        <div className="w-9 h-9 bg-linear-to-br from-blue-500 to-indigo-600 
-                        rounded-xl flex items-center justify-center shadow-lg">
-          <Brain className="w-5 h-5 text-white" />
+        <div className="w-9 h-9 flex items-center justify-center">
+          <Image 
+            src="/logo.svg" 
+            alt="PatternPrep Logo" 
+            width={36} 
+            height={36}
+            className="object-contain"
+          />
         </div>
         <div>
           <h1 className="text-lg font-bold bg-linear-to-br from-blue-600 to-indigo-600 
                          bg-clip-text text-transparent">
-            Quantum Quiz
+            PatternPrep
           </h1>
           <p className="text-[10px] text-gray-500 flex items-center gap-1">
             <Trophy className="w-3 h-3" />
