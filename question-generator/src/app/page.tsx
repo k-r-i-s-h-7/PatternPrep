@@ -162,11 +162,11 @@ export default function LandingPage() {
                 </Link>
                 
                 <Link 
-                  href="/dashboard"
+                  href="/profile"
                   className="border-2 border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:scale-105 text-lg"
                 >
                   <Play className="w-5 h-5" />
-                  View Demo
+                  View Dashboard
                 </Link>
               </div>
 
@@ -361,7 +361,7 @@ export default function LandingPage() {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link 
-              href="/dashboard"
+              href="/profile"
               className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 text-lg"
             >
               <Rocket className="w-5 h-5" />

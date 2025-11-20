@@ -20,7 +20,7 @@ const Login: React.FC = () => {
       } else {
         await login(email, password);
       }
-      router.push('/');
+      router.push('/profile');
     } catch (error) {
       console.error('Auth error:', error);
     }

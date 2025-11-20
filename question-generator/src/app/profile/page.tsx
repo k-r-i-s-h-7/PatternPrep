@@ -325,11 +325,11 @@ export default function Dashboard() {
 
                     <div className="flex items-center gap-4">
                         <nav className="flex gap-1 bg-blue-50 rounded-xl p-1 border border-blue-200">
-                            <Link href="/" className="px-4 py-2 rounded-lg bg-blue-500 text-white font-medium text-sm">
+                            <Link href="/profile" className="px-4 py-2 rounded-lg bg-blue-500 text-white font-medium text-sm">
                                 Dashboard
                             </Link>
-                            <Link href="/generate" className="px-4 py-2 rounded-lg text-gray-600 hover:text-gray-800 font-medium text-sm transition-colors">
-                                Generate Questions
+                            <Link href="/chatbot" className="px-4 py-2 rounded-lg text-gray-600 hover:text-gray-800 font-medium text-sm transition-colors">
+                                Practice Questions
                             </Link>
                             <Link href="/search" className="px-4 py-2 rounded-lg text-gray-600 hover:text-gray-800 font-medium text-sm transition-colors">
                                 Search Database
@@ -578,23 +578,23 @@ export default function Dashboard() {
                             </h2>
 
                             <div className="space-y-3">
-                                <Link href="/generate" className="flex items-center gap-3 p-4 bg-blue-50 rounded-xl border border-blue-200 hover:shadow-md transition-all group">
+                                <Link href="/chatbot" className="flex items-center gap-3 p-4 bg-blue-50 rounded-xl border border-blue-200 hover:shadow-md transition-all group">
                                     <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <Sparkles className="w-5 h-5 text-white" />
                                     </div>
                                     <div>
-                                        <div className="font-semibold text-gray-800">Generate Questions</div>
-                                        <div className="text-sm text-gray-600">AI-powered question creation</div>
+                                        <div className="font-semibold text-gray-800">Practice Questions</div>
+                                        <div className="text-sm text-gray-600">AI-powered practice mode</div>
                                     </div>
                                 </Link>
 
-                                <Link href="/practice" className="flex items-center gap-3 p-4 bg-green-50 rounded-xl border border-green-200 hover:shadow-md transition-all group">
+                                <Link href="/search" className="flex items-center gap-3 p-4 bg-green-50 rounded-xl border border-green-200 hover:shadow-md transition-all group">
                                     <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <BookOpen className="w-5 h-5 text-white" />
                                     </div>
                                     <div>
-                                        <div className="font-semibold text-gray-800">Practice Session</div>
-                                        <div className="text-sm text-gray-600">Timed test mode</div>
+                                        <div className="font-semibold text-gray-800">Search Questions</div>
+                                        <div className="text-sm text-gray-600">Find existing questions</div>
                                     </div>
                                 </Link>
 

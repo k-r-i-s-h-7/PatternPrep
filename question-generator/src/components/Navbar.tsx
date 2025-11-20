@@ -67,13 +67,13 @@ export default function Navbar() {
 
         {/* CTA BUTTON — reduced height */}
         <Link
-          href="/dashboard"
+          href="/profile"
           className="bg-linear-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 
                      text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 
                      transition-all shadow-md hover:shadow-lg hover:scale-105 text-sm"
         >
           <Rocket className="w-4 h-4" />
-          Start
+          Dashboard
         </Link>
       </div>
     </div>
