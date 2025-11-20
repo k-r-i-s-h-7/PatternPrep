@@ -148,7 +148,9 @@ async def question_websocket(websocket: WebSocket):
             logging.error(f"WebSocket error: {str(e)}",exc_info=True)
             break
 
-
+@app.get("/generate_paper")
+async def generate():
+    pass
 
 # ----------- REST Endpoint to Get Questions -----------
 @app.get("/get_questions")

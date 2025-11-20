@@ -58,8 +58,10 @@ async def generate_questions(websocket, chain,topic, difficulty):
                         question_data["diagram_image"] = None
                 # print(f"The diagram link is{diagram_link}")
                 if question_data.get("diagram_image",None) is not None:
+                    
                     await insert_question_db(question_id,res, embedding, diagram_link)
                 else:
+                    print("Diagram image not found")
                     await insert_question_db(question_id,res,embedding)
 
                 await websocket.send_json(question_data)

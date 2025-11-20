@@ -24,7 +24,7 @@ import {
   Atom,
   BookText
 } from "lucide-react";
-
+import Navbar from "@/components/Navbar";
 export default function LandingPage() {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -126,57 +126,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-200 to-purple-200">
       {/* Navigation */}
-      <nav className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-linear-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                <Brain className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                  Quantum Quiz
-                </h1>
-                <p className="text-xs text-gray-500 flex items-center gap-1">
-                  <Trophy className="w-3 h-3" />
-                  JEE/CET Preparation
-                </p>
-              </div>
-            </div>
-
-            <div className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-                Features
-              </a>
-              <a href="#subjects" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-                Subjects
-              </a>
-              <a href="#testimonials" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-                Success Stories
-              </a>
-              <a href="#how-it-works" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-                How It Works
-              </a>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <Link 
-                href="/login"
-                className="text-gray-600 hover:text-gray-900 font-medium transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link 
-                href="/dashboard"
-                className="bg-linear-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-              >
-                <Rocket className="w-4 h-4" />
-                Get Started
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <Navbar/>
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">

@@ -5,6 +5,50 @@ import DifficultyBadge from "./DifficultyBadge";
 import LatexRenderer from "./LatexRenderer";
 import { Question } from "@/lib/types";
 
+// Helper function to normalize answer format
+const normalizeAnswer = (answer: string, options: string[]): string => {
+  if (!answer || !options || options.length === 0) return 'A';
+  
+  // If answer is already a single letter (A, B, C, D), return it
+  if (/^[A-D]$/i.test(answer.trim())) {
+    return answer.trim().toUpperCase();
+  }
+  
+  // Check for format like "C) text" or "C text" at the start
+  const letterMatch = answer.match(/^([A-D])\s*[\)\.]?\s*/i);
+  if (letterMatch) {
+    return letterMatch[1].toUpperCase();
+  }
+  
+  // If answer is in Option_X format, extract index
+  const optionMatch = answer.match(/Option_?(\d+)/i);
+  if (optionMatch) {
+    const index = parseInt(optionMatch[1]);
+    if (index >= 0 && index < options.length) {
+      return String.fromCharCode(65 + index);
+    }
+  }
+  
+  // Try to match the answer text with one of the options
+  const cleanAnswer = answer.replace(/^[A-D]\s*[\)\.]?\s*/i, '').trim();
+  
+  for (let i = 0; i < options.length; i++) {
+    const cleanOption = options[i].replace(/^[A-D]\s*[\)\.]?\s*/i, '').trim();
+    
+    if (cleanOption === cleanAnswer || cleanOption.replace(/\s+/g, '') === cleanAnswer.replace(/\s+/g, '')) {
+      return String.fromCharCode(65 + i);
+    }
+  }
+  
+  const firstChar = answer.charAt(0).toUpperCase();
+  return /[A-D]/.test(firstChar) ? firstChar : 'A';
+};
+
+// Helper function to clean option text (remove "A) " prefix)
+const cleanOptionText = (option: string): string => {
+  return option.replace(/^[A-D]\s*[\)\.]?\s*/i, '').trim();
+};
+
 interface QuestionCardProps {
   question: Question;
   showSolutionInitially?: boolean;
@@ -31,6 +75,9 @@ export default function QuestionCard({
     topic: question.topic || 'Unknown Topic'
   };
 
+  // Normalize the answer
+  const normalizedAnswer = normalizeAnswer(safeQuestion.answer, safeQuestion.options);
+
   const handleOptionSelect = (option: string, index: number) => {
     if (selectedOption) return;
     
@@ -38,11 +85,11 @@ export default function QuestionCard({
     setSelectedOption(optionLetter);
     
     if (onAnswer) {
-      onAnswer(optionLetter, optionLetter === safeQuestion.answer);
+      onAnswer(optionLetter, optionLetter === normalizedAnswer);
     }
   };
 
-  const isCorrect = selectedOption === safeQuestion.answer;
+  const isCorrect = selectedOption === normalizedAnswer;
 
   return (
     <div className="bg-white rounded-2xl shadow-xl p-6 border border-blue-100 hover:border-blue-200 transition-all duration-300">
@@ -95,7 +142,7 @@ export default function QuestionCard({
             {safeQuestion.options.map((opt, idx) => {
               const optionLetter = String.fromCharCode(65 + idx);
               const isSelected = selectedOption === optionLetter;
-              const isCorrectOption = optionLetter === safeQuestion.answer;
+              const isCorrectOption = optionLetter === normalizedAnswer;
               const showAsCorrect = selectedOption && isCorrectOption;
               const showAsIncorrect = isSelected && !isCorrectOption;
 
@@ -134,7 +181,7 @@ export default function QuestionCard({
                         : "text-blue-800"
                       : "text-gray-700"
                   }`}>
-                    <LatexRenderer text={opt} />
+                    <LatexRenderer text={cleanOptionText(opt)} />
                   </span>
                   {showAsCorrect && (
                     <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-1" />

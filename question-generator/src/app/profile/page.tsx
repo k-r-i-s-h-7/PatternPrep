@@ -438,7 +438,7 @@ export default function Dashboard() {
                                 <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2"><Clock className="w-5 h-5 text-blue-600" /> Recent Attempts</h2>
                                 <Link href="/history" className="text-blue-600 font-medium text-sm">Full history</Link>
                             </div>
-
+                                
                             <div className="space-y-4">
                                 {recentAttempts.length === 0 ? (
                                     <div className="text-gray-500">No recent attempts — start a practice session to populate this list.</div>
