@@ -1,636 +1,507 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { BlockMath, InlineMath } from "react-katex";
-import { Send, Sparkles, ChevronDown, CheckCircle, XCircle, Lightbulb, Trophy, Clock, Brain } from "lucide-react";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { 
+  Brain, 
+  Trophy, 
+  Sparkles, 
+  Rocket, 
+  Zap, 
+  Target, 
+  Users, 
+  BookOpen, 
+  BarChart3, 
+  CheckCircle, 
+  ArrowRight,
+  Star,
+  Clock,
+  Shield,
+  Play,
+  ChevronRight,
+  Award,
+  Lightbulb,
+  Calculator,
+  Atom,
+  BookText
+} from "lucide-react";
 
-interface Question {
-  question_text: string;
-  options: string[];
-  difficulty: number;
-  answer: string;
-  solution: string;
-  diagram_code: string;
-  diagram_image?: string;
-}
-
-interface Message {
-  id: string;
-  type: "user" | "question" | "feedback" | "chat";
-  content: Question | string;
-  showSolution?: boolean;
-  userAnswer?: string;
-  isCorrect?: boolean;
-  timeSpent?: number;
-  isComplete?: boolean;
-}
-
-export default function Home() {
-  const [topic, setTopic] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [status, setStatus] = useState("Disconnected");
-  const [isLoading, setIsLoading] = useState(false);
-  const [loadingType, setLoadingType] = useState<"question" | "chat" | null>(null);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [timer, setTimer] = useState(0);
-  const [isTimerRunning, setIsTimerRunning] = useState(false);
-  const ws = useRef<WebSocket | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const streamingMessageIdRef = useRef<string | null>(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+export default function LandingPage() {
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
-
-  useEffect(() => {
-    if (isTimerRunning) {
-      timerRef.current = setInterval(() => {
-        setTimer((prev) => prev + 1);
-      }, 1000);
-    } else if (timerRef.current) {
-      clearInterval(timerRef.current);
-    }
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isTimerRunning]);
-
-  useEffect(() => {
-    const socket = new WebSocket("ws://localhost:8001/ws/question");
-
-    socket.onopen = () => setStatus("Connected ✅");
-    socket.onclose = () => setStatus("Disconnected ❌");
-    socket.onerror = (err) => {
-      console.error("WebSocket error:", err);
-      setStatus("Error ⚠️");
-    };
-
-    // In the socket.onmessage handler, modify the chat message logic:
-
-socket.onmessage = (event) => {
-  try {
-    const data = JSON.parse(event.data);
-    
-    if (data.type === "question") {
-      setMessages((prev) => [
-            ...prev,
-            {
-              id: Date.now().toString(),
-              type: "question",
-              content: data,
-              showSolution: false,
-              isComplete: true,
-            },
-          ]);
-          setStatus("Question received 🎯");
-          setIsLoading(false);
-          setLoadingType(null);
-          setSelectedOption(null);
-          setTimer(0);
-          setIsTimerRunning(true);
-          streamingMessageIdRef.current = null;
-    } else if (data.type === "chat") {
-      const messageId = data.id || streamingMessageIdRef.current || Date.now().toString();
-      const isFinished = data.finish === "yes" || data.finsih === "stop";
-      
-      // Set streaming reference on first chunk
-      if (!streamingMessageIdRef.current) {
-        streamingMessageIdRef.current = messageId;
-      }
-      
-      setMessages((prev) => {
-        const existingIdx = prev.findIndex(
-          (msg) => msg.id === messageId && msg.type === "chat"
-        );
-        
-        if (existingIdx >= 0) {
-          // Update existing streaming message with concatenated content
-          const updated = [...prev];
-          updated[existingIdx] = {
-            ...updated[existingIdx],
-            content: (updated[existingIdx].content as string) + data.content,
-            isComplete: isFinished,
-          };
-          return updated;
-        } else {
-          // Create new chat message
-          return [
-            ...prev,
-            {
-              id: messageId,
-              type: "chat",
-              content: data.content || "",
-              isComplete: isFinished,
-            },
-          ];
-        }
-      });
-
-      // Update loading state
-      if (isFinished) {
-        setIsLoading(false);
-        setLoadingType(null);
-        streamingMessageIdRef.current = null;
-      } else {
-        setIsLoading(true);
-        setLoadingType("chat");
-        setStatus("Receiving response...");
-      }
-    }
-  } catch (err) {
-    console.error("Error parsing message:", err);
-    setStatus(event.data);
-    setIsLoading(false);
-    setLoadingType(null);
-  }
-};
-
-    ws.current = socket;
-    return () => socket.close();
+    setIsVisible(true);
   }, []);
 
-  const sendPrompt = () => {
-    if (!topic.trim()) return;
-    if (ws.current && ws.current.readyState === WebSocket.OPEN) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: Date.now().toString(),
-          type: "user",
-          content: topic,
-        },
-      ]);
-      setTopic("");
-      setStatus("Generating question...");
-      setIsLoading(true);
-      setLoadingType("question");
-      ws.current.send(topic);
-    } else {
-      alert("WebSocket is not connected");
+  const features = [
+    {
+      icon: <Brain className="w-8 h-8" />,
+      title: "AI-Powered Questions",
+      description: "Generate personalized questions using advanced AI tailored to your learning level and pace.",
+      color: "from-blue-500 to-cyan-500"
+    },
+    {
+      icon: <Zap className="w-8 h-8" />,
+      title: "Instant Feedback",
+      description: "Get immediate explanations and step-by-step solutions for every question you attempt.",
+      color: "from-purple-500 to-pink-500"
+    },
+    {
+      icon: <Target className="w-8 h-8" />,
+      title: "Smart Analytics",
+      description: "Track your progress with detailed analytics and identify areas that need improvement.",
+      color: "from-green-500 to-emerald-500"
+    },
+    {
+      icon: <BookOpen className="w-8 h-8" />,
+      title: "Comprehensive Coverage",
+      description: "Complete syllabus coverage for JEE Main, Advanced, and all state CET examinations.",
+      color: "from-orange-500 to-red-500"
+    },
+    {
+      icon: <Clock className="w-8 h-8" />,
+      title: "Time Management",
+      description: "Practice with timed tests and improve your speed and accuracy for competitive exams.",
+      color: "from-indigo-500 to-blue-500"
+    },
+    {
+      icon: <Shield className="w-8 h-8" />,
+      title: "Adaptive Learning",
+      description: "Our system adapts to your performance and focuses on your weak areas automatically.",
+      color: "from-teal-500 to-cyan-500"
     }
-  };
+  ];
 
-  const handleAnswer = (question: Question, option: string, optionIndex: number) => {
-    if (selectedOption) return;
-    
-    setIsTimerRunning(false);
-    const isCorrect = option === question.answer;
-    const optionLetter = String.fromCharCode(65 + optionIndex);
-    
-    setSelectedOption(optionLetter);
-    
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: Date.now().toString() + '-feedback',
-        type: "feedback",
-        content: `You selected ${optionLetter}`,
-        userAnswer: optionLetter,
-        isCorrect,
-        timeSpent: timer,
-        isComplete: true,
-      },
-    ]);
-
-    if (!isCorrect) {
-      setTimeout(() => {
-        setMessages((prev) =>
-          prev.map((msg) =>
-            msg.type === "question" ? { ...msg, showSolution: true } : msg
-          )
-        );
-      }, 1500);
+  const subjects = [
+    {
+      name: "Physics",
+      icon: <Atom className="w-6 h-6" />,
+      topics: ["Mechanics", "Electrodynamics", "Modern Physics", "Thermodynamics"],
+      color: "bg-red-100 text-red-600 border-red-200"
+    },
+    {
+      name: "Chemistry",
+      icon: <Calculator className="w-6 h-6" />,
+      topics: ["Organic", "Inorganic", "Physical", "Coordination"],
+      color: "bg-blue-100 text-blue-600 border-blue-200"
+    },
+    {
+      name: "Mathematics",
+      icon: <BookText className="w-6 h-6" />,
+      topics: ["Calculus", "Algebra", "Coordinate Geometry", "Probability"],
+      color: "bg-green-100 text-green-600 border-green-200"
     }
-  };
+  ];
 
-  const toggleSolution = (messageId: string) => {
-    setMessages((prev) =>
-      prev.map((msg) =>
-        msg.id === messageId ? { ...msg, showSolution: !msg.showSolution } : msg
-      )
-    );
-  };
-
-  const renderWithLatex = (text: any) => {
-  // Handle non-string inputs
-  if (typeof text !== 'string') {
-    if (text === null || text === undefined) {
-      return null;
+  const testimonials = [
+    {
+      name: "Rahul Sharma",
+      exam: "JEE Advanced 2024",
+      score: "AIR 247",
+      text: "Quantum Quiz's AI-generated questions helped me identify my weak areas and improve my problem-solving speed significantly.",
+      avatar: "RS"
+    },
+    {
+      name: "Priya Patel",
+      exam: "MHT-CET 2024",
+      score: "99.8 percentile",
+      text: "The instant feedback and detailed solutions made self-study so much more effective. Best platform for CET preparation!",
+      avatar: "PP"
+    },
+    {
+      name: "Arjun Kumar",
+      exam: "JEE Main 2024",
+      score: "98.5 percentile",
+      text: "The adaptive learning feature focused exactly on what I needed. My accuracy improved from 65% to 89% in 2 months.",
+      avatar: "AK"
     }
-    // Convert other types to string
-    text = String(text);
-  }
-  text = String(text)
-  if (!text.trim()) return null;
+  ];
 
-  const blockParts = text.split(/(\$\$[^$]+\$\$)/g);
-
-  return blockParts.map((block:String, i:number) => {
-    if (block.startsWith("$$") && block.endsWith("$$")) {
-      const math = block.slice(2, -2);
-      return <BlockMath key={i} math={math} />;
-    }
-
-    const inlineParts = block.split(/(\$[^$]+\$)/g);
-    return inlineParts.map((part, j) => {
-      if (part.startsWith("$") && part.endsWith("$")) {
-        const math = part.slice(1, -1);
-        return <InlineMath key={`${i}-${j}`} math={math} />;
-      }
-      return <span key={`${i}-${j}`}>{part}</span>;
-    });
-  });
-};
-
-  const getDifficultyColor = (difficulty: number) => {
-    if (difficulty <= 3) return "bg-green-100 text-green-800 border-green-200";
-    if (difficulty <= 6) return "bg-yellow-100 text-yellow-800 border-yellow-200";
-    return "bg-red-100 text-red-800 border-red-200";
-  };
-
-  const getDifficultyLabel = (difficulty: number) => {
-    if (difficulty <= 3) return "Easy";
-    if (difficulty <= 6) return "Medium";
-    return "Hard";
-  };
-
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
+  const stats = [
+    { number: "50,000+", label: "Active Students" },
+    { number: "1.2M+", label: "Questions Generated" },
+    { number: "94%", label: "Success Rate" },
+    { number: "2.5x", label: "Faster Learning" }
+  ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 flex flex-col">
-      {/* Header */}
-      <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50">
-        <div className="max-w-4xl mx-auto px-4 py-2 flex justify-center">
-          <div className="flex gap-1 bg-blue-50 rounded-xl p-1 border border-blue-200">
-            <button className="px-4 py-2 rounded-lg bg-blue-500 text-white font-medium text-sm">
-              Generate Questions
-            </button>
-            <a 
-              href="/search"
-              className="px-4 py-2 rounded-lg text-gray-600 hover:text-gray-800 font-medium text-sm transition-colors"
-            >
-              Search Database
-            </a>
-          </div>
-        </div>
-      </div>
-      
-      <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 shadow-sm sticky top-0 z-10">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-linear-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-              <Brain className="w-7 h-7 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                Quantum Quiz
-              </h1>
-              <p className="text-xs text-gray-500 flex items-center gap-1">
-                <Trophy className="w-3 h-3" />
-                JEE/CET Preparation Platform
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            {isTimerRunning && (
-              <div className="flex items-center gap-2 bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
-                <Clock className="w-4 h-4 text-blue-600" />
-                <span className="text-sm font-mono text-blue-700">{formatTime(timer)}</span>
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-200 to-purple-200">
+      {/* Navigation */}
+      <nav className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-linear-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                <Brain className="w-6 h-6 text-white" />
               </div>
-            )}
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-3 h-3 rounded-full ${
-                  status === "Connected ✅" ? "bg-green-500" : "bg-red-500"
-                } animate-pulse shadow-sm`}
-              ></div>
-              <span className="text-sm text-gray-600 font-medium">{status}</span>
+              <div>
+                <h1 className="text-xl font-bold bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                  Quantum Quiz
+                </h1>
+                <p className="text-xs text-gray-500 flex items-center gap-1">
+                  <Trophy className="w-3 h-3" />
+                  JEE/CET Preparation
+                </p>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Messages Area */}
-      <div className="flex-1 max-w-4xl mx-auto w-full px-4 py-6 overflow-y-auto">
-        {messages.length === 0 ? (
-          <div className="h-full flex items-center justify-center py-12">
-            <div className="text-center max-w-md">
-              <div className="w-20 h-20 bg-linear-to-br from-blue-100 to-indigo-200 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-                <Sparkles className="w-10 h-10 text-blue-600" />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-800 mb-3">
-                Ready to Challenge Yourself?
-              </h2>
-              <p className="text-gray-500 mb-8 leading-relaxed">
-                Enter any JEE/CET topic below and get instant personalized questions with detailed solutions and interactive feedback.
-              </p>
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-gray-600">
-                <Lightbulb className="w-4 h-4 inline mr-2 text-blue-500" />
-                Try topics like "Electrostatics", "Calculus", or "Organic Chemistry"
-              </div>
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#features" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
+                Features
+              </a>
+              <a href="#subjects" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
+                Subjects
+              </a>
+              <a href="#testimonials" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
+                Success Stories
+              </a>
+              <a href="#how-it-works" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
+                How It Works
+              </a>
             </div>
-          </div>
-        ) : (
-          <div className="space-y-6">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${msg.type === "user" ? "justify-end" : "justify-start"} ${
-                  msg.type === "feedback" ? "justify-center" : ""
-                }`}
+
+            <div className="flex items-center gap-4">
+              <Link 
+                href="/login"
+                className="text-gray-600 hover:text-gray-900 font-medium transition-colors"
               >
-                {msg.type === "user" ? (
-                  <div className="bg-linear-to-br from-blue-500 to-indigo-600 text-white rounded-2xl rounded-tr-sm px-5 py-3 max-w-xs lg:max-w-md shadow-lg transform hover:scale-105 transition-transform duration-200">
-                    <p className="text-sm font-medium">{typeof msg.content === 'string' ? msg.content : ''}</p>
+                Sign In
+              </Link>
+              <Link 
+                href="/dashboard"
+                className="bg-linear-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+              >
+                <Rocket className="w-4 h-4" />
+                Get Started
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
+          <div className="text-center">
+            <div className={`transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+              <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-200 rounded-full px-4 py-2 mb-8">
+                <Sparkles className="w-4 h-4 text-blue-600" />
+                <span className="text-sm font-medium text-blue-700">
+                  AI-Powered JEE/CET Preparation Platform
+                </span>
+              </div>
+
+              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+                Master Competitive Exams
+                <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent block">
+                  With AI Precision
+                </span>
+              </h1>
+
+              <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                Generate personalized questions, get instant feedback, and track your progress with our intelligent learning platform designed for JEE and CET aspirants.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                <Link 
+                  href="/chatbot"
+                  className="bg-linear-to-br from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 text-lg"
+                >
+                  <Sparkles className="w-5 h-5" />
+                  Try AI Chatbot Now
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+                
+                <Link 
+                  href="/dashboard"
+                  className="border-2 border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:scale-105 text-lg"
+                >
+                  <Play className="w-5 h-5" />
+                  View Demo
+                </Link>
+              </div>
+
+              {/* Stats */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto">
+                {stats.map((stat, index) => (
+                  <div key={index} className="text-center">
+                    <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">{stat.number}</div>
+                    <div className="text-sm text-gray-600">{stat.label}</div>
                   </div>
-                ) : msg.type === "chat" ? (
-                  <div className="bg-white rounded-2xl rounded-tl-sm shadow-xl p-6 max-w-2xl border border-blue-100/50 hover:border-blue-200 transition-all duration-300">
-                    <div className="flex items-start gap-3 mb-3">
-                      <Brain className="w-5 h-5 text-indigo-600 shrink-0 mt-1" />
-                      <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-100 px-3 py-1 rounded-full">
-                        Assistant Response
-                      </span>
-                    </div>
-                    <div className="text-gray-800 leading-relaxed">
-                      {renderWithLatex(msg.content as string)}
-                    </div>
-                    {!msg.isComplete && (
-                      <div className="mt-4 flex items-center gap-2">
-                        <div className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></div>
-                        <span className="text-xs text-gray-500">Still receiving response...</span>
-                      </div>
-                    )}
-                  </div>
-                ) : msg.type === "feedback" ? (
-                  <div className={`flex items-center gap-3 px-6 py-4 rounded-2xl border-2 shadow-lg transform transition-all duration-300 ${
-                    msg.isCorrect 
-                      ? "bg-green-50 border-green-300 text-green-800" 
-                      : "bg-red-50 border-red-300 text-red-800"
-                  }`}>
-                    {msg.isCorrect ? (
-                      <CheckCircle className="w-6 h-6 text-green-500 shrink-0" />
-                    ) : (
-                      <XCircle className="w-6 h-6 text-red-500 shrink-0" />
-                    )}
-                    <div>
-                      <p className="font-semibold">
-                        {msg.isCorrect ? "Correct! 🎉" : "Incorrect Answer"}
-                      </p>
-                      <p className="text-sm opacity-80">
-                        You selected {msg.userAnswer} • Time: {formatTime(msg.timeSpent || 0)}
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="bg-white rounded-2xl rounded-tl-sm shadow-xl p-6 max-w-2xl border border-blue-100/50 hover:border-blue-200 transition-all duration-300">
-                    <div className="space-y-5">
-                      {/* Header with Difficulty */}
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-100 px-3 py-1 rounded-full">
-                          Question
-                        </h3>
-                        <div className="flex items-center gap-3">
-                          {isTimerRunning && (
-                            <div className="flex items-center gap-1 text-sm text-gray-500">
-                              <Clock className="w-4 h-4" />
-                              {formatTime(timer)}
-                            </div>
-                          )}
-                          <span
-                            className={`text-xs font-bold px-3 py-1 rounded-full border ${getDifficultyColor(
-                              (msg.content as Question).difficulty
-                            )}`}
-                          >
-                            {getDifficultyLabel((msg.content as Question).difficulty)}
-                          </span>
-                        </div>
-                      </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
 
-                      {/* Question Text */}
-                      <div className="text-lg text-gray-800 leading-relaxed bg-blue-50/50 p-4 rounded-xl border border-blue-100">
-                        {renderWithLatex(
-                          (msg.content as Question).question_text
-                        )}
-                      </div>
+        {/* Background Elements */}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+          <div className="absolute top-40 right-10 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+          <div className="absolute bottom-20 left-1/2 w-72 h-72 bg-indigo-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+        </div>
+      </section>
 
-                      {/* Diagram Image */}
-                      {(msg.content as Question).diagram_image && (
-                        <div className="my-4 p-4 bg-white border border-blue-200 rounded-xl shadow-inner">
-                          <img
-                            src={`data:image/png;base64,${
-                              (msg.content as Question).diagram_image
-                            }`}
-                            alt="Diagram"
-                            className="w-full max-w-md mx-auto rounded-lg"
-                          />
-                        </div>
-                      )}
+      {/* Features Section */}
+      <section id="features" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Why Choose{" "}
+              <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Quantum Quiz?
+              </span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Our AI-powered platform revolutionizes how you prepare for competitive exams with personalized learning experiences.
+            </p>
+          </div>
 
-                      {/* Options */}
-                      <div>
-                        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
-                          Choose your answer:
-                        </h3>
-                        <div className="space-y-3">
-                          {(msg.content as Question).options.map(
-                            (opt, idx) => {
-                              const optionLetter = String.fromCharCode(65 + idx);
-                              const isSelected = selectedOption === optionLetter;
-                              const isCorrect = optionLetter === (msg.content as Question).answer;
-                              const showCorrect = selectedOption && isCorrect;
-                              const showIncorrect = isSelected && !isCorrect;
-
-                              return (
-                                <button
-                                  key={idx}
-                                  onClick={() => handleAnswer(msg.content as Question, opt, idx)}
-                                  disabled={!!selectedOption}
-                                  className={`w-full text-left flex items-start gap-4 p-4 rounded-xl border-2 transition-all duration-200 transform hover:scale-[1.02] ${
-                                    isSelected
-                                      ? showCorrect
-                                        ? "bg-green-50 border-green-400 shadow-lg shadow-green-100"
-                                        : showIncorrect
-                                        ? "bg-red-50 border-red-400 shadow-lg shadow-red-100"
-                                        : "bg-blue-50 border-blue-400 shadow-lg shadow-blue-100"
-                                      : "bg-white border-blue-200 hover:border-blue-400 hover:bg-blue-50/50"
-                                  } disabled:cursor-default disabled:transform-none disabled:hover:scale-100`}
-                                >
-                                  <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold border-2 ${
-                                    isSelected
-                                      ? showCorrect
-                                        ? "bg-green-500 text-white border-green-500"
-                                        : showIncorrect
-                                        ? "bg-red-500 text-white border-red-500"
-                                        : "bg-blue-500 text-white border-blue-500"
-                                      : "bg-gray-100 text-gray-600 border-gray-300"
-                                  }`}>
-                                    {optionLetter}
-                                  </div>
-                                  <span className={`font-medium flex-1 mt-1 ${
-                                    isSelected
-                                      ? showCorrect
-                                        ? "text-green-800"
-                                        : showIncorrect
-                                        ? "text-red-800"
-                                        : "text-blue-800"
-                                      : "text-gray-700"
-                                  }`}>
-                                    {renderWithLatex(opt)}
-                                  </span>
-                                  {showCorrect && (
-                                    <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-1" />
-                                  )}
-                                  {showIncorrect && (
-                                    <XCircle className="w-5 h-5 text-red-500 shrink-0 mt-1" />
-                                  )}
-                                </button>
-                              );
-                            }
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Solution Section */}
-                      <div className="border-t border-blue-200/50 pt-5">
-                        <button
-                          onClick={() => toggleSolution(msg.id)}
-                          className={`w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-[1.02] ${
-                            msg.showSolution
-                              ? "bg-linear-to-br from-green-500 to-emerald-600 text-white shadow-lg shadow-green-200"
-                              : "bg-linear-to-br from-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-300"
-                          }`}
-                        >
-                          {msg.showSolution ? (
-                            <>
-                              <CheckCircle className="w-5 h-5" />
-                              Hide Solution
-                            </>
-                          ) : (
-                            <>
-                              <Lightbulb className="w-5 h-5" />
-                              Show Solution
-                            </>
-                          )}
-                        </button>
-
-                        {msg.showSolution && (
-                          <div className="mt-5 space-y-5 animate-fadeIn">
-                            <div className="bg-linear-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-5">
-                              <div className="flex items-center gap-3 mb-3">
-                                <CheckCircle className="w-6 h-6 text-green-500" />
-                                <span className="font-bold text-green-800 text-lg">
-                                  Correct Answer: {renderWithLatex((msg.content as Question).answer)}
-                                </span>
-                              </div>
-                            </div>
-
-                            <div>
-                              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-3 flex items-center gap-2">
-                                <Lightbulb className="w-4 h-4" />
-                                Step-by-Step Solution
-                              </h3>
-                              <div className="bg-linear-to-br from-blue-50 to-indigo-50 p-5 rounded-xl border-2 border-blue-200 text-gray-800 leading-relaxed space-y-3">
-                                {renderWithLatex(
-                                  (msg.content as Question).solution
-                                )}
-                              </div>
-                            </div>
-
-                            {(msg.content as Question).diagram_code && (
-                              <div>
-                                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-3">
-                                  Diagram Code (LaTeX)
-                                </h3>
-                                <pre className="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs overflow-x-auto border-2 border-gray-700">
-                                  {(msg.content as Question).diagram_code}
-                                </pre>
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <div 
+                key={index}
+                className="bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg border border-blue-100/50 p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+              >
+                <div className={`w-16 h-16 bg-gradient-to-br ${feature.color} rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg`}>
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4">{feature.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{feature.description}</p>
               </div>
             ))}
-            
-            {/* Loading Animation */}
-            {isLoading && (
-              <div className="flex justify-start">
-                <div className="bg-white rounded-2xl rounded-tl-sm shadow-xl p-6 border border-blue-100">
-                  <div className="flex items-center gap-4">
-                    <div className="flex gap-1">
-                      <div className="w-2 h-6 bg-blue-400 rounded-full animate-wave" style={{ animationDelay: '0ms' }}></div>
-                      <div className="w-2 h-6 bg-blue-400 rounded-full animate-wave" style={{ animationDelay: '150ms' }}></div>
-                      <div className="w-2 h-6 bg-blue-400 rounded-full animate-wave" style={{ animationDelay: '300ms' }}></div>
-                      <div className="w-2 h-6 bg-blue-400 rounded-full animate-wave" style={{ animationDelay: '450ms' }}></div>
-                      <div className="w-2 h-6 bg-blue-400 rounded-full animate-wave" style={{ animationDelay: '600ms' }}></div>
-                    </div>
-                    <div className="text-gray-600 font-medium">
-                      {loadingType === "question" ? "Crafting your question..." : "Getting response..."}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-            <div ref={messagesEndRef} />
-          </div>
-        )}
-      </div>
-
-      {/* Input Area */}
-      <div className="bg-white/80 backdrop-blur-sm border-t border-blue-200/50 shadow-xl sticky bottom-0">
-        <div className="max-w-4xl mx-auto px-4 py-4">
-          <div className="flex gap-3">
-            <input
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              onKeyPress={(e) => e.key === "Enter" && sendPrompt()}
-              placeholder="Enter a JEE/CET topic (e.g., Electrostatics, Calculus, Organic Chemistry)..."
-              className="flex-1 border-2 border-blue-200 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-400 bg-white placeholder-gray-400 transition-all shadow-inner text-lg disabled:bg-gray-100 disabled:cursor-not-allowed"
-              disabled={isLoading}
-            />
-            <button
-              onClick={sendPrompt}
-              disabled={isLoading || !topic.trim()}
-              className="bg-linear-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 disabled:from-gray-400 disabled:to-gray-500 text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 disabled:hover:scale-100 disabled:cursor-not-allowed text-lg"
-            >
-              {isLoading ? (
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              ) : (
-                <Send className="w-5 h-5" />
-              )}
-              {isLoading ? "Generating..." : "Generate"}
-            </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Add custom animations */}
+      {/* Subjects Section */}
+      <section id="subjects" className="py-20 bg-linear-to-br from-blue-50 to-indigo-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Comprehensive{" "}
+              <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Subject Coverage
+              </span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Complete syllabus coverage for all major competitive exams with detailed topic-wise practice.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {subjects.map((subject, index) => (
+              <div 
+                key={index}
+                className="bg-white rounded-2xl shadow-lg border border-blue-100/50 p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+              >
+                <div className="flex items-center gap-4 mb-6">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center border ${subject.color}`}>
+                    {subject.icon}
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900">{subject.name}</h3>
+                </div>
+                
+                <div className="space-y-3">
+                  {subject.topics.map((topic, topicIndex) => (
+                    <div key={topicIndex} className="flex items-center gap-3">
+                      <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                      <span className="text-gray-700">{topic}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <button className="w-full mt-6 bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold py-3 rounded-xl transition-colors duration-200 flex items-center justify-center gap-2">
+                  Start Practicing
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              How{" "}
+              <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                It Works
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {[
+              { step: "01", title: "Choose Topic", description: "Select any JEE/CET topic you want to practice" },
+              { step: "02", title: "AI Generates", description: "Our AI creates personalized questions instantly" },
+              { step: "03", title: "Solve & Learn", description: "Attempt questions with real-time timer" },
+              { step: "04", title: "Get Feedback", description: "Receive instant solutions and explanations" }
+            ].map((step, index) => (
+              <div key={index} className="text-center">
+                <div className="w-20 h-20 bg-linear-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl mb-6 mx-auto shadow-lg">
+                  {step.step}
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{step.title}</h3>
+                <p className="text-gray-600">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section id="testimonials" className="py-20 bg-linear-to-br from-blue-50 to-purple-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Success{" "}
+              <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Stories
+              </span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Join thousands of students who have achieved their dream ranks with Quantum Quiz
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div 
+                key={index}
+                className="bg-white rounded-2xl shadow-lg border border-blue-100/50 p-8 hover:shadow-xl transition-all duration-300"
+              >
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold">
+                    {testimonial.avatar}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900">{testimonial.name}</h3>
+                    <p className="text-sm text-gray-600">{testimonial.exam}</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                  ))}
+                </div>
+
+                <p className="text-gray-600 mb-4 leading-relaxed">"{testimonial.text}"</p>
+                
+                <div className="bg-green-50 border border-green-200 rounded-xl p-3">
+                  <div className="text-green-800 font-bold text-center">{testimonial.score}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-linear-to-br from-blue-600 to-indigo-700">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            Ready to Transform Your Preparation?
+          </h2>
+          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            Join 50,000+ students who are already using Quantum Quiz to ace their competitive exams.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link 
+              href="/dashboard"
+              className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 text-lg"
+            >
+              <Rocket className="w-5 h-5" />
+              Start Free Trial
+            </Link>
+            
+            <Link 
+              href="/chatbot"
+              className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:scale-105 text-lg"
+            >
+              <Lightbulb className="w-5 h-5" />
+              Try AI Chatbot
+            </Link>
+          </div>
+
+          <div className="mt-8 text-blue-200 text-sm">
+            No credit card required • 7-day free trial • Cancel anytime
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-linear-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
+                  <Brain className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold">Quantum Quiz</h3>
+                  <p className="text-gray-400 text-sm">JEE/CET Preparation</p>
+                </div>
+              </div>
+              <p className="text-gray-400 text-sm">
+                Empowering students with AI-powered learning for competitive exams.
+              </p>
+            </div>
+
+            {[
+              {
+                title: "Product",
+                links: ["Features", "Subjects", "Pricing", "Testimonials"]
+              },
+              {
+                title: "Resources",
+                links: ["Blog", "Guides", "Webinars", "Support"]
+              },
+              {
+                title: "Company",
+                links: ["About", "Careers", "Contact", "Privacy"]
+              }
+            ].map((column, index) => (
+              <div key={index}>
+                <h4 className="font-bold mb-4">{column.title}</h4>
+                <ul className="space-y-2">
+                  {column.links.map((link, linkIndex) => (
+                    <li key={linkIndex}>
+                      <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
+                        {link}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+            <p>© 2024 Quantum Quiz. All rights reserved. Made with ❤️ for aspiring engineers.</p>
+          </div>
+        </div>
+      </footer>
+
       <style jsx>{`
-        @keyframes wave {
-          0%, 60%, 100% { transform: scaleY(0.5); }
-          30% { transform: scaleY(1); }
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
         }
-        .animate-wave {
-          animation: wave 1.2s ease-in-out infinite;
+        .animate-blob {
+          animation: blob 7s infinite;
         }
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
+        .animation-delay-2000 {
+          animation-delay: 2s;
         }
-        .animate-fadeIn {
-          animation: fadeIn 0.3s ease-out;
+        .animation-delay-4000 {
+          animation-delay: 4s;
         }
       `}</style>
     </div>
