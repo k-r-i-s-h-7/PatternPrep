@@ -720,7 +720,7 @@ export default function Home() {
                             onChange={(e) => setTopic(e.target.value)}
                             onKeyPress={(e) => e.key === "Enter" && sendPrompt()}
                             placeholder="Enter a JEE/CET topic (e.g., Electrostatics, Calculus, Organic Chemistry)..."
-                            className="flex-1 border-2 border-blue-200 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-400 bg-white placeholder-gray-400 transition-all shadow-inner text-lg disabled:bg-gray-100 disabled:cursor-not-allowed"
+                            className="flex-1 border-2 border-blue-200 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-400 bg-white placeholder-gray-400 transition-all shadow-inner text-lg text-gray-900 disabled:bg-gray-100 disabled:cursor-not-allowed"
                             disabled={isLoading}
                         />
                         <button

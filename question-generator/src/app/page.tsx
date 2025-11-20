@@ -109,10 +109,12 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight text-center">
-                Master Competitive Exams
-                <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent block">
-                  With AI Precision
+              <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight text-center">
+                <span className="text-gray-900">
+                  Your shortcut to high-yield 
+                </span>
+                <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                  {" "}revision starts here
                 </span>
               </h1>
 
