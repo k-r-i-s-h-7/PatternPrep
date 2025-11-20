@@ -5,6 +5,7 @@ import { Send, Sparkles, ChevronDown, CheckCircle, XCircle, Lightbulb, Trophy, C
 import { supabase } from "../lib/supabase";
 import { MarkdownLaTeX } from "@/components/Chatbot/RenderWithLatex";
 import Link from "next/link";
+import { updateStreakInProfile } from "@/lib/streakUtils";
 
 // Helper function to normalize answer format
 const normalizeAnswer = (answer: string, options: string[]): string => {
@@ -298,6 +299,11 @@ export default function Home() {
 
             if (error) {
                 console.error("Supabase insert error:", error);
+            } else {
+                // Update streak after successful attempt
+                updateStreakInProfile(user.id).catch(err => 
+                    console.error("Failed to update streak:", err)
+                );
             }
         } catch (err) {
             console.error("Failed to send attempt:", err);

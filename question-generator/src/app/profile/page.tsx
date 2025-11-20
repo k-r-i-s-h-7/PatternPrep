@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { supabase } from "../lib/supabase";
+import { calculateStreak, getNextStreakMilestone, type StreakData } from "@/lib/streakUtils";
 
 export default function Dashboard() {
     const [loading, setLoading] = useState(true);
@@ -28,6 +29,12 @@ export default function Dashboard() {
     const [recommendedTopics, setRecommendedTopics] = useState<any[]>([]);
     const [pastQuestions, setPastQuestions] = useState<any[]>([]);
     const [subjectBreakdown, setSubjectBreakdown] = useState<any[]>([]);
+    const [streakData, setStreakData] = useState<StreakData>({
+        currentStreak: 0,
+        longestStreak: 0,
+        lastActivityDate: null,
+        todayActive: false,
+    });
 
     useEffect(() => {
         let mounted = true;
@@ -251,6 +258,12 @@ export default function Dashboard() {
             });
 
             setPastQuestions(history);
+
+            // 6) Calculate streak data
+            const streak = await calculateStreak(user.id);
+            if (!mounted) return;
+            setStreakData(streak);
+
             setLoading(false);
         }
 
@@ -660,11 +673,29 @@ export default function Dashboard() {
                         {/* Study Streak */}
                         <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl shadow-lg p-6 text-center text-white">
                             <h3 className="text-lg font-bold mb-2">Study Streak</h3>
-                            <div className="text-4xl font-bold mb-1">15</div>
-                            <div className="text-orange-100">days in a row 🔥</div>
-                            <div className="mt-4 bg-white/20 rounded-xl p-3 text-sm text-white">
-                                Keep going — 5 more days for the next badge.
+                            <div className="text-4xl font-bold mb-1">{streakData.currentStreak}</div>
+                            <div className="text-orange-100">
+                                {streakData.currentStreak === 0
+                                    ? "Start your streak today! 🎯"
+                                    : streakData.currentStreak === 1
+                                    ? "day — keep it going! 🔥"
+                                    : "days in a row 🔥"}
                             </div>
+                            <div className="mt-4 bg-white/20 rounded-xl p-3 text-sm text-white">
+                                {(() => {
+                                    const nextMilestone = getNextStreakMilestone(streakData.currentStreak);
+                                    const daysLeft = nextMilestone.days - streakData.currentStreak;
+                                    if (daysLeft > 0) {
+                                        return `${daysLeft} more ${daysLeft === 1 ? 'day' : 'days'} for "${nextMilestone.badge}" badge! 🏆`;
+                                    }
+                                    return `You've earned the "${nextMilestone.badge}" badge! 🏆`;
+                                })()}
+                            </div>
+                            {streakData.longestStreak > streakData.currentStreak && (
+                                <div className="mt-3 text-xs text-orange-200">
+                                    Personal best: {streakData.longestStreak} days
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
