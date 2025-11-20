@@ -139,16 +139,13 @@ ADD COLUMN diagram_image TEXT;
 
 ## 🏗️ Current Tasks
 
-* [ ] Chatbot system design:
-    - Redis
-    - Supabase Database
-    - Authentication setup
-* [ ] Chat history linked to user 
-* [ ] User dashboard
-* [ ] Frontend rendering
-* [ ] Data ingestion
-* [ ] Frontend polishing
-* [ ] Pattern analysis
+
+* [ ] User dashboard 
+   - Aggregate question types 
+* [ ] Ingest json files
+* [ ] Frontend polishing 
+* [ ] Paper generator 
+   - Agentic AI pipeline for daily paper questions 
 
 <!-- * [ ] Rate limiting -->
 
@@ -156,14 +153,9 @@ ADD COLUMN diagram_image TEXT;
 
 ## 🔮 Next Tasks
 
-* Implement **question categorization** by subject, chapter, and difficulty for easier filtering. 
 * Add **question versioning** to track changes and updates. 
-* Optimize **VoyageAI embedding usage** for batch operations. 
 * Enhance **diagram compilation** to support multi-page diagrams. 
 * Create **admin panel** to review and approve generated questions. 
-* See bottlenecks, Try to get ⬆️ Accuracy and ⬆️ speed. 
-* Diagram inside database. 
-* Question paper generation - test ui and system. 
 * User progress 
 
 ---

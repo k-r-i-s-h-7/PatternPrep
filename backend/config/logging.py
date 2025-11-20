@@ -54,15 +54,15 @@ def setup_logging():
     console_handler.addFilter(IgnoreMetricsFilter())
 
     # File handler
-    file_handler = logging.FileHandler(log_file, encoding='utf-8')
-    file_handler.setFormatter(formatter)
-    file_handler.addFilter(IgnoreMetricsFilter())
+    # file_handler = logging.FileHandler(log_file, encoding='utf-8')
+    # file_handler.setFormatter(formatter)
+    # file_handler.addFilter(IgnoreMetricsFilter())
 
     # Root logger setup
     root_logger = logging.getLogger()
     root_logger.setLevel(logging.INFO)
     root_logger.addHandler(console_handler)
-    root_logger.addHandler(file_handler)
+    # root_logger.addHandler(file_handler)
 
     print(f"✅ Logging configured. File: {log_file.absolute()}")
 

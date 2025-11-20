@@ -30,7 +30,7 @@ class State(TypedDict):
 
 # === Define Tool ===
 
-async def get_questions(topic: str, type:str) -> str:
+async def get_questions(topic: str, type:str, difficulty:int) -> str:
     """Generates questions using LLMs or retrieves questions from database
     Args: 
         topic: the question generated will be based on this topic
@@ -78,17 +78,18 @@ class Agents:
                     "content": chunk.content,
                     "finish": "yes" if (finish_reason=="stop" or finish_reason=="STOP") else "no"
                 }
-                logging.info(f"The sent response is : {send}")
+                # print(f"chunk content is : {chunk.content}")
+                # logging.info(f"The sent response is : {send}")
                 await websocket.send_json({
                     "type": "chat",
                     "id":str(id),
-                    "content": chunk.content,
+                    "content": chunk.content if isinstance(chunk.content,str) else chunk.content[0]["text"],
                     "finish": "yes" if (finish_reason=="stop" or finish_reason=="STOP") else "no"
                 })
                 logging.info(f"Content sent in websocket : {chunk.content}")
         final_msg = message_chunk_to_message(chunks)
-        logging.info(f"Final message is : {final_msg.content}")
-        return {"messages": final_msg, "final_msg":final_msg}
+        # logging.info(f"Final message is : {final_msg.content}")
+        return {"messages": final_msg, "final_msg":final_msg.content}
 
     async def generate_questions(self,state:State):
         logging.info("Entered generator node: ")
@@ -99,10 +100,12 @@ class Agents:
         args = tool_call["args"]
         topic = args["topic"]
         type = args["type"]
+        difficulty = args["difficulty"]
+        
         if type == "PYQ":
-            pass
+            question = await question_generator(websocket,self.generator,topic, difficulty)
         else:
-            question = await question_generator(websocket,self.generator,topic)
+            question = await question_generator(websocket,self.generator,topic, difficulty)
             logging.info(f"The question generated is : {question}")
 
         return {"final_msg":str(question)}

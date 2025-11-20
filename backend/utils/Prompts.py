@@ -105,7 +105,7 @@ Do not produce code that will cause known parsing errors (unbalanced `$`, unbrac
 End of system instructions.
 
     """),
-    ("user", "{prompt}")
+    ("user", "{prompt}, Difficulty of the question : {difficulty}")
     ])
     improved_prompt = r"""
 You are an AI Question Generator for JEE and CET exams.

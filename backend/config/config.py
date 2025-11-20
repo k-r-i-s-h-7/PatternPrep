@@ -18,6 +18,9 @@ class Config:
     VOYAGE_API_KEY = os.getenv("VOYAGE_API_KEY")
     SUPABASE_URL = os.getenv("SUPABASE_URL")
     SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+    SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET")
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+    REDIS_URL = "redis://localhost:6379/0"
+    BUCKET_NAME = "JEE_Question_images"
 
 config = Config()

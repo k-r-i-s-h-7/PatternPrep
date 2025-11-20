@@ -7,7 +7,7 @@ from models import Question
 voyage_client = VoyageAsyncClient(api_key=config.VOYAGE_API_KEY)
 supabase_client = SupabaseAsyncClient(supabase_url=config.SUPABASE_URL,supabase_key=config.SUPABASE_KEY)
 EMBED_MODEL = "voyage-large-2"
-
+import uuid, cv2, io
 logging = get_logger(__name__)
 # ----------- Embedding Helpers -----------
 async def generate_embedding(
@@ -48,10 +48,12 @@ async def check_existing_topic(embedding: list, threshold: float = 0.85):
         logging.error(f"Similarity search error: {e}")
     return None
 
-async def insert_question_db(question: Question, embedding: list,diagram:str=None):
+async def insert_question_db(question_id:str,question: Question, embedding: list,diagram=None):
     """Insert question + embedding into Supabase."""
     try:
+        
         data = {
+            "id":question_id,
             "question_text": question.question_text,
             "options": question.options,
             "difficulty": question.difficulty,

@@ -2,7 +2,7 @@
 import os
 import pymupdf
 import tempfile,subprocess,base64
-
+import cv2
 async def compile_latex_to_png(latex_code: str) -> str:
     try:
         # Create a temporary directory that will be auto-deleted
@@ -33,11 +33,10 @@ async def compile_latex_to_png(latex_code: str) -> str:
             doc.close()
 
             # Encode PNG to base64
-            with open(png_path, "rb") as img_file:
-                encoded = base64.b64encode(img_file.read()).decode("utf-8")
+            img_array = cv2.imread(png_path, cv2.IMREAD_COLOR)
 
-            return encoded
+            return img_array
 
     except Exception as e:
         print(f"❌ Diagram compile error: {e}")
-        return ""
+        return None
