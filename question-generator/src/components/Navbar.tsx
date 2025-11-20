@@ -45,7 +45,6 @@ export default function Navbar() {
       <div className="hidden md:flex items-center gap-6 text-sm">
         <a href="#features" className="text-gray-600 hover:text-gray-900 font-medium">Features</a>
         <a href="#subjects" className="text-gray-600 hover:text-gray-900 font-medium">Subjects</a>
-        <a href="#testimonials" className="text-gray-600 hover:text-gray-900 font-medium">Success Stories</a>
         <a href="#how-it-works" className="text-gray-600 hover:text-gray-900 font-medium">How It Works</a>
       </div>
 

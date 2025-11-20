@@ -92,30 +92,6 @@ export default function LandingPage() {
     }
   ];
 
-  const testimonials = [
-    {
-      name: "Rahul Sharma",
-      exam: "JEE Advanced 2024",
-      score: "AIR 247",
-      text: "PatternPrep's AI-generated questions helped me identify my weak areas and improve my problem-solving speed significantly.",
-      avatar: "RS"
-    },
-    {
-      name: "Priya Patel",
-      exam: "MHT-CET 2024",
-      score: "99.8 percentile",
-      text: "The instant feedback and detailed solutions made self-study so much more effective. Best platform for CET preparation!",
-      avatar: "PP"
-    },
-    {
-      name: "Arjun Kumar",
-      exam: "JEE Main 2024",
-      score: "98.5 percentile",
-      text: "The adaptive learning feature focused exactly on what I needed. My accuracy improved from 65% to 89% in 2 months.",
-      avatar: "AK"
-    }
-  ];
-
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-200 to-purple-200">
       {/* Navigation */}
@@ -278,54 +254,6 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{step.title}</h3>
                 <p className="text-gray-600">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section id="testimonials" className="py-20 bg-linear-to-br from-blue-50 to-purple-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Success{" "}
-              <span className="bg-linear-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                Stories
-              </span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Join thousands of students who have achieved their dream ranks with PatternPrep
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <div 
-                key={index}
-                className="bg-white rounded-2xl shadow-lg border border-blue-100/50 p-8 hover:shadow-xl transition-all duration-300"
-              >
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold">
-                    {testimonial.avatar}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900">{testimonial.name}</h3>
-                    <p className="text-sm text-gray-600">{testimonial.exam}</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                  ))}
-                </div>
-
-                <p className="text-gray-600 mb-4 leading-relaxed">"{testimonial.text}"</p>
-                
-                <div className="bg-green-50 border border-green-200 rounded-xl p-3">
-                  <div className="text-green-800 font-bold text-center">{testimonial.score}</div>
-                </div>
               </div>
             ))}
           </div>
