@@ -15,6 +15,7 @@ import {
     TrendingUp,
     Calendar,
     Hash,
+    Layers,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -624,6 +625,16 @@ export default function Dashboard() {
                                     <div>
                                         <div className="font-semibold text-gray-800">Performance Analytics</div>
                                         <div className="text-sm text-gray-600">Deep insights & charts</div>
+                                    </div>
+                                </Link>
+
+                                <Link href="/patterns" className="flex items-center gap-3 p-4 bg-orange-50 rounded-xl border border-orange-200 hover:shadow-md transition-all group">
+                                    <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <Layers className="w-5 h-5 text-white" />
+                                    </div>
+                                    <div>
+                                        <div className="font-semibold text-gray-800">Learn Patterns</div>
+                                        <div className="text-sm text-gray-600">11th & 12th chapter patterns</div>
                                     </div>
                                 </Link>
                             </div>
