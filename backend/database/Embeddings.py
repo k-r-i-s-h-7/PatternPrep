@@ -65,7 +65,7 @@ async def insert_question_db(question_id:str,question: Question, embedding: list
             "topic": question.topic,
             "subtopic": question.subtopic,
             "embedding": embedding,
-            "diagram":diagram
+            "diagram": [diagram] if diagram else None
         }
         await supabase_client.table("questions").insert(data).execute()
     except Exception as e:

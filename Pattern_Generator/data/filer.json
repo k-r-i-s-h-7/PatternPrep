@@ -1,0 +1,1090 @@
+{
+    "Year": "2025",
+    "Exam": "JEE Main 2025 (29 Jan Shift 2)",
+    "Questions": [
+        {
+            "Question_text": "Let $f(x)=\\int_0^x t(t^2-9t+20)\\,dt$, $1\\le x\\le 5$. If the range of $f$ is $[\\alpha,\\beta]$, then $4(\\alpha+\\beta)$ equals:",
+            "Options": [
+                "(1) 253",
+                "(2) 154",
+                "(3) 125",
+                "(4) 157"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Calculus",
+            "Subtopic": "Definite Integral and Range",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let $\\vec a$ be a unit vector perpendicular to the vectors $\\vec b=\\hat i-2\\hat j+3\\hat k$ and $\\vec c=2\\hat i+3\\hat j-\\hat k$, and makes an angle of $\\cos^{-1}(-\\tfrac13)$ with the vector $\\hat i+\\hat j+\\hat k$. If $\\vec a$ makes an angle of $\\tfrac{\\pi}{3}$ with the vector $\\hat i+\\alpha\\hat j+\\hat k$, then the value of $\\alpha$ is:",
+            "Options": [
+                "(1) $\\sqrt{6}$",
+                "(2) $-\\sqrt{6}$",
+                "(3) $-\\sqrt{3}$",
+                "(4) $\\sqrt{3}$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Vectors and 3D Geometry",
+            "Subtopic": "Vector algebra and angles",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "If for the solution curve $y=f(x)$ of the differential equation $\\dfrac{dy}{dx}+ (\\tan x)y=\\dfrac{2+\\sec x}{(1+2\\sec x)^2}$, $x\\in(-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2})$, $f(\\tfrac{\\pi}{3})=\\tfrac{\\sqrt3}{10}$, then $f(\\tfrac{\\pi}{4})$ is equal to:",
+            "Options": [
+                "(1) $\\dfrac{\\sqrt3+1}{10(4+\\sqrt3)}$",
+                "(2) $\\dfrac{5-\\sqrt3}{2\\sqrt2}$",
+                "(3) $\\dfrac{9\\sqrt3+3}{10(4+\\sqrt3)}$",
+                "(4) $\\dfrac{4-\\sqrt2}{14}$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Differential Equations",
+            "Subtopic": "First order linear DE",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let $P$ be the foot of the perpendicular from the point $(1,2,2)$ on the line $L:\\ \\dfrac{x-1}{1}=\\dfrac{y+1}{2}=\\dfrac{z-2}{-1}$. Let the line $\\vec r=(-\\hat i+\\hat j-2\\hat k)+\\lambda(\\hat i-\\hat j+\\hat k)$, $\\lambda\\in\\mathbb R$, intersect the line $L$ at $Q$. Then $2(PQ)^2$ is equal to:",
+            "Options": [
+                "(1) 25",
+                "(2) 19",
+                "(3) 29",
+                "(4) 27"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Vectors and 3D Geometry",
+            "Subtopic": "Distance between points/lines",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let $A=[a_{ij}]$ be a matrix of order $3\\times 3$, with $a_{ij}=(\\sqrt2)^{i+j}$. If the sum of all the elements in the third row of $A^2$ is $\\alpha+\\beta\\sqrt2$, $\\alpha,\\beta\\in\\mathbb Z$, then $\\alpha+\\beta$ is equal to:",
+            "Options": [
+                "(1) 280",
+                "(2) 224",
+                "(3) 210",
+                "(4) 168"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Matrices",
+            "Subtopic": "Matrix powers and row sums",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let the line $x+y=1$ meet the axes of $x$ and $y$ at $A$ and $B$, respectively. A right angled triangle $AMN$ is inscribed in the triangle $OAB$, where $O$ is the origin and the points $M$ and $N$ lie on the lines $OB$ and $AB$, respectively. If the area of the triangle $AMN$ is $\\tfrac{4}{9}$ of the area of the triangle $OAB$ and $AN:NB=\\lambda:1$, then the sum of all possible value(s) of $\\lambda$ is:",
+            "Options": [
+                "(1) 2",
+                "(2) $\\tfrac{5}{2}$",
+                "(3) $\\tfrac{1}{2}$",
+                "(4) $\\tfrac{13}{6}$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Coordinate Geometry",
+            "Subtopic": "Area ratio in triangles",
+            "Answer": "(1)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "If all the words with or without meaning made using all the letters of the word \"KANPUR\" are arranged as in a dictionary, then the word at 440th position in this arrangement, is:",
+            "Options": [
+                "(1) PRNAUK",
+                "(2) PRKANU",
+                "(3) PRKAUN",
+                "(4) PRNAKU"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Permutations and Combinations",
+            "Subtopic": "Dictionary order of words",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "If the set of all $a\\in\\mathbb R$, for which the equation $2x^2+(a-5)x+15=3a$ has no real root, is the interval $(\\alpha,\\beta)$, and $X=\\{x\\in\\mathbb Z:\\ \\alpha<x<\\beta\\}$, then $\\sum_{x\\in X}x^2$ is equal to:",
+            "Options": [
+                "(1) 2109",
+                "(2) 2129",
+                "(3) 2119",
+                "(4) 2139"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Quadratic Equations",
+            "Subtopic": "Discriminant and parameter range",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let $A=[a_{ij}]$ be a $2\\times 2$ matrix such that $a_{ij}\\in\\{0,1\\}$ for all $i$ and $j$. Let the random variable $X$ denote the possible values of the determinant of the matrix $A$. Then, the variance of $X$ is:",
+            "Options": [
+                "(1) $\\dfrac{3}{4}$",
+                "(2) $\\dfrac{5}{8}$",
+                "(3) $\\dfrac{3}{8}$",
+                "(4) $\\dfrac{1}{4}$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Probability",
+            "Subtopic": "Discrete RV from random matrices",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let the function $f(x)=(x^2+1)|x^2-ax+2|+\\cos|x|$ be not differentiable at the two points $x=\\alpha=2$ and $x=\\beta$. Then the distance of the point $(\\alpha,\\beta)$ from the line $12x+5y+10=0$ is equal to:",
+            "Options": [
+                "(1) 5",
+                "(2) 4",
+                "(3) 3",
+                "(4) 2"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Differentiability",
+            "Subtopic": "Points of non-differentiability of absolute value functions",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let the area enclosed between the curves $|y|=1-x^2$ and $x^2+y^2=1$ be $\\alpha$. If $9\\alpha=\\beta\\pi+\\gamma$; $\\beta,\\gamma$ are integers, then the value of $|\\beta-\\gamma|$ equals.",
+            "Options": [
+                "(1) 27",
+                "(2) 33",
+                "(3) 15",
+                "(4) 18"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Area Bounded by Curves",
+            "Subtopic": "Circle and parabola-like curves",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "The remainder, when $7^{103}$ is divided by 23, is equal to:",
+            "Options": [
+                "(1) 6",
+                "(2) 17",
+                "(3) 9",
+                "(4) 14"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Number Theory",
+            "Subtopic": "Modular arithmetic",
+            "Answer": "(4)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_13"]
+        },
+        {
+            "Question_text": "If $\\alpha x+\\beta y=109$ is the equation of the chord of the ellipse $\\dfrac{x^2}{9}+\\dfrac{y^2}{4}=1$, whose mid point is $\\left(\\dfrac{5}{2},\\dfrac{1}{2}\\right)$, then $\\alpha+\\beta$ is equal to:",
+            "Options": [
+                "(1) 58",
+                "(2) 46",
+                "(3) 37",
+                "(4) 72"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Conic Sections",
+            "Subtopic": "Chord with given midpoint (ellipse)",
+            "Answer": "(1)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "If the domain of the function $\\log_5(18x-x^2-77)$ is $(\\alpha,\\beta)$ and the domain of the function $\\log_{(x-1)}\\!\\left(\\dfrac{2x^2+3x-2}{x^2-3x-4}\\right)$ is $(\\gamma,\\delta)$, then $\\alpha^2+\\beta^2+\\gamma^2$ is equal to:",
+            "Options": [
+                "(1) 195",
+                "(2) 179",
+                "(3) 186",
+                "(4) 174"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Functions",
+            "Subtopic": "Logarithmic function domain",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let a circle $C$ pass through the points $(4,2)$ and $(0,2)$, and its centre lie on $3x+2y+2=0$. Then the length of the chord, of the circle $C$, whose mid-point is $(1,2)$, is:",
+            "Options": [
+                "(1) $\\sqrt{3}$",
+                "(2) $2\\sqrt{2}$",
+                "(3) $2\\sqrt{3}$",
+                "(4) $4\\sqrt{2}$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Coordinate Geometry",
+            "Subtopic": "Circle from conditions",
+            "Answer": "(3)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_18",
+            "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_15"]
+        },
+        {
+            "Question_text": "Let a straight line $L$ pass through the point $P(2,-1,3)$ and be perpendicular to the lines $\\dfrac{x-1}{2}=\\dfrac{y+1}{1}=\\dfrac{z-3}{-2}$ and $\\dfrac{x-3}{1}=\\dfrac{y-2}{3}=\\dfrac{z+2}{4}$. If the line $L$ intersects the $yz$-plane at the point $Q$, then the distance between the points $P$ and $Q$ is:",
+            "Options": [
+                "(1) $\\sqrt{10}$",
+                "(2) $2\\sqrt{3}$",
+                "(3) $2$",
+                "(4) $3$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Vectors and 3D Geometry",
+            "Subtopic": "Common perpendicular direction and distance",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Bag 1 contains 4 white balls and 5 black balls, and Bag 2 contains $n$ white balls and 3 black balls. One ball is drawn randomly from Bag 1 and transferred to Bag 2. A ball is then drawn randomly from Bag 2. If the probability, that the ball drawn is white, is $\\dfrac{29}{45}$, then $n$ is equal to:",
+            "Options": [
+                "(1) 6",
+                "(2) 3",
+                "(3) 5",
+                "(4) 4"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Probability",
+            "Subtopic": "Conditional probability and total probability",
+            "Answer": "(1)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let $\\alpha,\\beta\\ (\\alpha\\ne\\beta)$ be the values of $m$, for which the equations $x+y+z=1;\\ x+2y+4z=m$ and $x+4y+10z=m^2$ have infinitely many solutions. Then the value of $\\sum_{n=1}^{10}(n^{\\alpha}+n^{\\beta})$ is equal to:",
+            "Options": [
+                "(1) 3080",
+                "(2) 560",
+                "(3) 3410",
+                "(4) 440"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Linear Algebra",
+            "Subtopic": "Consistency and parameter values",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let $S=\\mathbb N\\cup\\{0\\}$. Define a relation $R$ from $S$ to $\\mathbb R$ by: $R=\\{(x,y): \\ln y=x\\,\\ln(\\tfrac{2}{5}),\\ x\\in S,\\ y\\in\\mathbb R\\}$. Then, the sum of all the elements in the range of $R$ is equal to:",
+            "Options": [
+                "(1) $\\dfrac{10}{9}$",
+                "(2) $\\dfrac{3}{2}$",
+                "(3) $\\dfrac{5}{2}$",
+                "(4) $\\dfrac{5}{3}$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Sequences and Series / Functions",
+            "Subtopic": "Geometric progression values from relation",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "If $\\sin x+\\sin^2 x=1$, $x\\in(0,\\tfrac{\\pi}{2})$, then $(\\cos^{12}x+\\tan^{12}x)+3(\\cos^{10}x+\\tan^{10}x+\\cos^8x+\\tan^8x)+(\\cos^6x+\\tan^6x)$ is equal to:",
+            "Options": [
+                "(1) 4",
+                "(2) 1",
+                "(3) 3",
+                "(4) 2"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Trigonometry",
+            "Subtopic": "Trigonometric identities",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "$24\\displaystyle\\int_0^{\\pi/4}\\big(\\sin 4x-\\tfrac{\\pi}{12}+[2\\sin x]\\big)\\,dx=2\\pi+\\alpha$, where $[\\cdot]$ denotes the greatest integer function. Then $\\alpha$ is equal to _______.",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Integration",
+            "Subtopic": "GIF inside integral",
+            "Answer": "12",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let $a_1,a_2,\\ldots,a_{2024}$ be an Arithmetic Progression such that $a_1+(a_5+a_{10}+a_{15}+\\ldots+a_{2020})+a_{2024}=2233$. Then $a_1+a_2+\\ldots+a_{2024}$ is equal to _______",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Sequences and Series",
+            "Subtopic": "AP sum and terms",
+            "Answer": "11132",
+            "Solution": ""
+        },
+        {
+            "Question_text": "If $\\displaystyle\\lim_{t\\to 0}\\left(\\int_0^1(3x+5)^t\\,dx\\right)^{\\frac{1}{t}}=\\alpha\\left(\\tfrac{8}{5}\\right)^{\\!2/3}$, then $\\alpha$ is equal to ________",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Limits",
+            "Subtopic": "Limit involving exponential form",
+            "Answer": "64",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let $y^2=12x$ be the parabola and $S$ be its focus. Let $PQ$ be a focal chord of the parabola such that $(SP)(SQ)=\\dfrac{147}{4}$. Let $C$ be the circle described taking $PQ$ as a diameter. If the equation of a circle $C$ is $64x^2+64y^2-\\alpha x-64\\sqrt{3}\\,y=\\beta$ then $\\beta-\\alpha$ is equal to ________.",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Conic Sections",
+            "Subtopic": "Parabola focal chord and circle",
+            "Answer": "1328",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Let integers $a,b\\in[-3,3]$ be such that $a+b\\ne 0$. Then the number of all possible ordered pairs $(a,b)$, for which $\\left|\\dfrac{z-a}{z+b}\\right|=1$ and $\\begin{vmatrix} z+1 & \\omega & \\omega^2 \\\\ \\omega & z+\\omega^2 & 1 \\\\ \\omega^2 & 1 & z+\\omega \\end{vmatrix}=1,\\ z\\in\\mathbb C$ where $\\omega$ and $\\omega^2$ are the roots of $x^2+x+1=0$, is equal to ________.",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Mathematics",
+            "Topic": "Complex Numbers and Determinants",
+            "Subtopic": "Locus and determinant condition",
+            "Answer": "10",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).\n\nAssertion (A): Three identical spheres of same mass undergo one dimensional motion with initial velocities $v_A=5\\,\\text{m/s},\\ v_B=2\\,\\text{m/s},\\ v_C=4\\,\\text{m/s}$. If we wait sufficiently long for elastic collision to happen, then $v_A=4\\,\\text{m/s},\\ v_B=2\\,\\text{m/s},\\ v_C=5\\,\\text{m/s}$ will be the final velocities.\n\nReason (R): In an elastic collision between identical masses, two objects exchange their velocities.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
+            "Options": [
+                "(1) (A) is false but (R) is true",
+                "(2) Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+                "(3) Both (A) and (R) are true and (R) is the correct explanation of (A)",
+                "(4) (A) is true but (R) is false"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Mechanics",
+            "Subtopic": "Collisions (Assertion-Reason)",
+            "Answer": "(1)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_1"]
+        },
+        {
+            "Question_text": "Two identical symmetric double convex lenses of focal length f are cut into two equal parts $L_1,L_2$ by AB plane and $L_3,L_4$ by XY plane respectively (as described). The ratio of focal lengths of lenses $L_1$ and $L_3$ is",
+            "Options": [
+                "(1) 1:1",
+                "(2) 1:2",
+                "(3) 1:4",
+                "(4) 2:1"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Optics",
+            "Subtopic": "Lens cut and focal length",
+            "Answer": "(2)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_2"]
+        },
+        {
+            "Question_text": "Two bodies A and B of equal mass are suspended from two massless springs of spring constant $k_1$ and $k_2$, respectively. If the bodies oscillate vertically such that their amplitudes are equal, the ratio of the maximum velocity of A to the maximum velocity of B is",
+            "Options": [
+                "(1) $\\dfrac{k_1}{k_2}$",
+                "(2) $\\sqrt{\\dfrac{k_1}{k_2}}$",
+                "(3) $\\sqrt{\\dfrac{k_2}{k_1}}$",
+                "(4) $\\dfrac{k_2}{k_1}$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "SHM",
+            "Subtopic": "Max speed proportional to angular frequency",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).\n\nAssertion (A): With the increase in the pressure of an ideal gas, the volume falls off more rapidly in an isothermal process in comparison to the adiabatic process.\n\nReason (R): In isothermal process, $PV=\\text{constant}$, while in adiabatic process $PV^{\\gamma}=\\text{constant}$. Here $\\gamma$ is the ratio of specific heats, $P$ is the pressure and $V$ is the volume of the ideal gas.\n\nChoose the correct answer:",
+            "Options": [
+                "(1) Both (A) and (R) are true and (R) is the correct explanation of (A)",
+                "(2) Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+                "(3) (A) is true but (R) is false",
+                "(4) (A) is false but (R) is true"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Thermodynamics",
+            "Subtopic": "Isothermal vs adiabatic",
+            "Answer": "(1)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "A digital logic circuit is shown (AND/OR network). The truth table for the circuit is to be identified.",
+            "Options": [
+                "(1) Table: 00→0, 10→0, 11→0, 01→1",
+                "(2) Table: 00→0, 11→1, 10→1, 01→1",
+                "(3) Table: 00→0, 10→1, 01→0, 11→0",
+                "(4) Table: 00→0, 01→1, 10→1, 11→0"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Electronics",
+            "Subtopic": "Logic gates truth table",
+            "Answer": "(4)",
+            "Solution": "",
+            "Diagram":[
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_3",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_4",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_5",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_6",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_7"
+                ]
+        },
+        {
+            "Question_text": "The difference of temperature in a material can convert heat energy into electrical energy. To harvest the heat energy, the material should have",
+            "Options": [
+                "(1) high thermal conductivity and high electrical conductivity",
+                "(2) low thermal conductivity and low electrical conductivity",
+                "(3) high thermal conductivity and low electrical conductivity",
+                "(4) low thermal conductivity and high electrical conductivity"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Thermoelectricity",
+            "Subtopic": "Figure of merit and desired properties",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Match List - I with List - II.\nList - I: (A) Young's Modulus (B) Torque (C) Coefficient of Viscosity (D) Gravitational Constant\nList - II: (I) $\\mathrm{M\\,L^{-1}\\,T^{-1}}$ (II) $\\mathrm{M\\,L^{-1}\\,T^{-2}}$ (III) $\\mathrm{M^{-1}\\,L^{3}\\,T^{-2}}$ (IV) $\\mathrm{M\\,L^{2}\\,T^{-2}}$",
+            "Options": [
+                "(1) (A)-(I), (B)-(III), (C)-(II), (D)-(IV)",
+                "(2) (A)-(IV), (B)-(II), (C)-(III), (D)-(I)",
+                "(3) (A)-(II), (B)-(IV), (C)-(I), (D)-(III)",
+                "(4) (A)-(II), (B)-(I), (C)-(IV), (D)-(III)"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Dimensional Analysis",
+            "Subtopic": "Physical dimensions matching",
+            "Answer": "(3)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_8"]
+        },
+        {
+            "Question_text": "A sand dropper drops sand of mass $m(t)$ on a conveyer belt at a rate proportional to $\\sqrt v$, the speed of the belt, i.e. $\\dfrac{dm}{dt}\\propto\\sqrt v$. If $P$ is the power delivered to run the belt at constant speed then which relation is true?",
+            "Options": [
+                "(1) $P\\propto\\sqrt v$",
+                "(2) $P\\propto v$",
+                "(3) $P^2\\propto v^5$",
+                "(4) $P^2\\propto v^3$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Mechanics",
+            "Subtopic": "Variable mass and power-speed relation",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Three equal masses $m$ are kept at vertices (A,B,C) of an equilateral triangle of side $a$ in free space. At $t=0$, they are given initial velocities $\\vec V_A=V_0\\,\\hat{AC}$, $\\vec V_B=V_0\\,\\hat{BA}$ and $\\vec V_C=V_0\\,\\hat{CB}$. If the three masses interact gravitationally, the magnitude of the net angular momentum of the system at the point of collision is:",
+            "Options": [
+                "(1) $3amV_0$",
+                "(2) $\\dfrac{3}{2}amV_0$",
+                "(3) $\\dfrac{\\sqrt{3}}{2}amV_0$",
+                "(4) $\\dfrac{1}{2}amV_0$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Mechanics",
+            "Subtopic": "Angular momentum of system",
+            "Answer": "(3)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_9"]
+        },
+        {
+            "Question_text": "The number of spectral lines emitted by atomic hydrogen that is in the 4th energy level, is",
+            "Options": [
+                "(1) 3",
+                "(2) 1",
+                "(3) 6",
+                "(4) 0"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Modern Physics",
+            "Subtopic": "Hydrogen spectrum transitions",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "A convex lens made of glass ($n=1.5$) has focal length 24 cm in air. When it is totally immersed in water ($n=1.33$), its focal length changes to",
+            "Options": [
+                "(1) 24 cm",
+                "(2) 96 cm",
+                "(3) 48 cm",
+                "(4) 72 cm"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Optics",
+            "Subtopic": "Lens maker in different media",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "In an experiment with photoelectric effect, the stopping potential,",
+            "Options": [
+                "(1) increases with increase in the intensity of the incident light",
+                "(2) decreases with increase in the intensity of the incident light",
+                "(3) increases with increase in the wavelength of the incident light",
+                "(4) is $\\left(\\dfrac{1}{e}\\right)$ times the maximum kinetic energy of the emitted photoelectrons"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Modern Physics",
+            "Subtopic": "Photoelectric effect concepts",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "A capacitor $C_1=6\\,\\mu\\text F$ is charged to $V_0=5$ V using a 5 V battery. The battery is removed and another capacitor $C_2=12\\,\\mu\\text F$ is inserted in place of the battery. When the switch S is closed, charge flows until equilibrium. What are the charges $(q_1,q_2)$ on $C_1$ and $C_2$ at equilibrium?",
+            "Options": [
+                "(1) $q_1=10\\,\\mu\\text C,\\ q_2=20\\,\\mu\\text C$",
+                "(2) $q_1=30\\,\\mu\\text C,\\ q_2=15\\,\\mu\\text C$",
+                "(3) $q_1=20\\,\\mu\\text C,\\ q_2=10\\,\\mu\\text C$",
+                "(4) $q_1=15\\,\\mu\\text C,\\ q_2=30\\,\\mu\\text C$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Electrostatics",
+            "Subtopic": "Charge sharing between capacitors",
+            "Answer": "(1)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_10"]
+            
+        },
+        {
+            "Question_text": "A plane electromagnetic wave propagates along the +x direction in free space. The components of the electric field $\\vec E$ and magnetic field $\\vec B$ associated with the wave in Cartesian frame are",
+            "Options": [
+                "(1) $E_x,\\ B_y$",
+                "(2) $E_y,\\ B_z$",
+                "(3) $E_z,\\ B_y$",
+                "(4) $E_y,\\ B_x$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Electromagnetic Waves",
+            "Subtopic": "Transverse fields orientation",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "A cup of coffee cools from 90°C to 80°C in $t$ minutes when the room temperature is 20°C. The time taken by a similar cup to cool from 80°C to 60°C at the same room temperature is:",
+            "Options": [
+                "(1) $\\dfrac{13}{10}t$",
+                "(2) $\\dfrac{10}{13}t$",
+                "(3) $\\dfrac{5}{13}t$",
+                "(4) $\\dfrac{13}{5}t$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Heat and Thermodynamics",
+            "Subtopic": "Newton’s law of cooling",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Two concave refracting surfaces of equal radii of curvature and refractive index 1.5 face each other in air as shown. A point object O is placed midway between P and B. The separation between the images of O, formed by each refracting surface is:",
+            "Options": [
+                "(1) $0.214\\,R$",
+                "(2) $0.411\\,R$",
+                "(3) $0.124\\,R$",
+                "(4) $0.114\\,R$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Optics",
+            "Subtopic": "Refraction at spherical surfaces",
+            "Answer": "(4)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_11"]
+        },
+        {
+            "Question_text": "A poly-atomic molecule ($C_V=3R,\\ C_P=4R$) goes from A $(P_A=10^5\\,\\text{Pa}, V_A=4\\times 10^{-6}\\,\\text{m}^3)$ to B $(P_B=5\\times 10^4\\,\\text{Pa}, V_B=6\\times 10^{-6}\\,\\text{m}^3)$ adiabatically and B to C $(P_C=10^4\\,\\text{Pa}, V_C=8\\times 10^{-6}\\,\\text{m}^3)$ isothermally. The net heat absorbed per mole is:",
+            "Options": [
+                "(1) $500R(\\ln 3+\\ln 4)$",
+                "(2) $450R(\\ln 4-\\ln 3)$",
+                "(3) $500R\\ln 2$",
+                "(4) $400R\\ln 4$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Thermodynamics",
+            "Subtopic": "Adiabatic and isothermal processes",
+            "Answer": "(2)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_12"]
+        },
+        {
+            "Question_text": "Match List - I with List - II.\nList - I: (A) Magnetic induction (B) Magnetic intensity (C) Magnetic flux (D) Magnetic moment\nList - II: (I) Ampere meter$^2$ (II) Weber (III) Gauss (IV) Ampere/meter",
+            "Options": [
+                "(1) (A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+                "(2) (A)-(III), (B)-(IV), (C)-(I), (D)-(II)",
+                "(3) (A)-(III), (B)-(II), (C)-(I), (D)-(IV)",
+                "(4) (A)-(III), (B)-(IV), (C)-(II), (D)-(I)"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Magnetism",
+            "Subtopic": "Units and quantities",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "A point charge causes an electric flux of $-2\\times 10^{4}\\ \\text{N m}^2\\text{C}^{-1}$ to pass through a spherical Gaussian surface of radius 8.0 cm, centred on the charge. The value of the point charge is: ($\\varepsilon_0=8.85\\times 10^{-12}\\ \\text{C}^2\\text{N}^{-1}\\text{m}^{-2}$)",
+            "Options": [
+                "(1) $15.7\\times 10^{-8}\\,\\text C$",
+                "(2) $17.7\\times 10^{-8}\\,\\text C$",
+                "(3) $-15.7\\times 10^{-8}\\,\\text C$",
+                "(4) $-17.7\\times 10^{-8}\\,\\text C$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Electrostatics",
+            "Subtopic": "Gauss’s law and charge",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "An electric dipole is placed at a distance of 2 cm from an infinite plane sheet having positive surface charge density $\\sigma_0$. Choose the correct option:",
+            "Options": [
+                "(1) Potential energy and torque both are maximum.",
+                "(2) Torque on dipole is zero and net force is directed away from the sheet.",
+                "(3) Torque on dipole is zero and net force acts towards the sheet.",
+                "(4) Potential energy of dipole is minimum and torque is zero."
+            ],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Electrostatics",
+            "Subtopic": "Dipole in uniform electric field",
+            "Answer": "(4)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_13"]
+        },
+        {
+            "Question_text": "The magnetic field inside a 200 turns solenoid of radius 10 cm is $2.9\\times 10^{-4}$ Tesla. If the solenoid carries a current of 0.29 A, then the length of the solenoid is ________ $\\pi$cm.",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Magnetism",
+            "Subtopic": "Field in solenoid",
+            "Answer": "8",
+            "Solution": ""
+        },
+        {
+            "Question_text": "A parallel plate capacitor with circular plates of radius 10 cm is being charged by a constant current of 0.15 A. If the rate of change of potential difference is $7\\times 10^{8}$ V/s then the integer value of the distance between the plates is ________ $\\mu$m. (Take $\\varepsilon_0=9\\times 10^{-12}$ F/m, $\\pi=22/7$)",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Electromagnetism",
+            "Subtopic": "Displacement current and capacitance",
+            "Answer": "1320",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Two planets, A and B are orbiting a common star in circular orbits of radii $R_A$ and $R_B$ with $R_B=2R_A$. Planet B is $4\\sqrt{2}$ times more massive than A. The ratio $\\left(\\dfrac{L_B}{L_A}\\right)$ of angular momentum of B to that of A is closest to integer ________.",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Gravitation",
+            "Subtopic": "Orbital angular momentum scaling",
+            "Answer": "8",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Two cars P and Q are moving on a road in the same direction. Acceleration of car P increases linearly with time whereas Q moves with a constant acceleration. Both cars cross each other at time $t=0$ for the first time. The maximum possible number of crossing(s) (including the crossing at $t=0$) is ________.",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Kinematics",
+            "Subtopic": "Relative motion and crossings",
+            "Answer": "3",
+            "Solution": ""
+        },
+        {
+            "Question_text": "A physical quantity $Q=\\dfrac{ab^4}{cd}$ where $a=(60\\pm 3)$ Pa; $b=(20\\pm 0.1)$ m; $c=(40\\pm 0.2)$ N s m$^{-2}$ and $d=(50\\pm 0.1)$ m. The percentage error in $Q$ is $\\dfrac{x}{1000}$, where $x=$ ________.",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Physics",
+            "Topic": "Error Analysis",
+            "Subtopic": "Propagation of errors",
+            "Answer": "7700",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Consider the equilibrium CO(g) + 3H$_2$(g) $\\rightleftharpoons$ CH$_4$(g) + H$_2$O(g). If the pressure applied over the system increases twofold at constant temperature then: (A) Concentration of reactants and products increases. (B) Equilibrium shifts in forward direction. (C) Equilibrium constant increases since concentration of products increases. (D) Equilibrium constant remains unchanged as concentration of reactants and products remain same. Choose the correct answer:",
+            "Options": [
+                "(1) (A), (B) and (C) only",
+                "(2) (A) and (B) only",
+                "(3) (A), (B) and (D) only",
+                "(4) (B) and (C) only"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Chemical Equilibrium",
+            "Subtopic": "Le Chatelier and K dependence",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Drug X becomes ineffective after 50% decomposition. The original concentration of drug in a bottle was 16 mg/mL which becomes 4 mg/mL in 12 months. The expiry time of the drug in months is ________. Assume first order kinetics.",
+            "Options": [
+                "(1) 2",
+                "(2) 6",
+                "(3) 12",
+                "(4) 3"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Chemical Kinetics",
+            "Subtopic": "First order decay and half-life",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "O$_2$ gas will be evolved as a product of electrolysis of: (A) an aqueous solution of AgNO$_3$ using silver electrodes. (B) an aqueous solution of AgNO$_3$ using platinum electrodes. (C) a dilute solution of H$_2$SO$_4$ using platinum electrodes. (D) a high concentration solution of H$_2$SO$_4$ using platinum electrodes. Choose the correct answer:",
+            "Options": [
+                "(1) (A) and (C) only",
+                "(2) (B) and (C) only",
+                "(3) (A) and (D) only",
+                "(4) (B) and (D) only"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Electrochemistry",
+            "Subtopic": "Electrolysis products",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Identify the homoleptic complexes with odd number of d electrons in the central metal: (A) [FeO$_4$]$^{2-}$ (B) [Fe(CN)$_6$]$^{3-}$ (C) [Fe(CN)$_5$NO]$^{2-}$ (D) [CoCl$_4$]$^{2-}$ (E) [Co(H$_2$O)$_3$F$_3$]. Choose the correct answer:",
+            "Options": [
+                "(1) (A), (B) and (D) only",
+                "(2) (C) and (E) only",
+                "(3) (B) and (D) only",
+                "(4) (A), (C) and (E) only"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Coordination Compounds",
+            "Subtopic": "d-electron count and homoleptic",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Which one of the following, with HBr will give a phenol?",
+            "Options": [
+                "(1) Benzene–CH$_2$–C(OCH$_3$)$_2$–H (acetal type)",
+                "(2) Phenoxy–C(CH$_3$)$_3$ (tert-alkyl aryl ether)",
+                "(3) Methoxybenzene (anisole)",
+                "(4) Benzyl–OCH$_3$ (benzyl methyl ether)"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Alcohols Phenols Ethers",
+            "Subtopic": "Cleavage of ethers with HBr",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        
+        {
+            "Question_text": "Given below are two statements:\nStatement (I): NaCl is added to the ice at 0°C, present in the ice cream box to prevent the melting of ice cream.\nStatement (II): On addition of NaCl to ice at 0°C, there is a depression in freezing point.\nChoose the correct answer:",
+            "Options": [
+                "(1) Both Statement I and Statement II are false",
+                "(2) Statement I is false but Statement II is true",
+                "(3) Statement I is true but Statement II is false",
+                "(4) Both Statement I and Statement II are true"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Solutions and Colligative Properties",
+            "Subtopic": "Freezing point depression",
+            "Answer": "(4)",
+            "Solution": "",
+            "Diagram":[
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_14",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_15",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_16",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_17"
+                ]
+        },
+        {
+            "Question_text": "Match List - I with List - II:\nList - I (Applications): (A) Transistors (B) Hearing aids (C) Invertors (D) Apollo space ship\nList - II (Batteries/Cell): (I) Anode-Zn/Hg; Cathode-HgO+C (II) Hydrogen fuel cell (III) Anode-Zn; Cathode-Carbon (IV) Anode-Pb; Cathode-Pb/PbO$_2$",
+            "Options": [
+                "(1) (A)-(III), (B)-(II), (C)-(IV), (D)-(I)",
+                "(2) (A)-(II), (B)-(III), (C)-(IV), (D)-(I)",
+                "(3) (A)-(III), (B)-(I), (C)-(IV), (D)-(II)",
+                "(4) (A)-(IV), (B)-(III), (C)-(II), (D)-(I)"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Electrochemistry",
+            "Subtopic": "Batteries and applications",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "For hydrogen like species, which of the following graphs provides the most appropriate representation of $E$ vs $Z$ plot for a constant $n$? [E: Energy of stationary state (negative), Z: atomic number, n = principal quantum number]",
+            "Options": [
+                "(1) Negative energy magnitudes decreasing (more negative) as Z increases",
+                "(2) Negative energy with different trend",
+                "(3) Positive energy increasing with Z",
+                "(4) Positive energy increasing with Z (variant)"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Atomic Structure",
+            "Subtopic": "Energy vs Z for hydrogenic atom",
+            "Answer": "(1)",
+            "Solution": "",
+            "Diagram":[
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_18",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_19",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_20",
+                "https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_21"
+                ]
+        },
+        {
+            "Question_text": "Which one of the following reaction sequences will give an azo dye?",
+            "Options": [
+                "(1) Nitrobenzene → (i) Sn/HCl → Aniline → (ii) NaNO$_2$/HCl (diazotization) → (iii) $\\beta$-naphthol, NaOH (coupling)",
+                "(2) Benzonitrile → (i) 70% H$_2$SO$_4$ → (ii) PCl$_5$ → (iii) cyclohexylamine",
+                "(3) Aniline → (i) HCl/NaNO$_2$ → (ii) Toluene",
+                "(4) Benzenesulphonic acid → (i) SOCl$_2$ → (ii) NH$_3$ → (iii) Benzyl chloride"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Aromatic Compounds",
+            "Subtopic": "Diazotization and coupling (azo dye)",
+            "Answer": "(1)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_22"]
+        },
+        {
+            "Question_text": "Identify the essential amino acids from below: (A) Valine (B) Proline (C) Lysine (D) Threonine (E) Tyrosine",
+            "Options": [
+                "(1) (A), (C) and (E) only",
+                "(2) (A), (C) and (D) only",
+                "(3) (C), (D) and (E) only",
+                "(4) (B), (C) and (E) only"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Biomolecules",
+            "Subtopic": "Essential amino acids",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "The calculated spin-only magnetic moments of K$_3$[Fe(OH)$_6$] and K$_4$[Fe(OH)$_6$] respectively are:",
+            "Options": [
+                "(1) 3.87 and 4.90 B.M.",
+                "(2) 4.90 and 5.92 B.M.",
+                "(3) 4.90 and 4.90 B.M.",
+                "(4) 5.92 and 4.90 B.M."
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Coordination Compounds",
+            "Subtopic": "Magnetic moment (spin-only)",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "The type of oxide formed by the element among Li, Na, Be, Mg, B and Al that has the least atomic radius is:",
+            "Options": [
+                "(1) A$_2$O",
+                "(2) A$_2$O$_3$",
+                "(3) AO$_2$",
+                "(4) AO"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "s- and p-Block Elements",
+            "Subtopic": "Nature of oxides vs element",
+            "Answer": "(2)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Total number of sigma ($\\sigma$) and pi ($\\pi$) bonds respectively present in hex-1-en-4-yne are:",
+            "Options": [
+                "(1) 3 and 13",
+                "(2) 11 and 3",
+                "(3) 13 and 3",
+                "(4) 14 and 3"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Organic Chemistry Basics",
+            "Subtopic": "Bond counting",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "First ionisation enthalpy values of first four group 15 elements are given below. Choose the correct value for the element that is a main component of apatite family:",
+            "Options": [
+                "(1) 1402 kJ mol$^{-1}$",
+                "(2) 834 kJ mol$^{-1}$",
+                "(3) 1012 kJ mol$^{-1}$",
+                "(4) 947 kJ mol$^{-1}$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Periodic Properties",
+            "Subtopic": "Ionization enthalpy identification",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Given below are two statements:\nStatement (I): On nitration of m-xylene with HNO$_3$, H$_2$SO$_4$ followed by oxidation, 4-nitrobenzene-1,3-dicarboxylic acid is obtained as the major product.\nStatement (II): $-\\mathrm{CH}_3$ group is o/p-directing while $-\\mathrm{NO}_2$ group is m-directing group.\nChoose the correct answer:",
+            "Options": [
+                "(1) Both Statement I and Statement II are false",
+                "(2) Statement I is false but Statement II is true",
+                "(3) Statement I is true but Statement II is false",
+                "(4) Both Statement I and Statement II are true"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Aromatic Substitution",
+            "Subtopic": "Directing effects and oxidation",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Which among the following halides will generate the most stable carbocation in the nucleophilic substitution reaction?",
+            "Options": [
+                "(1) Allylic/cyclohexenyl bromide",
+                "(2) Bridgehead bromide (non-benzylic)",
+                "(3) Triphenylmethyl bromide (Ph$_3$C–Br)",
+                "(4) Benzyl bromide (Ph–CH$_2$–Br)"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Organic Reaction Mechanisms",
+            "Subtopic": "Carbocation stability",
+            "Answer": "(3)",
+            "Solution": "",
+            "Diagram":["https://fsphediyvqedjtvqkqap.supabase.co/storage/v1/object/public/JEE_Question_images/image_23"]
+        },
+        {
+            "Question_text": "Given below are two statements:\nStatement (I): It is impossible to specify simultaneously with arbitrary precision, both the linear momentum and the position of a particle.\nStatement (II): If the uncertainty in position and momentum are equal for an electron, then the uncertainty in velocity is $\\ge \\sqrt{\\dfrac{h}{\\pi}\\times\\dfrac{1}{2m}}$.\nChoose the correct answer:",
+            "Options": [
+                "(1) Statement I is false but Statement II is true",
+                "(2) Both Statement I and Statement II are false",
+                "(3) Both Statement I and Statement II are true",
+                "(4) Statement I is true but Statement II is false"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Atomic Structure",
+            "Subtopic": "Uncertainty principle",
+            "Answer": "(3)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "0.1 M solution of KI reacts with excess of H$_2$SO$_4$ and KIO$_3$ solutions as: $5\\mathrm{I}^-+\\mathrm{IO}_3^-+6\\mathrm{H}^+\\to 3\\mathrm{I}_2+3\\mathrm{H}_2\\mathrm{O}$. Identify the correct statements:\n(A) 200 mL of KI solution reacts with 0.004 mol of KIO$_3$\n(B) 200 mL of KI solution reacts with 0.006 mol of H$_2$SO$_4$\n(C) 0.5 L of KI solution produced 0.005 mol of I$_2$\n(D) Equivalent weight of KIO$_3$ equals (Molecular weight/5)",
+            "Options": [
+                "(1) (A) and (D) only",
+                "(2) (C) and (D) only",
+                "(3) (B) and (C) only",
+                "(4) (A) and (B) only"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Redox and Equivalent Concept",
+            "Subtopic": "Stoichiometry and equivalents",
+            "Answer": "(1)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Given below are two statements:\nStatement (I): In partition chromatography, stationary phase is thin film of liquid present in the inert support.\nStatement (II): In paper chromatography, the material of paper acts as a stationary phase.\nChoose the correct answer:",
+            "Options": [
+                "(1) Statement I is true but Statement II is false",
+                "(2) Statement I is false but Statement II is true",
+                "(3) Both Statement I and Statement II are false",
+                "(4) Both Statement I and Statement II are true"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Analytical Chemistry",
+            "Subtopic": "Chromatography",
+            "Answer": "(1)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "If\n$\\mathrm{C\\ (diamond)}\\to\\mathrm{C\\ (graphite)}+X\\ \\text{kJ mol}^{-1}$\n$\\mathrm{C\\ (diamond)}+\\mathrm{O}_2(g)\\to\\mathrm{CO}_2(g)+Y\\ \\text{kJ mol}^{-1}$\n$\\mathrm{C\\ (graphite)}+\\mathrm{O}_2(g)\\to\\mathrm{CO}_2(g)+Z\\ \\text{kJ mol}^{-1}$\nat constant temperature. Then",
+            "Options": [
+                "(1) $X=-Y+Z$",
+                "(2) $-X=Y+Z$",
+                "(3) $X=Y+Z$",
+                "(4) $X=Y-Z$"
+            ],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Thermochemistry",
+            "Subtopic": "Hess’s law relations",
+            "Answer": "(4)",
+            "Solution": ""
+        },
+        {
+            "Question_text": "In the sulphur estimation, 0.20 g of a pure organic compound gave 0.40 g of barium sulphate. The percentage of sulphur in the compound is ______ $\\times 10^{-1}$%. (Molar mass: O=16, S=32, Ba=137 g mol$^{-1}$)",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Organic Analysis",
+            "Subtopic": "Estimations (Carius method)",
+            "Answer": "275",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Isomeric hydrocarbons give negative Baeyer’s test (Molecular formula C$_9$H$_{12}$). The total number of isomers from above with four different non-aliphatic substitution sites is ______",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Hydrocarbons",
+            "Subtopic": "Isomer count and substitution sites",
+            "Answer": "2",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Consider the following low-spin complexes: K$_3$[Co(NO$_2$)$_6$], K$_4$[Fe(CN)$_6$], K$_3$[Fe(CN)$_6$], Cu$_2$[Fe(CN)$_6$] and Zn$_2$[Fe(CN)$_6$]. The sum of the spin-only magnetic moment values of complexes having yellow colour is ______ B.M. (nearest integer)",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Coordination Compounds",
+            "Subtopic": "Colours and magnetic moments",
+            "Answer": "0",
+            "Solution": ""
+        },
+        {
+            "Question_text": "In the Claisen–Schmidt reaction to prepare dibenzalacetone from 5.3 g of benzaldehyde a total of 3.51 g of product was obtained. The percentage yield in this reaction was ______ %.",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Aldol/Claisen-Schmidt Condensation",
+            "Subtopic": "Percentage yield",
+            "Answer": "60",
+            "Solution": ""
+        },
+        {
+            "Question_text": "Total number of non bonded electrons present in NO$_2^-$ ion based on Lewis theory is ______",
+            "Options": [],
+            "Diagram_Code": [],
+            "Subject": "Chemistry",
+            "Topic": "Chemical Bonding",
+            "Subtopic": "Lewis structures and lone pairs",
+            "Answer": "12",
+            "Solution": ""
+        }
+    ]
+}

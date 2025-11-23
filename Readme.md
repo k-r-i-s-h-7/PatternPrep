@@ -142,7 +142,8 @@ ADD COLUMN diagram_image TEXT;
 
 * [ ] User dashboard 
    - Aggregate question types 
-* [ ] Ingest json files
+* [ ] Fix database image insertion 
+* [ ] Ingest json files 
 * [ ] Frontend polishing 
 * [ ] Paper generator 
    - Agentic AI pipeline for daily paper questions 
