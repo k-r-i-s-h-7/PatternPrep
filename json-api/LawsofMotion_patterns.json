@@ -1,0 +1,504 @@
+{
+  "metadata": {
+    "generated_at": "2025-11-21T14:13:22.469023",
+    "total_patterns": 14,
+    "total_questions": 75,
+    "version": "3.0",
+    "embedding_model": "4-view (no diagrams)",
+    "embedding_weights": {
+      "semantic": 0.4,
+      "mechanism_signature": 0.35,
+      "formula": 0.15,
+      "solution_template": 0.1
+    },
+    "clustering_method": "HDBSCAN + Dynamic Splitting"
+  },
+  "patterns": [
+    {
+      "pattern_id": "PHYSICS_PATTERN_0000",
+      "analysis_summary": "No questions were provided for analysis (Cluster Size: 0). Therefore, it is impossible to identify any specific solving techniques, repeatable tricks, failure cases, or variations. Pattern recognition requires data, and without any questions, no pattern can be extracted.",
+      "solving_technique": "Cannot be determined due to lack of data.",
+      "repeatable_trick": "Cannot be determined due to lack of data.",
+      "failure_cases": "Cannot be determined due to lack of data.",
+      "variations": "Cannot be determined due to lack of data.",
+      "example_question_approach": "No example questions were provided, so no specific approach can be demonstrated.",
+      "name": "Pattern 0",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYSICS_DYNAMICS_0001",
+      "name": "Systematic Dynamics Problem Solving using FBD and Newton's Laws",
+      "description": "This pattern involves solving problems related to forces and motion by systematically applying Newton's Laws of Motion. The core technique is to define the system, draw a precise Free Body Diagram (FBD), resolve forces into components, apply Newton's Second Law (F_net = ma or F_net = dP/dt), and incorporate specific constraints or limiting conditions to solve for an unknown quantity (e.g., acceleration, force, coefficient of friction, displacement).",
+      "solving_technique": {
+        "steps": [
+          {
+            "step": 1,
+            "description": "Identify the System(s) and Draw Free Body Diagrams (FBDs): Clearly define the object(s) of interest. Draw a separate FBD for each object, showing ALL external forces acting *on* that object (e.g., gravity, normal force, tension, friction, applied forces)."
+          },
+          {
+            "step": 2,
+            "description": "Choose a Coordinate System and Resolve Forces: Select an appropriate coordinate system for each FBD, often aligning one axis with the expected direction of motion or acceleration. Decompose any forces not aligned with these axes into their components."
+          },
+          {
+            "step": 3,
+            "description": "Formulate Newton's Second Law Equations: Apply Newton's Second Law (ΣF = ma) along each chosen axis for each object. For problems involving a change in mass, use the generalized form ΣF = dP/dt = d(mv)/dt."
+          },
+          {
+            "step": 4,
+            "description": "Incorporate Constraints and Limiting Conditions: Use relationships specific to the problem, such as: \n- Friction: f_static ≤ μ_s N (for no slip) or f_kinetic = μ_k N (for slipping). Ensure N is the correct normal force.\n- Connected Bodies: Equal tensions in an ideal string/rope, same magnitude of acceleration for connected objects.\n- Equilibrium/Constant Velocity: Set acceleration (a) to zero.\n- Relative Motion: Account for relative velocities and accelerations between objects or frames of reference."
+          },
+          {
+            "step": 5,
+            "description": "Solve Algebraically: Solve the system of simultaneous equations derived from step 3 (and incorporating step 4) for the unknown quantity (e.g., acceleration, required force, coefficient of friction, distance, time)."
+          }
+        ],
+        "repeatable_trick": "The 'trick' lies in the consistent and accurate execution of the FBD, force decomposition, and equation formulation. Many problems revolve around identifying the *net force* responsible for an observed or desired *acceleration*, often involving friction, components of gravity, or pseudo forces (implicitly, if solving from a non-inertial frame) to establish the limiting condition for motion/no-motion."
+      },
+      "failure_cases": [
+        "Incorrect or incomplete Free Body Diagrams: Missing forces (e.g., normal force, friction), including internal forces, or misidentifying the direction of forces.",
+        "Miscalculating Normal Force (N): Assuming N = mg on inclined planes or when vertical forces are present, leading to errors in friction calculations (f = µN).",
+        "Confusing Static vs. Kinetic Friction: Applying μ_k when static friction is the limiting factor, or vice-versa.",
+        "Ignoring or Misapplying Constraints: Failing to relate accelerations or tensions for connected bodies (e.g., pulley systems, blocks in contact).",
+        "Algebraic Errors: Mistakes in solving the system of equations, especially when dealing with multiple variables or trigonometric functions.",
+        "Misinterpretation of 'System': Incorrectly defining the boundaries of the system, especially in variable mass problems where the rate of change of momentum must be carefully considered.",
+        "Inadequate Coordinate System: Choosing axes that make force decomposition overly complicated, leading to errors."
+      ],
+      "variations": [
+        "Different Geometries: Problems on horizontal surfaces, inclined planes, vertical motion, or combinations thereof.",
+        "Different Types of Forces: Incorporating spring forces, air resistance, or specific applied forces.",
+        "Multiple Bodies: Systems involving multiple blocks in contact, stacked blocks, or complex pulley arrangements.",
+        "Limiting Conditions: Determining maximum/minimum forces, maximum acceleration before slipping/breaking, or critical angles for impending motion.",
+        "Kinematic Integration: Combining Newton's laws with kinematic equations (e.g., v = u + at, s = ut + 1/2 at^2) to find distances, times, or velocities (as seen in Q36).",
+        "Variable Mass Systems: Problems involving rockets, conveyor belts with accumulating mass, or water jets (as seen in Q42).",
+        "Pseudo Forces (Non-inertial Frames): Analyzing problems from an accelerating reference frame by introducing pseudo forces to maintain the F_net = ma formalism (though often solvable from an inertial frame too)."
+      ],
+      "questions_analyzed": [
+        "q1 (Inclined plane, tension, gravity components, F_net = ma)",
+        "q6 (Friction, maximum acceleration, F_net = ma, limiting static friction)",
+        "q10 (Pulley system, two bodies, tensions, F_net = ma for each body, simultaneous equations)",
+        "q36 (Conveyor belt, friction, relative motion, F_net = ma, kinematics for distance)",
+        "q42 (Variable mass system, conveyor belt, F_net = dP/dt = v dM/dt)",
+        "q51 (Ambiguous text, but the embedded snippet showed a FBD, friction, F_net = ma calculation for a block on a surface.)"
+      ],
+      "average_difficulty": 0.83,
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.8285714285714284,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYS_PATTERN_0002",
+      "pattern_name": "Force State Transition Analysis",
+      "pattern_description": "This pattern involves methodically analyzing how forces and system dynamics change in response to specific events (like cutting a string, applying a new force, or reaching a threshold for motion). The key is to distinguish between forces that change instantaneously and those that do not, and to perform conditional checks before assuming system behavior, ultimately applying Newton's laws to determine the immediate consequences.",
+      "repeatable_trick_method": "The core method is a 'before and after' or 'conditional check' analysis, often involving multiple Free Body Diagrams (FBDs) and judicious application of Newton's Laws:\n1.  **Comprehensive FBDs:** Always begin by drawing clear FBDs for all individual objects and/or the entire system, identifying all external and internal forces acting.\n2.  **Pre-Event Analysis (Equilibrium/Initial State):** Calculate initial conditions such as spring extension, tension, or the overall acceleration of a connected system *before* the critical event occurs. This establishes the 'state' of forces that might persist or influence the 'after' state.\n3.  **Instantaneous vs. Non-Instantaneous Force Changes:** Crucially identify which forces change instantaneously upon an event and which do not:\n    *   **Instantaneous Changes:** Tension in a cut string (becomes zero), normal force upon loss of contact (becomes zero), or a sudden change in applied external force.\n    *   **Non-Instantaneous Changes:** Spring force (its magnitude depends on its extension, which cannot change instantaneously due to inertia), gravitational force (mass and gravity don't change instantly). Therefore, the *magnitude* of spring force immediately after an event remains the same as just before.\n4.  **Conditional Check (Thresholds):** For scenarios involving static friction or onset of motion, *always* perform a check before assuming movement. Compare the 'driving force' (the component of force tending to cause motion) against the 'maximum static friction' (µ_s * Normal Force). If the driving force is less than or equal to maximum static friction, the object remains at rest, and the actual static friction force equals the driving force, resulting in a net force of zero. Only if the driving force exceeds maximum static friction does the object accelerate (with kinetic friction).\n5.  **Post-Event Application:** Immediately after the event, apply Newton's Second Law (F_net = ma) to each relevant object using the *new* force states (zero tension, unchanged spring force magnitude, etc.) and the outcome of any conditional checks (e.g., zero net force if static equilibrium holds) to determine accelerations or new equilibrium conditions.",
+      "failure_cases": [
+        "**Misunderstanding Instantaneous Changes:** Assuming a force like spring force changes instantly (e.g., becoming zero) immediately after an event like a string cut, leading to incorrect calculations for acceleration.",
+        "**Neglecting Pre-Event Analysis:** Attempting to solve 'after the event' problems without first determining the initial state of forces (e.g., not calculating initial spring extension or tension).",
+        "**Assuming Motion Prematurely:** Failing to perform a static friction check on inclined planes or with applied forces, resulting in an incorrect non-zero net force when the object should still be in static equilibrium.",
+        "**Incorrect FBDs:** Errors in drawing FBDs, missing forces, or incorrectly resolving forces into components, which propagates errors through all subsequent calculations.",
+        "**Ignoring System-Level Advantages:** Not utilizing a 'system approach' to find common accelerations or overall forces when multiple connected bodies are involved, making the problem solving more cumbersome."
+      ],
+      "variations": [
+        "Problems involving systems of masses connected by pulleys where strings are cut or masses are added/removed.",
+        "Scenarios with multiple springs, different types of connecting elements (e.g., rigid rods vs. strings), or changing contact points.",
+        "Inclined plane problems with varying angles, coefficients of friction, or additional externally applied forces, requiring thorough conditional checks for motion.",
+        "Situations involving objects making or losing contact with surfaces, where the normal force transitions from non-zero to zero, or vice-versa.",
+        "Circular motion problems, especially in a vertical plane, where tension or normal force dynamically changes with position and velocity, often requiring instantaneous analysis at critical points (e.g., top/bottom of a loop, conditions for completing a loop)."
+      ],
+      "associated_questions": [
+        "q2",
+        "q3",
+        "q15",
+        "q16"
+      ],
+      "name": "Pattern 2",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.809,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYS_PATTERN_0003",
+      "pattern_name": "Option Validation by Physical Constraints (Dimensional Analysis & Limiting Cases)",
+      "description": "This pattern outlines an efficient exam-approach strategy for multiple-choice physics questions where, instead of directly solving the problem from scratch, a significant amount of time can be saved by evaluating and eliminating options based on fundamental physical principles. The core idea is to leverage constraints like dimensional consistency, behavior in extreme or limiting scenarios, and precise definitions to quickly validate or discard choices, often before or in conjunction with a full derivation or calculation. This approach capitalizes on the inherent structure of multiple-choice questions in competitive exams.",
+      "repeatable_trick_method": [
+        {
+          "name": "1. Dimensional Analysis (Unit Consistency Check)",
+          "principle": "Every physical equation and quantity must be dimensionally consistent. The dimensions on both sides of an equation must match, and the dimensions of a calculated result must align with the quantity being sought (e.g., if asked for acceleration, the option must have dimensions of Length/Time²).",
+          "application": "For numerical options with units (e.g., Q1, Q2, Q4), ensure all options are expressed in the correct units; this immediately flags any choices with incorrect units. For algebraic options or conceptual statements about dimensions (e.g., Q3, Q5, Q6), perform a rigorous dimensional check. Eliminate options that are dimensionally inconsistent with the physical quantity they represent. For instance, if an option for a coefficient (like friction in Q5) incorrectly states it has dimensions, it can be immediately discarded. If an equation like `a = g cosθ` (Q6) is an option for acceleration, verify `g cosθ` indeed has dimensions of acceleration (L/T²)."
+        },
+        {
+          "name": "2. Limiting Cases / Extreme Scenarios",
+          "principle": "A correct physical formula or numerical result must hold true for all valid inputs, including extreme or highly simplified conditions (e.g., zero angle, very large mass, frictionless surface, initial velocity zero).",
+          "application": "For algebraic options involving variables like angles (θ), masses (m), or lengths, consider what the result *should* be when these variables take on simple, extreme values (e.g., θ = 0°, θ = 90°, m → 0, m → ∞). For example, in a problem potentially involving an inclined plane (as implied by Q6 options), if `θ = 0°` (flat surface), the acceleration `a` should typically be 0. If `θ = 90°` (vertical plane), `a` should be `g` (for free fall down a frictionless surface). Test each option against these known physical outcomes. Options that fail these simplified checks can often be eliminated, significantly narrowing down choices even if a full derivation is complex."
+        },
+        {
+          "name": "3. Conceptual / Definitional Check",
+          "principle": "Fundamental definitions, properties, and relationships (e.g., nature of friction, conservation laws, vector properties) must always hold true.",
+          "application": "For conceptual questions (like Q5), directly recall the definition or property being tested. If an option contradicts a fundamental definition or known physical property, it can be discarded. This is often quicker than reasoning through complex scenarios and is particularly useful for questions involving 'true/false' statements or properties of physical quantities."
+        }
+      ],
+      "failure_cases": [
+        "**All options are dimensionally consistent and pass trivial limiting cases:** This occurs when the problem requires a precise numerical calculation or a subtle derivation where these validation techniques do not differentiate between the remaining choices. A full, detailed solution becomes unavoidable.",
+        "**Misinterpretation of the problem statement or physical context:** Applying limiting cases based on an incorrect understanding of the problem scenario will lead to wrong eliminations (e.g., assuming a standard inclined plane for Q6 when the actual context implies a more complex force setup). Careful reading of the question is always paramount, even when using these shortcut methods.",
+        "**Ambiguous or overly similar options:** Sometimes, options might be designed to be so close numerically or conceptually that only a full, precise calculation or a very deep understanding of the problem can distinguish them.",
+        "**Questions specifically designed to be 'trick questions' regarding dimensions/limits:** E.g., a scenario where intuition about a limiting case is misleading, or a quantity's dimensions are counter-intuitive and require careful, non-obvious reasoning."
+      ],
+      "variations": [
+        "**Unit Conversion Requirement:** Questions might mix units (SI vs. CGS) within options or explicitly require specific unit conversions before applying dimensional checks, adding an initial step to the process.",
+        "**Graphical Options:** For questions with graphical answers, applying limiting cases involves checking the graph's behavior at extreme values of the independent variable (e.g., at t=0, t=infinity, x=0, x=L) and ensuring consistency with expected physical trends.",
+        "**Proportionality Questions:** Options might express relationships as proportionalities (e.g., F ∝ 1/r²). The pattern still applies by checking if the proportionality holds for limiting values or if the 'constant of proportionality' would have the correct dimensions.",
+        "**Order of Magnitude Estimation:** For purely numerical questions, quickly estimating the order of magnitude of the answer can often eliminate options that are drastically too large or too small, serving as a coarser form of numerical validation when precise calculation is difficult or time-consuming."
+      ],
+      "name": "Pattern 3",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.30964912280701756,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYS_PATTERN_0000_NO_DATA",
+      "solving_technique": "No questions were provided for analysis. Therefore, a specific solving technique cannot be identified.",
+      "repeatable_trick": "No questions were provided for analysis. Thus, no repeatable trick or method could be discerned.",
+      "failure_cases": "Without any questions to analyze, it is impossible to identify common failure cases or misconceptions.",
+      "variations": "As no questions were provided, no variations in problem structure or application could be observed or described.",
+      "name": "Pattern 4",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYSICS_NO_PATTERN_0000",
+      "description": "No pattern can be identified as zero questions were provided for analysis. To generate a meaningful pattern, please provide at least one representative question.",
+      "solving_technique": [],
+      "repeatable_trick": null,
+      "failure_cases": [],
+      "variations": [],
+      "example_questions": [],
+      "reason_for_no_pattern": "Cluster size is 0, therefore no questions were available to analyze and deduce a common solving technique or pattern.",
+      "name": "Pattern 5",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    },
+    {
+      "pattern_id": "PHYSICS_PATTERN_0006",
+      "pattern_name": "Undetermined (Zero Questions Provided)",
+      "cluster_size": 0,
+      "average_difficulty": "N/A (No questions available for difficulty assessment)",
+      "solving_technique": "Cannot be determined. Identifying a repeatable solving technique requires the analysis of actual exam questions to observe common approaches, steps, and problem-solving strategies. With zero questions, no such technique can be inferred or described.",
+      "repeatable_trick_method": "Cannot be determined. A repeatable trick or method emerges from recurring shortcuts, specific mathematical manipulations, or conceptual insights applied across a set of similar problems. The absence of questions prevents the identification of any such trick or method.",
+      "failure_cases": [
+        "The primary failure case in this scenario is the absence of input data, rendering it impossible to identify any specific exam-related failure cases or common student errors associated with a particular pattern.",
+        "In a typical pattern analysis, failure cases would describe common pitfalls students encounter when attempting to apply the identified technique (e.g., misinterpreting problem statements, incorrect formula application, neglecting boundary conditions, mathematical errors specific to the pattern)."
+      ],
+      "variations": [
+        "Cannot be determined. Variations refer to different ways a core problem pattern might be presented or slightly modified in exam questions. Without any initial questions, there are no patterns or problem structures to observe or describe variations for."
+      ],
+      "analysis_summary": "The task was to analyze 0 NEET/JEE physics questions and generate a real exam-approach pattern. Due to the complete absence of input questions, it is fundamentally impossible to identify a 'REAL exam-approach PATTERN', derive specific 'SOLVING TECHNIQUES', pinpoint 'REPEATABLE TRICKS/METHODS', analyze 'FAILURE CASES', or describe 'VARIATIONS'. Pattern generation is an inductive process that requires concrete examples. Please provide actual questions for analysis to enable pattern identification.",
+      "example_application": "N/A (No pattern identified, thus no application to demonstrate.)",
+      "name": "Pattern 6",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYSICS_PATTERN_0007",
+      "solving_technique": "No questions were provided (cluster size is 0), therefore it is impossible to identify a specific solving technique or a real exam-approach pattern based on actual examples.",
+      "repeatable_trick_method": "Without any questions to analyze, no repeatable trick or method can be identified.",
+      "failure_cases": "Failure cases cannot be determined or discussed without a set of questions demonstrating common pitfalls or areas of difficulty.",
+      "variations": "It is impossible to identify variations in question structure or problem-solving approaches without an initial set of questions to establish a baseline.",
+      "name": "Pattern 7",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYS_PATTERN_NOT_APPLICABLE",
+      "subject": "physics",
+      "cluster_size": 0,
+      "average_difficulty": null,
+      "representative_questions": [],
+      "pattern_description": "No questions were provided for analysis. Therefore, no exam-approach pattern can be identified or generated.",
+      "solving_technique": {
+        "core_method": "N/A",
+        "repeatable_trick_method": "N/A"
+      },
+      "failure_cases": [],
+      "variations": [],
+      "exam_approach_analysis": "No questions were provided in the input, making it impossible to analyze similar NEET/JEE questions and generate a real exam-approach pattern. Please provide at least one representative question to enable pattern identification.",
+      "name": "Pattern 8",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    },
+    {
+      "pattern_id": "PHYSICS_PATTERN_0009",
+      "solving_technique": "N/A - No questions provided for analysis.",
+      "repeatable_trick_method": "N/A",
+      "failure_cases": "N/A",
+      "variations": "N/A",
+      "difficulty_assessment": "Cannot assess difficulty due to no questions provided.",
+      "chapter_topic": "N/A",
+      "underlying_concept": "N/A",
+      "real_exam_approach_details": "Cannot generate a detailed real exam-approach pattern because no questions were provided for analysis. To identify a repeatable trick/method and discuss failure cases or variations, specific examples are required to analyze solving techniques and common scenarios.",
+      "name": "Pattern 9",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYSICS_PATTERN_0000",
+      "pattern_name": "No Pattern Identified - Insufficient Data",
+      "explanation": "No representative questions were provided for analysis. To generate a meaningful exam-approach pattern, solving technique, repeatable trick/method, failure cases, and variations, at least one question is required. Please provide questions for analysis.",
+      "solving_technique": null,
+      "repeatable_trick_method": null,
+      "failure_cases": null,
+      "variations": null,
+      "name": "Pattern 10",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    },
+    {
+      "pattern_id": "PHYS_PATTERN_N/A",
+      "analysis": {
+        "reason": "Cannot generate a pattern due to 'Cluster Size: 0 questions'. No representative questions were provided for analysis. To generate a pattern, please provide at least one question.",
+        "solving_technique": null,
+        "repeatable_trick_method": null,
+        "failure_cases": null,
+        "variations": null
+      },
+      "name": "Pattern 11",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "failure_cases": [
+        "Watch for edge cases"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYSICS_NO_QUESTIONS_0000",
+      "description": "No questions were provided for analysis in this cluster. Therefore, it is impossible to generate a real exam-approach pattern, identify solving techniques, repeatable tricks/methods, failure cases, or variations based on actual questions.",
+      "solving_technique": null,
+      "repeatable_trick_method": null,
+      "failure_cases": null,
+      "variations": null,
+      "name": "Pattern 12",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    },
+    {
+      "pattern_id": "PHYSICS_PATTERN_0000",
+      "analysis_status": "NO_QUESTIONS_PROVIDED",
+      "reason": "Cannot generate a meaningful pattern, repeatable trick/method, failure cases, or variations from 0 questions. A minimum of 2-3 similar questions is required to identify a recurring solving technique or pattern.",
+      "solving_technique": null,
+      "repeatable_trick_method": null,
+      "failure_cases": null,
+      "variations": null,
+      "name": "Pattern 13",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    }
+  ],
+  "statistics": {
+    "avg_difficulty": NaN,
+    "avg_time_sec": 60.0,
+    "risk_distribution": {
+      "medium": 14
+    }
+  }
+}

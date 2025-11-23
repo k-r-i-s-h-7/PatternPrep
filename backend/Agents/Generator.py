@@ -26,7 +26,7 @@ async def upload_image_to_supabase(img_array, remote_filename="processed_image.j
     )
 
     # Generate public URL (if bucket is public)
-    public_url = supabase_client.storage.from_(config.BUCKET_NAME).get_public_url(unique_filename)
+    public_url = await supabase_client.storage.from_(config.BUCKET_NAME).get_public_url(unique_filename)
     return public_url
 
 

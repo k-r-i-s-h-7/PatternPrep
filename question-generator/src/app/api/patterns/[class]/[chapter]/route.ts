@@ -112,9 +112,14 @@ export async function GET(
   request: NextRequest,
   context: { params: any }
 ) {
-  // In Next.js app routes params may be a Promise — unwrap it
-  const params = await context.params;
-  const { class: classNumber, chapter: chapterId } = params as { class: string; chapter: string };
+  // In some Next.js runtimes `context.params` can be a Promise-like value.
+  // Handle both Promise and plain object forms defensively.
+  const maybeParams = context.params;
+  const params = maybeParams && typeof maybeParams.then === "function" ? await maybeParams : maybeParams;
+  let { class: classNumber, chapter: chapterId } = (params || {}) as { class: string; chapter: string };
+  if (typeof classNumber === 'string' && classNumber.toLowerCase().endsWith('th')) {
+    classNumber = classNumber.replace(/th$/i, '');
+  }
 
   try {
     const slug = chapterId;
@@ -123,28 +128,19 @@ export async function GET(
       return NextResponse.json({ error: "Pattern not found" }, { status: 404 });
     }
 
-    // Look for json-api in a few likely locations: current working dir, parents, repo root
-    const possibleRoots: string[] = [process.cwd()];
-
-    // Walk up to find package.json or .git as repo root (limit to 6 levels)
+    // Look for json-api by walking upward from cwd and trying each parent.
+    const possibleRoots: string[] = [];
     let cur = process.cwd();
-    for (let i = 0; i < 6; i++) {
-      const pkg = path.join(cur, "package.json");
-      const git = path.join(cur, ".git");
-      try {
-        // fs.statSync is allowed in server runtime
-        const s1 = await fs.stat(pkg).then(() => true).catch(() => false);
-        const s2 = await fs.stat(git).then(() => true).catch(() => false);
-        if (s1 || s2) {
-          possibleRoots.push(cur);
-          break;
-        }
-      } catch (e) {
-        // ignore
-      }
-      cur = path.resolve(cur, "..");
+    // include current and up to 8 parents
+    for (let i = 0; i < 8; i++) {
       possibleRoots.push(cur);
+      const parent = path.resolve(cur, "..");
+      if (parent === cur) break;
+      cur = parent;
     }
+
+    // also include the repository root siblings (in case JSONs live one level above)
+    possibleRoots.push(path.resolve(process.cwd(), ".."));
 
     let raw: string | null = null;
     let triedPaths: string[] = [];
@@ -156,15 +152,23 @@ export async function GET(
         raw = await fs.readFile(p, "utf-8");
         break;
       } catch (e: any) {
-        // continue trying
+        // continue trying other roots
       }
     }
 
     if (!raw) {
-      console.error("Tried json paths:", triedPaths);
-      throw new Error(`Pattern JSON file not found: ${filename}`);
+      console.error("Pattern JSON not found. cwd:", process.cwd(), "tried:", triedPaths);
+      return NextResponse.json({ error: "Pattern JSON not found", tried: triedPaths }, { status: 404 });
     }
-    const parsed = JSON.parse(raw);
+    // Some JSON exports may contain non-JSON tokens like NaN (unquoted). Replace standalone NaN with null
+    const sanitized = raw.replace(/\bNaN\b/g, "null");
+    let parsed: any;
+    try {
+      parsed = JSON.parse(sanitized);
+    } catch (parseErr) {
+      console.error("JSON parse error for", filename, parseErr);
+      return NextResponse.json({ error: "Invalid pattern JSON", details: (parseErr as Error).message }, { status: 500 });
+    }
 
     const normalized = normalizeJsonToPattern(parsed, classNumber, slug);
 

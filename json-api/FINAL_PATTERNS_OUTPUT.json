@@ -1,0 +1,663 @@
+{
+  "version": "2.0.0",
+  "generated_at": "2025-11-21T02:08:12.474489",
+  "total_patterns": 6,
+  "total_questions_processed": 95,
+  "patterns": [
+    {
+      "pattern_id": "CHEM_PATTERN_0000",
+      "name": "Organic Reactivity: Structure-Function Prediction",
+      "concept_cluster": "Organic Reaction Mechanisms, Reactivity Trends, Functional Group Chemistry",
+      "examiner_pov": [
+        "To assess the student's ability to apply fundamental principles of organic chemistry (e.g., electrophilic/nucleophilic nature, intermediate stability, named rules) to predict reaction outcomes.",
+        "To check if students can correlate structural features with chemical reactivity and selectivity, rather than just memorizing reactions.",
+        "To evaluate understanding of specific reaction mechanisms and their governing rules (e.g., Markownikoff's, Huckel's, C-H bond reactivity)."
+      ],
+      "core_idea": "Predicting the favored organic reaction pathway, product, or relative reactivity by analyzing structural features, identifying key reactive sites, and applying fundamental mechanistic principles and established rules (e.g., regioselectivity, stability of intermediates, specific named rules like Markownikoff's or Huckel's).",
+      "solver_template": [
+        "1. Analyze the reactant structures and the given reagent/conditions. Identify all functional groups and potential reactive sites.",
+        "2. Determine the type of reaction (e.g., addition, oxidation, decarboxylation) or property being assessed (e.g., aromaticity, relative reactivity).",
+        "3. Recall and apply the specific rule(s) or mechanistic principles governing that reaction/property (e.g., Markownikoff's rule, Huckel's rule, carbocation stability, C-H bond reactivity trends).",
+        "4. Based on the applied rules, predict the most stable intermediate, the favored product, or the compound exhibiting the desired property/reactivity.",
+        "5. Match the prediction with the given options, ensuring all criteria are met."
+      ],
+      "tricks": [
+        "Immediately identify the most reactive functional group (e.g., C=C for electrophilic addition, tertiary C-H for oxidation) as the primary site of reaction.",
+        "For additions to unsymmetrical alkenes/alkynes, quickly assess carbocation stability to apply Markownikoff's rule (H goes to the carbon with more H's, or the more stable carbocation forms).",
+        "For aromaticity questions, visually check for cyclic, planar, fully conjugated systems, then count π electrons to apply the 4n+2 rule.",
+        "Recognize common reagents for specific transformations (e.g., NaOH/CaO for decarboxylation, KMnO4 for selective oxidation)."
+      ],
+      "failure_cases": [
+        "Misidentifying the type of reaction or the key reactive site, leading to the application of incorrect rules or trends.",
+        "Ignoring specific reaction conditions (e.g., peroxides in HBr addition for anti-Markownikoff's) or exceptions to general rules.",
+        "Incorrectly applying rules, such as miscounting π electrons for Huckel's rule or confusing relative reactivity of C-H bonds.",
+        "Overlooking subtle structural features (e.g., steric hindrance, resonance effects) that might alter expected reactivity or selectivity in more complex cases."
+      ],
+      "variations": [
+        {
+          "variation_name": "Product Prediction (Regioselectivity)",
+          "how_to_identify": "Questions asking for the major product of a reaction with unsymmetrical reactants, often implying rules like Markownikoff's or Zaitsev's.",
+          "difference_in_approach": "Focus on identifying the most stable intermediate (e.g., carbocation) or the most favored pathway based on electronic and steric factors to determine regioselectivity."
+        },
+        {
+          "variation_name": "Reagent/Condition Identification for Conversion",
+          "how_to_identify": "Questions presenting a reactant and a desired product, asking for the suitable reagent(s) or reaction conditions.",
+          "difference_in_approach": "Work backward from the product to identify the specific transformation, then recall the characteristic reagent(s) or conditions associated with that reaction mechanism."
+        },
+        {
+          "variation_name": "Comparative Reactivity/Stability Assessment",
+          "how_to_identify": "Questions asking to compare reactivity of multiple compounds towards a reagent, or to identify a compound with a specific stability feature (e.g., aromaticity).",
+          "difference_in_approach": "Systematically analyze each option against the criteria/rule (e.g., number of π electrons for Huckel's, type of C-H bond, degree of unsaturation) to determine the most fitting compound."
+        }
+      ],
+      "difficulty": 0.67,
+      "expected_time_sec": 45,
+      "risk_level": "medium",
+      "frequency": {
+        "past_5_years_count": 5,
+        "distribution_by_year": {
+          "2016": 1,
+          "2019": 1,
+          "2023": 2,
+          "2024": 1
+        }
+      },
+      "evidence_questions": [
+        {
+          "question_id": "q25",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q4",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q2",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q3",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q13",
+          "year": "unknown"
+        }
+      ],
+      "trust_score": {
+        "cohesion": 0.95,
+        "llm_confidence": 0.98,
+        "heuristic_validation_pass": true
+      },
+      "metadata": {
+        "cluster_id": "organic_reactivity_prediction",
+        "pattern_version": "1.0.0"
+      },
+      "cluster_id": 0,
+      "validation_warnings": []
+    },
+    {
+      "pattern_id": "CHEM_PATTERN_0001",
+      "name": "Organic Reaction Regioselectivity & Mechanism Type Identification",
+      "concept_cluster": "Organic Reaction Mechanisms, Electrophilic Attack, Nucleophilic Attack, Free Radical Reactions, Intermediate Stability (Carbocations, Radicals), Hybridization, Regioselectivity, Stereochemistry",
+      "examiner_pov": [
+        "To test a student's ability to apply fundamental reaction mechanisms (radical, electrophilic, nucleophilic) to predict major products.",
+        "To assess the understanding of how intermediate stability (e.g., carbocations, free radicals, resonance structures) dictates regioselectivity and reaction pathways.",
+        "To check if students can differentiate between similar reactions based on subtle changes in conditions (e.g., presence of peroxides, solvent effects).",
+        "To ensure foundational knowledge of different attacking species and their characteristic reactivity patterns."
+      ],
+      "core_idea": "Successfully predicting the major product or preferred site of attack in an organic reaction requires correctly identifying the nature of the attacking species (electrophile, nucleophile, or free radical) and applying the associated reaction mechanism, with particular emphasis on the stability of transient intermediates formed during the process.",
+      "solver_template": [
+        "1. Identify the functional groups in the reactant(s) and analyze the reagents and reaction conditions.",
+        "2. Determine the nature of the attacking species: Is it an electron-deficient electrophile, an electron-rich nucleophile, or a neutral species with an unpaired electron (free radical)?",
+        "3. Recall the characteristic reaction mechanism associated with the identified attacking species and functional group (e.g., SN1, SN2, E1, E2, Electrophilic Aromatic Substitution, Markovnikov/anti-Markovnikov addition, free radical substitution/addition).",
+        "4. Predict the preferred site of attack or the structure of the major product by systematically analyzing the stability of possible reaction intermediates (carbocations, carbanions, free radicals) or transition states, and considering electronic, steric, and resonance effects."
+      ],
+      "tricks": [
+        "**Attacking Species Quick ID:** Instantly recognize common electrophiles (e.g., NO2+, Br+, H+), nucleophiles (e.g., OH-, CN-, R-), and free radicals (e.g., X• generated by light/peroxides).",
+        "**Intermediate Stability Hierarchy:** Rapidly apply the stability order (e.g., 3° > 2° > 1° for carbocations and free radicals; resonance stabilization is paramount) to select the kinetically or thermodynamically favored pathway.",
+        "**Peroxide Effect Shortcut:** For HBr addition to alkenes/alkynes, the presence of peroxides *always* indicates an anti-Markovnikov (free radical) addition, while their absence implies Markovnikov (carbocation) addition."
+      ],
+      "failure_cases": [
+        "**Misidentification of Attacking Species:** Incorrectly assuming an ionic mechanism when a radical mechanism is operative, or vice-versa, leading to the wrong regiochemical outcome.",
+        "**Ignoring Stereochemistry:** Correctly predicting the regiochemistry but failing to consider the stereochemical outcome (e.g., syn vs. anti addition, inversion vs. retention of configuration).",
+        "**Overlooking Rearrangements:** Failing to identify and apply possible carbocation rearrangements (hydride or alkyl shifts) which can lead to more stable intermediates and different products.",
+        "**Neglecting Steric Hindrance:** For reactions sensitive to spatial bulkiness (e.g., SN2, radical abstraction), focusing solely on electronic factors and ignoring the influence of bulky groups."
+      ],
+      "variations": [
+        {
+          "variation_name": "Regioselectivity in Electrophilic Aromatic Substitution (EAS)",
+          "how_to_identify": "Questions involving an aromatic ring (e.g., benzene, pyrrole) reacting with an electrophile (e.g., nitration, halogenation, Friedel-Crafts alkylation/acylation).",
+          "difference_in_approach": "Requires analyzing the activating/deactivating and ortho/meta/para directing effects of existing substituents on the aromatic ring, which dictate the preferred position of electrophilic attack based on the resonance stabilization of the sigma complex intermediate."
+        },
+        {
+          "variation_name": "Markovnikov vs. Anti-Markovnikov Addition",
+          "how_to_identify": "Addition reactions of H-X (especially HBr) across an unsymmetrical alkene or alkyne.",
+          "difference_in_approach": "The critical step is to assess the reaction conditions: the presence or absence of peroxides (or light/heat) determines whether the mechanism is carbocation-mediated (Markovnikov product) or free-radical-mediated (anti-Markovnikov product)."
+        },
+        {
+          "variation_name": "Symmetry-Driven Monosubstitution Product Count",
+          "how_to_identify": "Halogenation (e.g., chlorination, bromination) of alkanes or cycloalkanes under free radical conditions (light or heat), asking for the number of unique monohalogenated products.",
+          "difference_in_approach": "Systematically identify all sets of chemically equivalent hydrogen atoms in the molecule using symmetry analysis. Each unique set of hydrogens corresponds to a distinct monohalogenated product."
+        }
+      ],
+      "difficulty": 0.84,
+      "expected_time_sec": 90,
+      "risk_level": "high",
+      "frequency": {
+        "past_5_years_count": 8,
+        "distribution_by_year": {
+          "2023": 1,
+          "2022": 2,
+          "2021": 1,
+          "2020": 2,
+          "2019": 2
+        }
+      },
+      "evidence_questions": [
+        {
+          "question_id": "q14",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q24",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q28",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q35",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q59",
+          "year": "unknown"
+        }
+      ],
+      "trust_score": {
+        "cohesion": 0.92,
+        "llm_confidence": 0.95,
+        "heuristic_validation_pass": true
+      },
+      "metadata": {
+        "cluster_id": "OrgMechPred_C1",
+        "pattern_version": "1.0.0"
+      },
+      "cluster_id": 1,
+      "validation_warnings": []
+    },
+    {
+      "pattern_id": "CHEM_PATTERN_0002",
+      "name": "Electrophilic Attack on Pi Systems: Electrophile ID & Regioselectivity",
+      "concept_cluster": "Organic reaction mechanisms, electrophiles, pi-systems (alkenes, aromatics), substituent effects, Markovnikov/anti-Markovnikov regioselectivity.",
+      "examiner_pov": [
+        "Tests the student's ability to identify the reactive electrophilic species in a given reaction.",
+        "Assesses the understanding of how electron distribution in pi-systems (alkenes, aromatic rings) dictates the site of electrophilic attack.",
+        "Evaluates the application of regioselectivity rules (Markovnikov's, anti-Markovnikov's) for addition reactions to alkenes.",
+        "Checks comprehension of activating/deactivating and directing effects of substituents in electrophilic aromatic substitution (EAS)."
+      ],
+      "core_idea": "Many fundamental organic reactions, particularly those involving electron-rich pi-systems (alkenes, alkynes, aromatic rings), proceed via an electrophilic attack. The core solving idea is to correctly identify the electrophilic species and then apply specific regioselectivity rules (Markovnikov/anti-Markovnikov for alkenes, substituent directing effects for aromatics) to predict the major product or relative reactivity.",
+      "solver_template": [
+        "1. Identify the electron-rich pi-system (e.g., alkene, benzene ring) and the nature of the reaction.",
+        "2. From the reagents, determine the attacking electrophilic species (e.g., H+, NO2+, Br+, BH3).",
+        "3. For alkene additions: Apply Markovnikov's rule (via carbocation stability) or anti-Markovnikov's rule (for specific reagents like B2H6/H2O2 or HBr/peroxides) to predict the site of attack.",
+        "4. For aromatic substitutions: Assess existing substituents' activating/deactivating power and ortho/para/meta directing effects to predict the favored position(s) of electrophilic attack.",
+        "5. Combine the electrophile and the predicted attack site to determine the major product or the relative reactivity order."
+      ],
+      "tricks": [
+        "Memorize common electrophiles for standard reactions (e.g., nitronium ion (NO2+) for nitration, carbocations for HX addition).",
+        "Quickly categorize substituents on aromatic rings as Electron-Donating Groups (EDG - activating, o/p-directing) or Electron-Withdrawing Groups (EWG - deactivating, m-directing) to predict EAS outcomes.",
+        "Directly apply 'H goes to the carbon with more hydrogens' for Markovnikov addition, and recognize specific reagents (e.g., B2H6 followed by H2O2/NaOH) that lead to anti-Markovnikov addition products."
+      ],
+      "failure_cases": [
+        "Confusing electrophilic reactions with nucleophilic or free radical reactions, leading to incorrect species identification.",
+        "Failing to account for carbocation rearrangements (e.g., 1,2-hydride or alkyl shifts) in Markovnikov additions, which can alter the final product.",
+        "Misidentifying the electronic nature (EDG vs. EWG) or directing effect of substituents on an aromatic ring.",
+        "Overlooking specific reaction conditions (e.g., peroxides with HBr) that change the reaction mechanism and regioselectivity."
+      ],
+      "variations": [
+        {
+          "variation_name": "Electrophilic Aromatic Substitution (EAS) with Substituent Effects",
+          "how_to_identify": "Questions involving a substituted benzene ring reacting with an electrophile source (e.g., HNO3/H2SO4 for nitration, Br2/FeBr3 for halogenation).",
+          "difference_in_approach": "The primary focus is on identifying the electrophile and then analyzing the existing substituent's activating/deactivating power and its ortho/para/meta directing effect to predict reactivity and the major product."
+        },
+        {
+          "variation_name": "Markovnikov Electrophilic Addition to Alkenes/Alkynes",
+          "how_to_identify": "Reactions of alkenes or alkynes with HX (HCl, HBr, HI), H2O/H+, or similar reagents that proceed through a carbocation intermediate.",
+          "difference_in_approach": "Identify H+ as the initial electrophile, determine the more stable carbocation intermediate (3° > 2° > 1°), and predict the regioselectivity where the nucleophile attacks the more substituted carbon. Be vigilant for possible carbocation rearrangements."
+        },
+        {
+          "variation_name": "Anti-Markovnikov Electrophilic Addition to Alkenes/Alkynes",
+          "how_to_identify": "Specific reactions of alkenes or alkynes with reagents like B2H6 followed by H2O2/NaOH (Hydroboration-oxidation), or HBr in the presence of peroxides.",
+          "difference_in_approach": "Recognize these specific reagent combinations that lead to anti-Markovnikov regioselectivity, where the addition product is opposite to what Markovnikov's rule would predict (e.g., OH adds to the less substituted carbon in hydroboration-oxidation)."
+        }
+      ],
+      "difficulty": 0.85,
+      "expected_time_sec": 60,
+      "risk_level": "high",
+      "frequency": {
+        "past_5_years_count": 3,
+        "distribution_by_year": {
+          "2020": 3,
+          "2019": 0,
+          "2018": 0,
+          "2017": 0,
+          "2016": 0
+        }
+      },
+      "evidence_questions": [
+        {
+          "question_id": "q62",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q82",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q84",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q88",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q1",
+          "year": "unknown"
+        }
+      ],
+      "trust_score": {
+        "cohesion": 0.9,
+        "llm_confidence": 0.95,
+        "heuristic_validation_pass": true
+      },
+      "metadata": {
+        "cluster_id": "CHEM_CLUSTER_0002",
+        "pattern_version": "1.0.0"
+      },
+      "cluster_id": 2,
+      "validation_warnings": []
+    },
+    {
+      "pattern_id": "GENE_PATTERN_0003",
+      "name": "Alkene Structure Reversal & Synthesis Pathway Selection",
+      "concept_cluster": "Alkenes: IUPAC Nomenclature, Stability (Saytzeff's Rule), Elimination Reactions (E1/E2), Ozonolysis, Dehydration, Dehalogenation",
+      "examiner_pov": [
+        "To test the student's ability to deduce the structure of an alkene from its reaction products (e.g., ozonolysis).",
+        "To assess understanding of different synthetic pathways for alkenes, including common reagents and their specific conditions.",
+        "To check knowledge of regioselectivity rules (e.g., Saytzeff's Rule) in elimination reactions.",
+        "To identify students who can differentiate between competing reaction types, such as elimination vs. substitution with specific reagents (e.g., alcoholic KOH vs. aqueous KOH)."
+      ],
+      "core_idea": "This pattern involves two main aspects: 1) Working backward from alkene reaction products (like those from ozonolysis or elimination) to identify the parent alkene structure, and 2) Selecting the appropriate reagents and conditions to synthesize a target alkene, considering regioselectivity and preventing competing reactions.",
+      "solver_template": [
+        "**For Structure Deduction from Products:** Identify the specific reaction (e.g., ozonolysis, elimination). For ozonolysis, mentally (or physically) 'reconnect' the carbonyl carbons by removing the oxygen atoms and forming a double bond. For elimination products, identify the more substituted alkene based on Saytzeff's rule or less substituted if Hofmann elimination is favored by specific reagents/conditions.",
+        "**For Synthesis Pathway Selection:** Analyze the target alkene's structure (double bond position, substituents). Recall common alkene synthesis methods (dehydrohalogenation, dehydration, dehalogenation). Choose reagents that specifically form the desired alkene, paying close attention to stereochemistry (cis/trans if applicable) and regiochemistry, and avoiding conditions that lead to unwanted products (e.g., substitution)."
+      ],
+      "tricks": [
+        "**Ozonolysis Reconstruction:** To find the alkene from ozonolysis products, remove the oxygen from each carbonyl group and join the two carbons with a double bond. (e.g., HCHO + CH3CHO → H2C=CHCH3)",
+        "**Alcoholic vs. Aqueous KOH:** Remember that 'alcoholic KOH' promotes elimination (E2) to form alkenes, while 'aqueous KOH' favors substitution (SN2) to form alcohols. This is a crucial distinction and common trap."
+      ],
+      "failure_cases": [
+        "Misinterpreting regioselectivity: Failing to apply Saytzeff's rule correctly, or overlooking conditions that favor Hofmann products (e.g., bulky bases like t-BuOK or if F- is the leaving group).",
+        "Ignoring stereochemical outcomes: Forgetting specific catalysts (e.g., Lindlar's for cis-alkene from alkyne, Na/Li in liquid NH3 for trans-alkene) or potential for syn/anti elimination.",
+        "Confusing reaction conditions: Swapping alcoholic and aqueous KOH conditions, leading to an alcohol product instead of an alkene, or vice-versa."
+      ],
+      "variations": [
+        {
+          "variation_name": "Alkene Structure Deduction from Ozonolysis",
+          "how_to_identify": "Question provides specific carbonyl compounds (aldehydes/ketones) as ozonolysis products and asks for the original alkene.",
+          "difference_in_approach": "Apply the 'reconstruction' trick by removing oxygens from carbonyls and forming a C=C bond between the corresponding carbons."
+        },
+        {
+          "variation_name": "Alkene Synthesis Route Selection",
+          "how_to_identify": "Question asks for the reagents/conditions to convert a starting material (e.g., alkyl halide, alcohol, alkyne) into a specific alkene, often with regiochemical considerations.",
+          "difference_in_approach": "Analyze the starting material and desired product. Select the appropriate elimination/dehydration/dehalogenation reagents, ensuring regioselectivity (Saytzeff vs. Hofmann) and stereoselectivity if applicable."
+        },
+        {
+          "variation_name": "Alkene Stability and Isomer Ranking",
+          "how_to_identify": "Question presents multiple alkene isomers and asks to rank them by stability, or identify the most/least stable.",
+          "difference_in_approach": "Count the number of alkyl substituents (alpha hydrogens) on the double bond carbons. More substituted alkenes are generally more stable (Saytzeff's rule principle)."
+        },
+        {
+          "variation_name": "Distinguishing Elimination vs. Substitution",
+          "how_to_identify": "Question presents an alkyl halide or similar substrate with different nucleophile/base conditions (e.g., alcoholic KOH vs. aqueous KOH) and asks for the major product.",
+          "difference_in_approach": "Carefully identify the nature of the reagent (strong base/weak nucleophile vs. strong nucleophile/weak base) and solvent (protic/aprotic) to determine if elimination (E1/E2) or substitution (SN1/SN2) will dominate."
+        }
+      ],
+      "difficulty": 0.4,
+      "expected_time_sec": 75,
+      "risk_level": "medium",
+      "frequency": {
+        "past_5_years_count": 5,
+        "distribution_by_year": {
+          "2023": 1,
+          "2022": 1,
+          "2021": 1,
+          "2020": 1,
+          "2019": 1
+        }
+      },
+      "evidence_questions": [
+        {
+          "question_id": "q5",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q6",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q7",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q8",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q9",
+          "year": "unknown"
+        }
+      ],
+      "trust_score": {
+        "cohesion": 0.9,
+        "llm_confidence": 0.95,
+        "heuristic_validation_pass": true
+      },
+      "metadata": {
+        "cluster_id": "alkene_reactions_synthesis_deduction_cluster",
+        "pattern_version": "1.0.0"
+      },
+      "cluster_id": 3,
+      "validation_warnings": []
+    },
+    {
+      "pattern_id": "GENE_PATTERN_0004",
+      "name": "Functional Group Specificity for Reaction Prediction & Differentiation",
+      "concept_cluster": "Organic Chemistry: Functional Group Reactions, Identification Tests, Structure-Reactivity Relationships",
+      "examiner_pov": [
+        "To assess fundamental knowledge of organic functional group reactivity.",
+        "To test the ability to select appropriate reagents/tests for distinguishing between organic compounds.",
+        "To evaluate understanding of how structural features (e.g., 1°, 2°, 3° classification, activating/deactivating groups) influence reaction pathways and outcomes.",
+        "To check for common misconceptions regarding the conditions and products of specific organic reactions."
+      ],
+      "core_idea": "Organic compounds exhibit characteristic chemical behaviors (reactions, tests) determined by their functional groups and overall structure. Solving involves identifying these structural features and correlating them with known reaction specificities to predict outcomes, differentiate compounds, or deduce reaction pathways.",
+      "solver_template": [
+        "Identify all functional groups and key structural features (e.g., degree of substitution for alcohols/amines, aromatic substituents for directing effects, presence of specific structural motifs like CH3CO-) in the given compounds or starting material.",
+        "Analyze the question type: Is it asking to predict a reaction product, identify a distinguishing test, determine reactivity/non-reactivity, or complete a multi-step synthesis?",
+        "Recall specific named reactions, identification tests, or general reactivity rules associated with the identified functional groups and structural features.",
+        "Match the required outcome or test conditions from the question with the known chemical behavior of the compounds, considering regioselectivity, steric hindrance, and electronic factors.",
+        "Select the option that correctly applies the structure-reactivity correlation to satisfy the question's criteria."
+      ],
+      "tricks": [
+        "Look for 'marker' functional groups or structural motifs (e.g., -CHO, -OH on a primary carbon, CH3CO- group, terminal alkyne) that immediately suggest a specific, highly selective identification test.",
+        "For questions asking to distinguish between compounds, quickly eliminate reagent options that would react identically with both compounds or with neither, focusing on those exhibiting differential reactivity.",
+        "Pay close attention to the degree of substitution (primary, secondary, tertiary) for functional groups like alcohols, alkyl halides, and amines, as this often dictates their reactivity patterns and differentiation."
+      ],
+      "failure_cases": [
+        "Misidentifying the exact functional group or its degree of substitution (e.g., confusing a primary alcohol with a secondary alcohol).",
+        "Confusing the specific conditions, reagents, or characteristic products of similar named reactions or identification tests (e.g., Tollens' vs. Fehling's, Victor Meyer test results).",
+        "Overlooking steric hindrance or electronic effects (like activating/deactivating nature of substituents on an aromatic ring) that can significantly alter expected reactivity or regioselectivity.",
+        "Failing to consider all possible reacting functional groups present in a complex molecule when multiple options exist."
+      ],
+      "variations": [
+        {
+          "variation_name": "Direct Identification Tests",
+          "how_to_identify": "Question explicitly asks 'Which test distinguishes X from Y?' or 'Which reagent is used to identify Z?'",
+          "difference_in_approach": "Focus on selecting a reagent that yields a *different observable result* for each compound being distinguished, or a positive result exclusively for the target compound, based on unique functional group reactivity."
+        },
+        {
+          "variation_name": "Reactivity/Non-reactivity Prediction",
+          "how_to_identify": "Question asks 'Which compound reacts with A to give B?', 'Which compound will NOT undergo reaction X?', or 'What is the major product of reaction Y?'",
+          "difference_in_approach": "Systematically evaluate how each functional group in the given options or the starting material would interact with the provided reagent(s) or conditions, applying knowledge of reaction mechanisms, selectivity, and stability."
+        },
+        {
+          "variation_name": "Multi-step Transformation/Synthesis",
+          "how_to_identify": "Question presents a series of reagents for a conversion (A → B → C) or asks to devise a pathway to convert one compound into another.",
+          "difference_in_approach": "Break down the overall transformation into individual functional group interconversions. Select appropriate reagents and conditions for each step, ensuring each step is compatible with other functional groups present and considering the desired regioselectivity for the final product."
+        }
+      ],
+      "difficulty": 0.3,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "frequency": {
+        "past_5_years_count": 26,
+        "distribution_by_year": {}
+      },
+      "evidence_questions": [
+        {
+          "question_id": "q37",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q38",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q39",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q40",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q41",
+          "year": "unknown"
+        }
+      ],
+      "trust_score": {
+        "cohesion": 0.9,
+        "llm_confidence": 0.95,
+        "heuristic_validation_pass": true
+      },
+      "metadata": {
+        "cluster_id": "",
+        "pattern_version": "1.0.0"
+      },
+      "cluster_id": 4,
+      "validation_warnings": []
+    },
+    {
+      "pattern_id": "GENE_PATTERN_0005",
+      "name": "Organic: Systematic Structure-Reactivity/Stability Prediction",
+      "concept_cluster": "Organic Reactions, Isomerism, Stability, Stereochemistry, Regioselectivity",
+      "examiner_pov": [
+        "To assess the student's ability to apply fundamental organic reaction mechanisms and associated selectivity rules (regio- and stereo-) to predict products.",
+        "To test understanding of how molecular structure, including bond types and spatial arrangements, influences the existence and relative stability of isomers.",
+        "To check for conceptual clarity in distinguishing between different types of isomerism and their underlying causes.",
+        "To identify students who can systematically break down a problem into its constituent structural and reactive elements."
+      ],
+      "core_idea": "Many organic chemistry problems require a systematic approach to link specific structural features of reactants (e.g., type of bond, substitution pattern, steric bulk) with the reaction conditions or intrinsic molecular properties to accurately predict products, relative stabilities of isomers, or the existence of isomerism. This involves applying fundamental rules of regioselectivity, stereoselectivity, and conformational analysis.",
+      "solver_template": [
+        "1. **Identify Substrate & Reagent/Context:** Determine the functional groups present in the substrate and the nature of the attacking reagent or the property being evaluated (e.g., stability, isomerism).",
+        "2. **Analyze Key Structural Features:** Pinpoint relevant structural elements (e.g., double bond, aromatic ring, substituents, bulky groups, single bond for rotation, chiral centers).",
+        "3. **Apply Specific Rules/Principles:** Based on identified features, apply appropriate organic chemistry rules for reactivity (Markovnikov/anti-Markovnikov, electrophile/nucleophile, directing effects), stability (hyperconjugation, steric strain, trans > cis, anti > gauche), or isomerism (restricted rotation, chirality).",
+        "4. **Predict Outcome/Compare Options:** Synthesize the information to predict the major product, most stable isomer, or correct isomer type, then choose the best option."
+      ],
+      "tricks": [
+        "**Regioselectivity Recall:** Immediately associate specific reagents with Markovnikov (e.g., H+/H2O, HX) or anti-Markovnikov (e.g., B2H6/H2O2, HBr/peroxide) additions to alkenes, saving mechanism derivation time.",
+        "**Stereochemical Shortcut for Stability:** Quickly recall that more substituted alkenes are more stable (hyperconjugation) and trans isomers are more stable than cis due to reduced steric hindrance. For conformations, anti-periplanar is generally most stable.",
+        "**Ozonolysis 'Cut & Add O' Method:** Mentally 'cut' the C=C double bond and 'add oxygen' to each carbon to rapidly predict aldehyde/ketone products, especially for reductive ozonolysis."
+      ],
+      "failure_cases": [
+        "**Overlooking Stereochemistry:** Failing to consider the precise spatial arrangement of atoms (e.g., syn/anti addition, cis/trans products) when predicting reaction outcomes, leading to incorrect isomer identification.",
+        "**Ignoring Steric Effects:** Misjudging relative stability by only focusing on electronic effects (e.g., hyperconjugation) and neglecting significant steric hindrance in highly substituted systems or strained conformations.",
+        "**Misidentifying Reagent Function:** Confusing similar-looking reagents with distinct mechanisms or selectivities (e.g., different alkene hydration methods or oxidation reagents)."
+      ],
+      "variations": [
+        {
+          "variation_name": "Reaction Product Prediction",
+          "how_to_identify": "Questions ask for the major organic product(s) formed from a given reactant and specific reagents/conditions. (e.g., q65, q66, q70)",
+          "difference_in_approach": "Focus primarily on applying regioselectivity (Markovnikov/anti-Markovnikov), stereoselectivity (syn/anti), and specific functional group transformations based on the reagent's known mechanism."
+        },
+        {
+          "variation_name": "Isomer Stability Comparison",
+          "how_to_identify": "Questions ask to compare the relative stability of different structural or conformational isomers, or to identify the most/least stable form. (e.g., q67, q69)",
+          "difference_in_approach": "Analyze factors like hyperconjugation (for alkenes, carbocations), steric strain (for conformers, cis/trans isomers), and bond angle strain to rank stability."
+        },
+        {
+          "variation_name": "Conditions for Isomerism Identification",
+          "how_to_identify": "Questions probe the structural requirements for a specific type of isomerism (e.g., geometrical, optical) or ask to identify if isomerism is possible. (e.g., q68)",
+          "difference_in_approach": "Focus on analyzing specific structural elements such as restricted rotation about a bond (for geometric isomerism) or the presence of chiral centers/planes of symmetry (for optical isomerism)."
+        }
+      ],
+      "difficulty": 0.35,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "frequency": {
+        "past_5_years_count": 12,
+        "distribution_by_year": {
+          "year-n": 2,
+          "year-n-1": 3,
+          "year-n-2": 2,
+          "year-n-3": 3,
+          "year-n-4": 2
+        }
+      },
+      "evidence_questions": [
+        {
+          "question_id": "q65",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q66",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q67",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q68",
+          "year": "unknown"
+        },
+        {
+          "question_id": "q69",
+          "year": "unknown"
+        }
+      ],
+      "trust_score": {
+        "cohesion": 0.85,
+        "llm_confidence": 0.9,
+        "heuristic_validation_pass": true
+      },
+      "metadata": {
+        "cluster_id": "organic_fundamentals_1",
+        "pattern_version": "1.0.0"
+      },
+      "cluster_id": 5,
+      "validation_warnings": []
+    }
+  ],
+  "evidence_mapping": {
+    "q25": [
+      "CHEM_PATTERN_0000"
+    ],
+    "q4": [
+      "CHEM_PATTERN_0000"
+    ],
+    "q2": [
+      "CHEM_PATTERN_0000"
+    ],
+    "q3": [
+      "CHEM_PATTERN_0000"
+    ],
+    "q13": [
+      "CHEM_PATTERN_0000"
+    ],
+    "q14": [
+      "CHEM_PATTERN_0001"
+    ],
+    "q24": [
+      "CHEM_PATTERN_0001"
+    ],
+    "q28": [
+      "CHEM_PATTERN_0001"
+    ],
+    "q35": [
+      "CHEM_PATTERN_0001"
+    ],
+    "q59": [
+      "CHEM_PATTERN_0001"
+    ],
+    "q62": [
+      "CHEM_PATTERN_0002"
+    ],
+    "q82": [
+      "CHEM_PATTERN_0002"
+    ],
+    "q84": [
+      "CHEM_PATTERN_0002"
+    ],
+    "q88": [
+      "CHEM_PATTERN_0002"
+    ],
+    "q1": [
+      "CHEM_PATTERN_0002"
+    ],
+    "q5": [
+      "GENE_PATTERN_0003"
+    ],
+    "q6": [
+      "GENE_PATTERN_0003"
+    ],
+    "q7": [
+      "GENE_PATTERN_0003"
+    ],
+    "q8": [
+      "GENE_PATTERN_0003"
+    ],
+    "q9": [
+      "GENE_PATTERN_0003"
+    ],
+    "q37": [
+      "GENE_PATTERN_0004"
+    ],
+    "q38": [
+      "GENE_PATTERN_0004"
+    ],
+    "q39": [
+      "GENE_PATTERN_0004"
+    ],
+    "q40": [
+      "GENE_PATTERN_0004"
+    ],
+    "q41": [
+      "GENE_PATTERN_0004"
+    ],
+    "q65": [
+      "GENE_PATTERN_0005"
+    ],
+    "q66": [
+      "GENE_PATTERN_0005"
+    ],
+    "q67": [
+      "GENE_PATTERN_0005"
+    ],
+    "q68": [
+      "GENE_PATTERN_0005"
+    ],
+    "q69": [
+      "GENE_PATTERN_0005"
+    ]
+  },
+  "statistics": {
+    "avg_difficulty": 0.5683333333333332,
+    "avg_expected_time": 65.0,
+    "subject_distribution": {
+      "organic": 2,
+      "OrgMechPred": 1,
+      "CHEM": 1,
+      "alkene": 1,
+      "": 1
+    },
+    "risk_distribution": {
+      "medium": 4,
+      "high": 2
+    }
+  }
+}

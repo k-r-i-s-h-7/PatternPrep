@@ -1,0 +1,444 @@
+{
+  "metadata": {
+    "generated_at": "2025-11-21T14:15:41.529684",
+    "total_patterns": 14,
+    "total_questions": 74,
+    "version": "3.0",
+    "embedding_model": "4-view (no diagrams)",
+    "embedding_weights": {
+      "semantic": 0.4,
+      "mechanism_signature": 0.35,
+      "formula": 0.15,
+      "solution_template": 0.1
+    },
+    "clustering_method": "HDBSCAN + Dynamic Splitting"
+  },
+  "patterns": [
+    {
+      "pattern_id": "PHY_QUANT_SOLVE_0001",
+      "name": "Quantitative Kinematics/Dynamics: Ratio Analysis & Direct Formula Application",
+      "description": "This pattern involves solving problems in kinematics and dynamics by systematically applying core formulas, identifying proportionality relationships for ratio-based solutions, and leveraging fundamental conceptual understanding of vector quantities and motion characteristics.",
+      "repeatable_trick_method": [
+        "**1. Identify Governing Principle/Formula:** For any given scenario, pinpoint the primary physical law or formula that describes the motion or interaction (e.g., centripetal force, projectile range, angular velocity definitions).",
+        "**2. Proportional Reasoning for Change-Based Problems:** For questions asking how a quantity changes when another is altered (e.g., 'If X is quadrupled...'), establish the proportionality: if A = k * B^n, then A_new / A_old = (B_new / B_old)^n. Use ratios to efficiently calculate the new value without needing intermediate constant values.",
+        "**3. Direct Formula Application for Specific Value Problems:** When asked for a specific value (e.g., maximum height, velocity at a point), directly substitute the given numerical values into the appropriate standard formula. Pay attention to vector components where necessary (e.g., horizontal/vertical components of initial velocity).",
+        "**4. Conceptual Understanding of Vector Relationships:** For questions involving the qualitative or directional relationship between vector quantities (e.g., velocity and acceleration), recall and apply fundamental conceptual rules of motion (e.g., in Uniform Circular Motion (UCM), velocity is tangential, acceleration is centripetal and perpendicular to velocity; in projectile motion, horizontal velocity is constant).",
+        "**5. Combine Multiple Concepts/Formulas:** For more complex problems, break them down into stages, applying different formulas or concepts sequentially (e.g., calculate speed from circular motion, then use that speed in a projectile motion formula)."
+      ],
+      "failure_cases": [
+        "**Incorrect Proportionality:** Mistaking a linear relationship for a quadratic one (e.g., assuming `T ∝ v` instead of `T ∝ v^2` in UCM) or misidentifying inverse relationships (e.g., `A ∝ 1/B` vs `A ∝ B`).",
+        "**Wrong Formula Choice:** Applying a formula for a different scenario or a different derived quantity (e.g., using a range formula when maximum height is requested, or vice versa).",
+        "**Arithmetic Errors:** Simple calculation mistakes during substitution, especially with squares, square roots, or trigonometric values (e.g., sin 30° = 0.5 squared).",
+        "**Ignoring Vector Nature:** Failing to decompose initial velocities into horizontal and vertical components, or misinterpreting the direction of forces/velocities/accelerations in multi-dimensional problems.",
+        "**Misinterpreting Key Conditions:** Overlooking or incorrectly applying specific conditions like 'at the highest point' (where the vertical velocity component `Vy = 0`) or the characteristics of 'uniform circular motion' (where velocity `v` and acceleration `a` are perpendicular).",
+        "**Unit Inconsistency:** Mixing units (e.g., rpm and rad/s, meters and kilometers) without proper conversion, leading to incorrect numerical answers.",
+        "**Fragmented Question Ambiguity:** In cases of poorly constructed or merged questions (like Question 6), misinterpreting which part of the question is relevant to the options or the intended problem, leading to wasted time or incorrect problem setup."
+      ],
+      "variations": [
+        "**Inverse Problem Solving:** Instead of finding the effect of a change, being given the effect and asked to find the original change (e.g., 'If speed doubled, by what factor did tension increase?').",
+        "**Varying Constant Parameters:** Changing which variables are held constant (e.g., instead of radius being constant, mass might change while speed is constant in a UCM problem).",
+        "**Compound Motions:** Problems combining elements of multiple types of motion (e.g., vertical circular motion, projectile motion on an incline, or circular motion with varying speed).",
+        "**Graphical Analysis:** Interpreting graphs of position, velocity, or acceleration versus time to extract information about motion parameters, applying the same kinematic principles conceptually.",
+        "**Relative Motion:** Analyzing motion from different frames of reference, requiring careful vector addition/subtraction to determine relative velocities or positions."
+      ],
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.836181818181818,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERAL_PATTERN_0000",
+      "description": "No questions were provided for analysis (Cluster Size: 0). Therefore, it is impossible to identify any solving technique, repeatable trick, failure cases, or variations as requested. A real exam-approach pattern cannot be generated without input questions.",
+      "solving_technique": "N/A - No questions to analyze.",
+      "repeatable_trick": "N/A - No questions to analyze.",
+      "failure_cases": [
+        "N/A - No questions to analyze."
+      ],
+      "variations": [
+        "N/A - No questions to analyze."
+      ],
+      "name": "Pattern 1",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYS_PATTERN_0002",
+      "name": "Vector Component Analysis with Special Angle Trigonometry for Ratios and Components",
+      "description": "This pattern involves solving physics problems by systematically decomposing vectors (such as velocity, force, displacement, electric field, etc.) into their perpendicular components, primarily using trigonometric functions. A key characteristic is the frequent appearance of 'special angles' (0°, 30°, 45°, 60°, 90°) whose trigonometric values (sin, cos, tan) are simple, exact, and often lead to clean numerical factors like √2, √3, 1/2, etc. The questions frequently test the ability to quickly determine these components, resultant magnitudes, or, most importantly, the *ratios* between different physical quantities, leveraging these specific trigonometric relationships for rapid calculation and elimination of options.",
+      "solving_technique": [
+        "**Identify Vector Quantities:** Recognize quantities that need vector treatment (e.g., initial velocity in projectile motion, forces in equilibrium, relative velocities).",
+        "**Decompose Vectors:** Resolve the identified vectors into orthogonal components (ee.g., horizontal and vertical, x and y axes, or parallel and perpendicular to an inclined plane). Use `Component = Magnitude * cos(θ)` for the component adjacent to the angle and `Component = Magnitude * sin(θ)` for the component opposite to the angle.",
+        "**Apply Special Angle Trigonometry:** Immediately recall and substitute the exact trigonometric values for common angles (0°, 30°, 45°, 60°, 90°) (e.g., sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1, sin 45° = cos 45° = 1/√2 or √2/2, etc.). This is crucial for speed.",
+        "**Formulate Ratios (If Applicable):** When the question asks for a ratio between two quantities (e.g., `Vx/Vy`, `Force_A/Force_B`, `Range_1/Range_2`), set up the ratio directly using the component expressions. Often, initial magnitudes or common constants will cancel out, leaving a simplified ratio involving only trigonometric terms, which can then be evaluated using special angle values (e.g., `tan(30) = 1/√3`).",
+        "**Apply Physical Principles to Components:** Use relevant physical laws (e.g., kinematic equations, Newton's laws, conservation laws) independently on the respective components. For example, in projectile motion, horizontal velocity remains constant, and vertical motion is governed by gravity.",
+        "**Recombine Components (If Needed):** If the resultant magnitude or direction is required, recombine the final components using the Pythagorean theorem (`R = √(Rx^2 + Ry^2)`) and inverse tangent for direction (`θ = arctan(Ry/Rx)`), again often leading to special angles."
+      ],
+      "repeatable_trick_method": "The core trick is the synergy between **quick vector decomposition** and **instantaneous recall of special angle trigonometric values**. Many problems are engineered such that one of these special values (or a combination like `√2`, `√3`, `1/2`, `1/√3`) directly appears in the component or ratio, leading to a rapid identification of the correct option. It turns complex vector algebra into a quick check of trigonometric identities and basic arithmetic with roots.",
+      "failure_cases": [
+        "**Trigonometric Errors:** Misidentifying whether to use sine or cosine for a specific component relative to the given angle, or incorrect recall of special angle values.",
+        "**Angle Ambiguity:** Confusing the angle with the horizontal versus the vertical, or not correctly interpreting the direction of the angle in a multi-vector problem.",
+        "**Scalar vs. Vector Confusion:** Attempting to decompose or combine scalar quantities using vector rules, or failing to treat vector quantities as such.",
+        "**Non-Special Angles:** The 'quick recall' trick becomes less effective if the problem involves arbitrary angles that are not special angles, requiring a calculator or more complex trigonometric identities.",
+        "**Ignoring Context:** Over-relying on component analysis when a simpler approach (e.g., direct application of a conservation law for a scalar quantity, or a direct formula) might be more efficient.",
+        "**Calculation Errors:** Basic arithmetic mistakes when combining or simplifying components and ratios involving roots."
+      ],
+      "variations": [
+        "**Projectile Motion:** Calculating initial velocity components, velocity at specific points (e.g., highest point), time of flight, maximum height, range, or ratios of these quantities for different projection angles (as seen in q6).",
+        "**Force Analysis and Equilibrium:** Resolving forces on inclined planes, in systems involving multiple forces, or finding resultant forces/torques. This includes problems where an object is in equilibrium and components sum to zero (as potentially related to q10 for directions).",
+        "**Relative Motion:** Determining relative velocities (e.g., airplane in wind, swimmer in river) by vector addition/subtraction, often involving component breakdown.",
+        "**Circular Motion:** Resolving forces (e.g., tension, normal force, weight) in non-uniform circular motion or conical pendulums.",
+        "**Electric and Magnetic Fields:** Decomposing electric field vectors from multiple point charges or magnetic field vectors from current loops/wires to find the net field at a point.",
+        "**Wave Phenomena:** Calculating phase differences or path differences that involve angular relationships, leading to intensity ratios.",
+        "**Ratio-Specific Questions:** Directly asking for ratios of two components, two magnitudes, or two derived quantities, where the final answer is a simplified fraction involving `√2` or `√3` (as seen in q11, q12)."
+      ],
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.30932203389830515,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GEN_NO_PATTERN_0001",
+      "solving_technique": "No questions were provided for analysis. Therefore, it is impossible to derive a specific solving technique or a real exam-approach pattern.",
+      "repeatable_trick_method": "No questions were provided for analysis. Cannot identify any repeatable tricks or methods.",
+      "failure_cases": "No questions were provided for analysis. Cannot identify specific failure cases or common pitfalls for a particular pattern.",
+      "variations": "No questions were provided for analysis. Cannot identify variations of a pattern or problem type.",
+      "name": "Pattern 3",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERAL_NO_PATTERN_0000",
+      "solving_technique": "N/A - No questions were provided for analysis. To identify a solving technique, at least one example question is required.",
+      "repeatable_trick": "N/A - With 0 questions, no repeatable trick or method can be identified.",
+      "failure_cases": "N/A - Without specific questions, it's impossible to describe typical failure cases.",
+      "variations": "N/A - No variations can be discussed without an initial set of questions to establish a baseline pattern.",
+      "name": "Pattern 4",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERAL_PATTERN_0005",
+      "solving_technique": "N/A - Cannot generate a solving technique pattern as 0 questions were provided for analysis.",
+      "repeatable_trick_method": "N/A - Cannot identify repeatable tricks or methods without any sample questions.",
+      "failure_cases": [
+        "N/A - No questions provided to determine common failure points or misconceptions."
+      ],
+      "variations": [
+        "N/A - No questions provided to illustrate different problem variations or complexities."
+      ],
+      "name": "Pattern 5",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GEN_PATTERN_0006",
+      "subject": "general",
+      "pattern_name": "No Questions Provided for Analysis",
+      "solving_technique": "N/A - No representative questions were provided. To identify a solving technique, specific examples of problems and their solutions are required to observe recurring steps or approaches.",
+      "repeatable_trick_method": "N/A - Without any questions to analyze, it is impossible to identify any repeatable tricks, shortcuts, or specific methods that are consistently applicable. These insights are derived from commonalities across multiple problems.",
+      "failure_cases": "N/A - As no questions were given, common pitfalls, misunderstandings, or typical errors that lead to incorrect answers cannot be identified or elaborated upon. Failure cases are context-specific to the problem types encountered.",
+      "variations": "N/A - The nature of variations in question formulation, data presentation, or required depth of understanding for NEET/JEE exams in the context of 'Cluster Analysis' cannot be determined without any sample questions. Variations are identified by comparing different instances of similar problems.",
+      "name": "Pattern 6",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "CLUSTER_ANALYSIS_PATTERN_0007",
+      "status": "cannot_generate_pattern",
+      "reason": "Insufficient data: 0 representative questions provided. A minimum of one question is required to identify solving techniques, repeatable tricks, failure cases, or variations.",
+      "details": {
+        "cluster_size": 0,
+        "average_difficulty": "nan",
+        "representative_questions": []
+      },
+      "message": "Please provide at least one representative question to enable pattern analysis.",
+      "name": "Pattern 7",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "failure_cases": [
+        "Watch for edge cases"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERIC_PATTERN_0008",
+      "title": "Insufficient Data for Pattern Generation (0 Questions Provided)",
+      "description": "The request specifies an analysis of '0 similar NEET/JEE questions'. Without any provided questions, it is impossible to identify, analyze, or generate a meaningful exam-approach pattern, repeatable trick/method, solving technique, or specific failure cases/variations. A pattern requires concrete examples from which to infer commonalities and strategic approaches.",
+      "solving_technique": "N/A - No questions provided to analyze.",
+      "repeatable_trick_method": "N/A - No questions provided to analyze.",
+      "failure_cases": [],
+      "variations": [],
+      "example_questions": [],
+      "exam_approach_pattern": [
+        {
+          "step": 1,
+          "description": "A pattern cannot be derived without input questions. Please provide at least one representative question to enable analysis."
+        }
+      ],
+      "name": "Pattern 8",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    },
+    {
+      "pattern_id": "GEN_PATTERN_0009",
+      "topic": "Cluster Analysis (General Approach)",
+      "description": "Due to 0 questions provided, a specific pattern analysis for NEET/JEE solving techniques in Cluster Analysis cannot be generated. This response outlines what a pattern analysis *would* typically include if questions were available.",
+      "solving_technique": "Insufficient data. 0 questions provided for analysis. To identify solving techniques, specific examples are required that illustrate the step-by-step approach taken to arrive at the solution. This would typically involve recognizing key parameters, applying relevant formulas/concepts, and interpreting results within the context of the problem.",
+      "repeatable_trick_method": "Insufficient data. 0 questions provided for analysis. Without specific questions, it's impossible to identify repeatable tricks or methods unique to NEET/JEE cluster analysis problems. Such tricks often involve recognizing specific problem structures, using approximations, or applying known properties/theorems under common conditions.",
+      "failure_cases": "Insufficient data. 0 questions provided for analysis. Common failure cases would typically be derived from analyzing incorrect solutions or common misconceptions evident in actual exam questions. These might include misinterpreting conditions, calculation errors, or confusion between similar concepts.",
+      "variations": "Insufficient data. 0 questions provided for analysis. Variations in cluster analysis questions could involve different metrics (e.g., Euclidean distance, Manhattan distance), different linkage criteria (e.g., single, complete, average), different clustering algorithms (e.g., K-means, hierarchical), or questions focusing on interpreting dendrograms or scatter plots. Without examples, specific variations cannot be detailed.",
+      "example_questions_analyzed": 0,
+      "caveats": "This 'pattern' is a placeholder. A genuine exam-approach pattern requires a statistically significant and representative set of questions. The current analysis is based on 0 questions, thus providing conceptual outlines of what a pattern *should* contain rather than an actual derived pattern.",
+      "name": "Pattern 9",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERAL_PATTERN_0010",
+      "pattern_name": "No Specific Exam-Approach Pattern Identified (Insufficient Data)",
+      "description": "The request specified 'Cluster Size: 0 questions'. Without any specific questions to analyze, it is impossible to identify a real exam-approach pattern, a solving technique, repeatable tricks/methods, failure cases, or variations relevant to NEET/JEE examinations, as per the task requirements. The core instruction to 'analyze these 0 questions' to derive a pattern cannot be performed meaningfully. Furthermore, 'Cluster Analysis' is not a standard or common topic within the NEET/JEE syllabi for Physics, Chemistry, Biology, or Mathematics, making it impossible to infer a relevant exam pattern without any specific question examples.",
+      "solving_technique": "N/A - No questions provided for analysis.",
+      "repeatable_trick_method": "N/A - No questions provided for analysis.",
+      "failure_cases": [],
+      "variations": [],
+      "example_questions": [],
+      "name": "Pattern 10",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    },
+    {
+      "error": "No questions were provided for analysis. To generate an exam-approach pattern, I need a set of representative questions. Please provide questions for the cluster analysis.",
+      "pattern_id": "PATTERN_0011",
+      "name": "Pattern 11",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "failure_cases": [
+        "Watch for edge cases"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GEN_NO_PATTERN_0000",
+      "pattern_description": "No specific exam-approach pattern can be identified or analyzed as 0 representative questions were provided. To generate a meaningful pattern focusing on solving techniques, repeatable tricks, failure cases, and variations, please provide a set of similar questions.",
+      "solving_technique": "N/A - Insufficient data. No questions available for analysis.",
+      "repeatable_trick_method": "N/A - Insufficient data. No questions available for analysis.",
+      "failure_cases": "N/A - Insufficient data. No questions available for analysis.",
+      "variations": "N/A - Insufficient data. No questions available for analysis.",
+      "name": "Pattern 12",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "NO_DATA_AVAILABLE",
+      "solving_technique": "No specific solving technique can be identified or generated, as the input sample size for cluster analysis is 0 questions. A pattern requires at least one data point for inference, and preferably multiple similar questions to identify commonalities in approach.",
+      "repeatable_trick": "No repeatable trick or method can be derived from an empty set of questions. The concept of a 'trick' implies a shortcut or specific insight that recurs across problems, which cannot be observed without data.",
+      "failure_cases": "Without any questions to analyze, it's impossible to identify failure cases specific to a particular pattern. Potential 'failure' in this context is the inability to form a pattern due to insufficient input data itself.",
+      "variations": "No variations can be discussed or anticipated as there is no foundational pattern or problem type established from the provided 0 questions. Variations would typically involve exploring different scenarios or slight modifications of a core problem type.",
+      "note": "The task explicitly states 'Cluster Size: 0 questions' and 'Average Difficulty: nan'. Therefore, it is impossible to analyze similarity, generate a pattern, identify a solving technique, trick, failure cases, or variations from a null set of questions. Please provide questions for analysis to fulfill the request.",
+      "name": "Pattern 13",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    }
+  ],
+  "statistics": {
+    "avg_difficulty": NaN,
+    "avg_time_sec": 60.0,
+    "risk_distribution": {
+      "medium": 14
+    }
+  }
+}

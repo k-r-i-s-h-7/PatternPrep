@@ -1,0 +1,643 @@
+{
+  "metadata": {
+    "generated_at": "2025-11-21T14:21:30.916514",
+    "total_patterns": 14,
+    "total_questions": 66,
+    "version": "3.0",
+    "embedding_model": "4-view (no diagrams)",
+    "embedding_weights": {
+      "semantic": 0.4,
+      "mechanism_signature": 0.35,
+      "formula": 0.15,
+      "solution_template": 0.1
+    },
+    "clustering_method": "HDBSCAN + Dynamic Splitting"
+  },
+  "patterns": [
+    {
+      "pattern_id": "PHYSICS_ANALYTICAL_0001",
+      "pattern": {
+        "name": "Analytical Manipulation of Dimensions and Errors",
+        "description": "This pattern involves systematically applying rules of dimensional analysis and error propagation to derive relationships, calculate errors, or determine appropriate significant figures/precision in measurements. It often requires setting up and solving algebraic equations based on fundamental physical principles.",
+        "repeatable_trick_method": [
+          {
+            "name": "Dimensional Homogeneity and System of Equations",
+            "steps": [
+              "Assume a relationship between physical quantities in the form A = k * B^x * C^y * D^z.",
+              "Write down the dimensional formulae (in terms of M, L, T, etc.) for all quantities on both sides of the equation.",
+              "Equate the powers of each fundamental dimension (M, L, T) separately on both sides, leading to a system of linear algebraic equations.",
+              "Solve the system of equations to find the unknown exponents (x, y, z).",
+              "This method also applies to simply finding the dimensions of a complex derived quantity by substituting known dimensions and simplifying."
+            ],
+            "example_questions": [
+              "q2",
+              "q3"
+            ]
+          },
+          {
+            "name": "Error Propagation using Logarithmic Differentiation or Direct Rules",
+            "steps": [
+              "Identify the mathematical formula relating the measured quantities to the calculated quantity.",
+              "For products, quotients, and powers (e.g., X = A^p B^q / C^r):",
+              "   a. Take the natural logarithm of both sides: ln(X) = p*ln(A) + q*ln(B) - r*ln(C).",
+              "   b. Differentiate: dX/X = p*(dA/A) + q*(dB/B) - r*(dC/C).",
+              "   c. For maximum possible error, replace differentials with absolute fractional errors and *always add* the terms: (ΔX/X) = |p|(ΔA/A) + |q|(ΔB/B) + |r|(ΔC/C).",
+              "For addition and subtraction (e.g., X = A ± B): Absolute errors add: ΔX = ΔA + ΔB. The result should be rounded to the least number of decimal places of the original measurements.",
+              "Substitute the given percentage or fractional errors and convert to the required format (percentage or absolute error)."
+            ],
+            "example_questions": [
+              "q2",
+              "q4",
+              "q5"
+            ]
+          },
+          {
+            "name": "Significant Figures and Rounding for Measurements",
+            "steps": [
+              "Perform the required arithmetic operation (e.g., calculate mean).",
+              "Identify the number of significant figures or decimal places in the original measurements.",
+              "Apply specific rounding rules:",
+              "   a. For addition/subtraction: The result should have no more decimal places than the measurement with the fewest decimal places.",
+              "   b. For multiplication/division: The result should have no more significant figures than the measurement with the fewest significant figures.",
+              "   c. For means of measurements with similar precision: The mean is typically rounded to the same number of decimal places as the original measurements, unless specific least count rules apply or the question implies a different precision."
+            ],
+            "example_questions": [
+              "q1"
+            ]
+          }
+        ],
+        "failure_cases": [
+          "Incorrect recall of dimensional formulae for fundamental constants or derived quantities.",
+          "Algebraic errors when solving the system of linear equations for exponents in dimensional analysis.",
+          "Misapplication of error propagation rules, particularly forgetting to *add* errors (e.g., using a minus sign for division errors) or confusing rules for absolute vs. fractional errors.",
+          "Incorrect rounding based on significant figures or decimal places, especially in cases where the rule is ambiguous or specific to experimental data (like calculating mean).",
+          "Treating exact numbers (like counts or pure constants like π) as contributing to error or limiting significant figures.",
+          "Mixing different concepts (e.g., dimensional analysis with error propagation) without clearly separating their application."
+        ],
+        "variations": [
+          "Asking for the dimensions of more complex physical quantities or derived units.",
+          "Deriving unknown physical laws or relationships using dimensional analysis (e.g., finding the formula for the period of a pendulum).",
+          "More complex error propagation problems involving combinations of operations (e.g., P = I²R where both I and R have errors).",
+          "Questions involving the least count of measuring instruments and its direct impact on significant figures/uncertainty.",
+          "Converting between relative, fractional, and percentage errors.",
+          "Determining the most precise instrument for a given measurement based on least count or accuracy."
+        ]
+      },
+      "name": "Pattern 0",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "failure_cases": [
+        "Watch for edge cases"
+      ],
+      "difficulty": 0.85,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERAL_NO_QUESTIONS_0001",
+      "pattern_name": "No Questions Provided for Analysis",
+      "solving_technique": "N/A",
+      "repeatable_trick_method": "N/A",
+      "failure_cases": [
+        "Cannot generate a meaningful pattern without any example questions.",
+        "The core requirement for pattern identification is a dataset of problems to analyze."
+      ],
+      "variations": [
+        "If questions were provided, variations would typically involve different problem structures, data types, or contextual applications of a core solving technique."
+      ],
+      "exam_approach_pattern": {
+        "step_1": "N/A - Insufficient data.",
+        "step_2": "To analyze a pattern, I would typically:",
+        "step_3": "1. Deconstruct each problem to identify its core objective and given information.",
+        "step_4": "2. Trace the solution steps to understand the logical progression and mathematical/conceptual tools used.",
+        "step_5": "3. Compare multiple problems to find common initial setups, intermediate manipulations, and final solution forms.",
+        "step_6": "4. Abstract these commonalities into a generalized solving technique or 'trick'.",
+        "step_7": "5. Identify scenarios where this technique might fail or require modification (failure cases and variations)."
+      },
+      "difficulty_level_assessment": "Cannot assess difficulty without questions.",
+      "cluster_summary": "No questions were provided for this cluster analysis. Therefore, it is impossible to identify any specific exam-approach pattern, solving technique, repeatable trick, failure cases, or variations. The process of pattern recognition fundamentally relies on analyzing multiple examples. Please provide questions to enable a meaningful analysis.",
+      "name": "Pattern 1",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYS_MEASUREMENT_RULES_0001",
+      "name": "Rule-Based Quantitative Application in Measurement",
+      "description": "This pattern involves identifying specific sub-topics within 'Units, Dimensions, and Measurement' (e.g., dimensional analysis, error propagation, instrument readings, significant figures) and then applying their precise, established rules, definitions, and formulas directly and accurately to solve the problem. The emphasis is on procedural correctness and recall of fundamental conventions rather than deep conceptual reasoning or complex multi-step derivations.",
+      "solving_technique": "The core technique is the direct and meticulous application of specific conventions, rules, and formulas related to physical quantities and their measurement. This includes: \n1.  **Dimensional Homogeneity:** Equating dimensions of terms in an equation, or identifying dimensionless quantities by knowing their fundamental definitions (Q1, Q4, Q5).\n2.  **Error Propagation:** Applying specific rules for combining absolute or relative errors based on the arithmetic operation (e.g., adding relative errors for multiplication/division, adding absolute errors for addition/subtraction) (Q2).\n3.  **Measurement Instrument Readings:** Using standardized formulas for reading instruments like screw gauges or Vernier calipers (e.g., Least Count = Pitch/Divisions; Reading = Pitch Scale Reading + Circular Scale Reading * Least Count) (Q3).\n4.  **Significant Figures & Rounding:** Identifying the number of significant figures in given data and applying the correct rounding rules for arithmetic operations (e.g., result of multiplication/division has the same number of significant figures as the term with the fewest; result of addition/subtraction has the same number of decimal places as the term with the fewest) (Q6).",
+      "repeatable_trick_method": "The 'trick' in exams lies in rapid topic recognition and flawless execution of the relevant rules. For success, students must:\n1.  **Instant Recall:** Immediately identify if the question pertains to dimensional analysis, error propagation, instrument reading, or significant figures based on keywords and problem structure.\n2.  **Rule Match:** Quickly recall the exact rule or formula applicable to the identified sub-topic (e.g., 'for division, relative errors add up', 'least count for screw gauge', 'least significant figures for product').\n3.  **Systematic Application:** Apply the rule step-by-step, paying close attention to units, numerical values, and the precise form of the question (e.g., asking for percentage error vs. absolute error, or a specific unit). This often involves a short calculation with direct application of a memorized rule.",
+      "failure_cases": [
+        "**Misremembering/Confusing Rules:** Incorrectly applying error propagation rules (e.g., adding absolute errors for multiplication instead of relative errors), or mixing up significant figure rules for different arithmetic operations.",
+        "**Unit Inconsistencies/Conversion Errors:** Failing to convert units correctly (e.g., mm to cm) or ignoring units entirely, leading to incorrect magnitudes.",
+        "**Calculation Mistakes:** Simple arithmetic errors during the application of formulas, especially when dealing with decimals or scientific notation.",
+        "**Incomplete/Ambiguous Information:** If a critical part of the problem statement (e.g., the full equation for Q4) is misread or not provided, the rule cannot be applied correctly.",
+        "**Incorrect Rounding:** Especially common in significant figures and error analysis, rounding up/down improperly or to the wrong number of digits/decimal places.",
+        "**Overlooking Zero Error:** For instruments like Vernier calipers or screw gauges, failing to account for zero error (though not explicitly in these questions, it's a common variation).",
+        "**Ignoring Dimensional Homogeneity:** Assuming terms can be added or subtracted if they have different dimensions, or not correctly equating dimensions across an equals sign in an equation."
+      ],
+      "variations": [
+        "**Different Measurement Instruments:** Problems involving Vernier calipers (including positive/negative zero error calculations), spectrometers, etc.",
+        "**Complex Error Propagation:** Scenarios involving powers, trigonometric functions, or multiple variable dependencies (e.g., Z = A^2 B / sqrt(C), requiring more elaborate percentage error summation).",
+        "**Derivation of Dimensions:** Asking to find the dimensions of more complex physical constants or combinations of quantities, often requiring algebraic manipulation of dimensional equations.",
+        "**Conceptual Questions on Units/Dimensions:** Questions like 'Which pair has the same dimensions?' or 'What are the SI units of X?' without requiring full numerical calculations.",
+        "**Combination Problems:** A single question requiring the application of multiple rules (e.g., calculate a value using instrument readings, then its error, then round to significant figures)."
+      ],
+      "associated_subjects": [
+        "Physics"
+      ],
+      "difficulty_range": [
+        0.6,
+        0.9
+      ],
+      "exam_relevance": [
+        "NEET",
+        "JEE Main",
+        "Board Exams"
+      ],
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.7853,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHY_QUANT_PROP_0001",
+      "pattern_name": "Dimensional Analysis & Error Propagation in Physical Quantities",
+      "solving_technique": [
+        {
+          "step_name": "Identify Target & Context",
+          "description": "Clearly determine whether the question requires deriving dimensions, calculating errors, or interpreting precision/measurement. Understand which physical quantity or relationship is under scrutiny."
+        },
+        {
+          "step_name": "Recall/Derive Fundamental Relations",
+          "description": "Access the definition or formula that relates the target quantity to more fundamental quantities. For dimensional analysis, this means expressing it in terms of M, L, T, etc. For error analysis, recall the propagation rule for the specific mathematical operation. For measurements, recall instrument-specific formulas (e.g., least count)."
+        },
+        {
+          "step_name": "Apply Specific Rules",
+          "description": "Execute the calculation using the appropriate rules: \n- **Dimensional Analysis:** Substitute fundamental dimensions and simplify algebraically. Remember quantities added/subtracted must have identical dimensions. Arguments of trigonometric/logarithmic functions and exponents must be dimensionless. \n- **Error Propagation:** Apply the relevant error combination formula (e.g., percentage errors add up for products/quotients, absolute errors add for sums/differences). Pay attention to powers in formulae. \n- **Measurement Precision:** Calculate least count, apply rules for significant figures in calculations (e.g., fewest decimal places for addition/subtraction, fewest significant figures for multiplication/division), and round the final answer appropriately."
+        },
+        {
+          "step_name": "Evaluate & Cross-Verify",
+          "description": "Perform the necessary arithmetic or algebraic simplification. Compare the result with the given options. For dimensional analysis, check for consistency if multiple quantities are involved (e.g., if two terms are added, they must have the same dimensions). For errors, ensure the magnitude of the error makes sense relative to the measured value."
+        }
+      ],
+      "repeatable_trick_method": [
+        "**Dimensional Homogeneity Principle:** Any physically correct equation must have the same dimensions for all terms on both sides of the equality, and for all terms added or subtracted. This is key for deriving unknown dimensions or checking formula validity.",
+        "**Additive Nature of Percentage Errors (for Products/Quotients):** When quantities are multiplied or divided (and raised to powers), their *maximum percentage errors* add up. For a quantity Z = A^x B^y / C^z, %ΔZ = x(%ΔA) + y(%ΔB) + z(%ΔC).",
+        "**Ratio-Based Dimensionless Quantities:** Many dimensionless quantities (e.g., strain, refractive index, angle) arise from the ratio of two quantities with the same dimension. While dimensionless, they may still possess units (e.g., radians for angle)."
+      ],
+      "failure_cases": [
+        "**Incorrect Fundamental Definitions/Formulas:** Misremembering the formula for a physical quantity (e.g., confusing stress with pressure or momentum with impulse) will lead to incorrect dimensional analysis or calculations.",
+        "**Algebraic Errors in Dimensional Manipulation:** Mistakes in combining powers of M, L, T (e.g., L⁻² * L³ = L⁵ instead of L¹), or incorrectly cancelling terms.",
+        "**Misapplication of Error Propagation Rules:** Forgetting to multiply percentage errors by the exponent of the variable (e.g., for X=A², not using 2 * %ΔA), or using the wrong rule for a given operation (e.g., adding absolute errors instead of percentage errors for multiplication).",
+        "**Ignoring Precision Rules:** Failing to consider the least count of an instrument or incorrectly applying significant figure rules, leading to answers with inappropriate precision or rounding errors.",
+        "**Confusing Units and Dimensions:** Incorrectly assuming that all dimensionless quantities are unitless, or vice versa, especially with quantities like angles."
+      ],
+      "variations": [
+        "**Derivation of Unknown Constants:** Given a physical equation, determine the dimensions or units of constants within it (e.g., van der Waals constants 'a' and 'b').",
+        "**Verification of Equation Correctness:** Determining if a given physical equation is dimensionally consistent, implying its potential physical validity.",
+        "**Unit Conversion Problems:** Using dimensional analysis to convert values between different systems of units (e.g., CGS to SI or vice versa).",
+        "**Identification of Quantities with Same Dimensions:** Recognizing different physical quantities that share the same dimensional formula (e.g., work, torque, energy; pressure, stress, Young's modulus).",
+        "**Calculations Involving Absolute vs. Relative Errors:** Applying specific rules for propagating absolute errors or relative errors based on the problem's context and required output.",
+        "**Least Count and Zero Error Calculations:** Questions requiring calculation of least count for different measuring instruments (vernier caliper, screw gauge) and incorporating zero error into final readings with correct significant figures."
+      ],
+      "name": "Pattern 3",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.30000000000000004,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GEN_PATTERN_0004",
+      "difficulty_level": "Not Applicable - No questions provided for analysis",
+      "pattern_name": "Unable to Determine Pattern - No Input Questions",
+      "solving_technique": "No specific solving technique can be identified as 0 representative questions were provided for analysis. To generate a pattern, similar questions demonstrating a consistent problem-solving approach are required.",
+      "repeatable_trick": "Cannot identify repeatable tricks or methods without example questions. Tricks usually emerge from observing common shortcuts or insights across multiple similar problems, which are absent here.",
+      "failure_cases": "Without specific questions, it is not possible to determine common failure cases related to misinterpreting problem statements, calculation errors, or conceptual misunderstandings specific to a pattern.",
+      "variations": "The types of variations for a problem pattern cannot be deduced without initial examples. Variations typically involve changes in context, input format, or required output while using the same core problem-solving technique.",
+      "notes": "The request specified to analyze '0 similar NEET/JEE questions'. As no questions were provided in the 'REPRESENTATIVE QUESTIONS' section, it is impossible to generate a 'REAL exam-approach PATTERN' focusing on solving techniques, repeatable tricks, failure cases, or variations. Please provide actual questions for analysis to enable pattern generation.",
+      "name": "Pattern 4",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "NA_PATTERN_0000",
+      "analysis_summary": "No questions were provided for analysis. Therefore, it is impossible to identify any specific exam-approach patterns, solving techniques, repeatable tricks, failure cases, or variations. Please provide a set of questions for a meaningful analysis.",
+      "solving_technique": "N/A",
+      "repeatable_trick_method": "N/A",
+      "failure_cases": "N/A",
+      "variations": "N/A",
+      "example_question": "N/A",
+      "step_by_step_solution": [],
+      "name": "Pattern 5",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GEN_PATTERN_0006",
+      "description": "No specific exam-approach pattern can be generated for 'Cluster Analysis' as 0 representative questions were provided. Without actual examples, it is impossible to identify repeatable solving techniques, common tricks, failure cases, or variations relevant to NEET/JEE exams.",
+      "solving_technique": "N/A - Cannot identify without sample questions.",
+      "repeatable_trick_method": "N/A - Cannot identify without sample questions.",
+      "failure_cases": "N/A - Cannot determine without sample questions.",
+      "variations": "N/A - Cannot identify without sample questions.",
+      "example_questions": [],
+      "name": "Pattern 6",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "SUBJ_PATTERN_0007",
+      "pattern_name": "Systematic Problem Deconstruction & Verification (When Specific Patterns Are Absent)",
+      "description": "This pattern outlines a fundamental, generalized problem-solving methodology applicable to any exam question, especially when no specific recurring tricks or methods are immediately identifiable from prior experience or a lack of example questions. It focuses on a rigorous, step-by-step approach to dissecting a problem, applying general principles, and verifying the solution.",
+      "solving_technique": [
+        {
+          "step_number": 1,
+          "name": "Thorough Question Deconstruction",
+          "details": "Read the question meticulously, at least twice. Identify precisely what is given, what is being asked, and any explicit or implicit constraints, conditions, or keywords. Rephrase the problem in your own words to ensure complete comprehension. Look for any potential ambiguities or hidden information."
+        },
+        {
+          "step_number": 2,
+          "name": "Principle & Concept Mobilization",
+          "details": "Based on the deconstructed problem (even without specific subject examples, general NEET/JEE questions often draw from fundamental science/math), recall all relevant core principles, definitions, laws, and formulas that could potentially apply. Don't immediately jump to a solution; rather, list potential tools from your knowledge base."
+        },
+        {
+          "step_number": 3,
+          "name": "Strategic Planning & Breakdown (Divide & Conquer)",
+          "details": "Formulate a step-by-step plan to move from the given information to the desired solution. If the problem is complex, break it down into smaller, manageable sub-problems. Consider working backward from the desired outcome if a direct path isn't obvious. Prioritize logical flow over immediate calculation."
+        },
+        {
+          "step_number": 4,
+          "name": "Systematic Execution & Calculation",
+          "details": "Execute the plan meticulously. Apply the selected principles and formulas to each step. Perform calculations carefully, paying close attention to units, significant figures, algebraic manipulation, and arithmetic accuracy. Document intermediate steps clearly, especially for complex problems."
+        },
+        {
+          "step_number": 5,
+          "name": "Rigorous Verification & Sanity Check",
+          "details": "Critically review the entire solution process and the final answer. \n    - Does the answer directly address the question asked? \n    - Are the units consistent and correct? \n    - Is the magnitude of the answer reasonable in the context of the problem (e.g., if finding a physical quantity, is it positive if expected, or within a plausible range)? \n    - Check for logical fallacies or calculation errors. If time permits, try to solve via an alternative method or test extreme conditions."
+        }
+      ],
+      "repeatable_trick_method": [
+        {
+          "name": "Unit/Dimensional Analysis",
+          "description": "Always keep track of units throughout calculations. Mismatched units often indicate a conceptual error or the use of an incorrect formula. In multiple-choice questions, unit consistency can often eliminate incorrect options."
+        },
+        {
+          "name": "Abstraction & Simplification",
+          "description": "Strip away unnecessary contextual details to identify the core mathematical or logical problem. Often, complex word problems can be reduced to simpler equations or logical statements. For very complex scenarios, try to simplify parameters or consider analogous simpler cases."
+        },
+        {
+          "name": "Extreme Case Testing / Limiting Conditions",
+          "description": "If applicable, consider what happens to the system or formula under extreme conditions (e.g., a variable approaches zero, infinity, or a critical value). This can reveal insights, confirm understanding, or help validate derived formulas/options."
+        },
+        {
+          "name": "Process of Elimination (Multiple Choice)",
+          "description": "For multiple-choice questions, actively eliminate options that are clearly incorrect based on initial analysis, units, absurd magnitudes, or logical inconsistencies, even if the direct solution path isn't immediately clear. This increases the probability of selecting the correct answer."
+        }
+      ],
+      "failure_cases": [
+        {
+          "name": "Misinterpretation of Question Statement",
+          "description": "The most common failure: solving the wrong problem entirely because the question's intent, conditions, or specific ask was misunderstood. Often due to rushed reading or overlooking keywords."
+        },
+        {
+          "name": "Conceptual Gaps / Incomplete Knowledge",
+          "description": "Lacking fundamental understanding of the core principles or formulas required. This leads to an inability to initiate Step 2 or correctly execute Step 4."
+        },
+        {
+          "name": "Calculation Errors & Algebraic Mistakes",
+          "description": "Errors in basic arithmetic, algebraic manipulation, or unit conversions during the execution phase, even if the conceptual understanding is correct. This highlights the importance of careful checking in Step 5."
+        },
+        {
+          "name": "Ignoring Constraints or Boundary Conditions",
+          "description": "Overlooking specific limitations or edge cases mentioned in the problem, leading to a solution that is mathematically correct but physically or logically invalid within the problem's context."
+        },
+        {
+          "name": "Blind Formula Application",
+          "description": "Attempting to force a familiar formula onto a problem without verifying its applicability or understanding its underlying assumptions. This skips a proper 'Principle & Concept Mobilization' step."
+        }
+      ],
+      "variations": [
+        {
+          "name": "Purely Conceptual Questions",
+          "description": "These questions primarily test understanding of definitions, relationships, and theoretical implications. The emphasis shifts heavily to 'Principle & Concept Mobilization' and rigorous 'Verification' of logical consistency, rather than numerical calculation."
+        },
+        {
+          "name": "Numerical/Calculation-Heavy Questions",
+          "description": "Requires meticulous 'Execution & Calculation' with a strong focus on accuracy, unit consistency, and potentially complex algebraic manipulation. The 'Verification' step becomes critical for error detection."
+        },
+        {
+          "name": "Multi-Concept Integration Questions",
+          "description": "These problems require identifying and combining principles from several different topics or sub-disciplines. The 'Strategic Planning & Breakdown' step is paramount to sequence the application of various concepts correctly."
+        },
+        {
+          "name": "Graph/Diagram Interpretation Questions",
+          "description": "Initial steps involve accurately translating visual information (from graphs, diagrams, tables) into mathematical relationships or logical statements before proceeding with other problem-solving steps."
+        },
+        {
+          "name": "Open-Ended / Derivation Questions",
+          "description": "Less common in MCQ formats but might appear. These require constructing a solution path or deriving a formula from first principles, heavily relying on 'Principle & Concept Mobilization' and 'Strategic Planning'."
+        }
+      ],
+      "note": "Due to the absence of specific questions (Cluster Size: 0), this pattern is a meta-approach to problem-solving. It represents a fundamental framework for tackling any question systematically, which is crucial when specific patterns are not provided or recognized. This general framework empowers candidates to approach novel problems effectively.",
+      "name": "Pattern 7",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GEN_PATTERN_0008",
+      "pattern_name": "No Questions Provided for Analysis",
+      "solving_technique": "N/A - Cannot analyze solving techniques without questions.",
+      "repeatable_trick_method": "N/A - Cannot identify repeatable tricks without questions.",
+      "failure_cases": "N/A - Cannot determine failure cases without questions to analyze.",
+      "variations": "N/A - Cannot identify variations without any questions.",
+      "general_notes": "The task requires analyzing a cluster of questions to generate an exam-approach pattern. However, the 'Cluster Size' for this request is 0 questions. Therefore, it is impossible to identify any solving techniques, repeatable tricks, failure cases, or variations. Please provide a set of questions for analysis.",
+      "name": "Pattern 8",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERAL_PATTERN_0009",
+      "pattern_name": "No Pattern Identified (Insufficient Data)",
+      "solving_technique": "Due to the absence of any representative questions (Cluster Size: 0), it is not possible to analyze specific problem-solving techniques, repeatable tricks, or common approaches. A pattern can only be derived from actual examples.",
+      "repeatable_trick": "N/A - No questions provided to identify a repeatable trick.",
+      "failure_cases": "N/A - No questions provided to analyze common pitfalls or failure points.",
+      "variations": "N/A - No questions provided to identify variations in problem presentation or required solution methods.",
+      "relevance_to_neet_jee": "Cannot be assessed without specific questions. In general, pattern recognition from solved problems is crucial for NEET/JEE preparation, but requires actual problem sets.",
+      "average_time_to_solve_in_exam": "N/A - Cannot be estimated without sample questions.",
+      "difficulty_score": "N/A - Cannot be determined without sample questions.",
+      "prerequisites": "N/A - Cannot be determined without sample questions.",
+      "concept_tags": [],
+      "name": "Pattern 9",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GEN_PATTERN_0010",
+      "name": "Pattern Undeterminable Due to Zero Input Questions",
+      "description": "This entry explicitly addresses the scenario where no representative questions were provided for analysis (Cluster Size: 0 questions). Consequently, it is impossible to derive a specific exam-approach pattern, identify solving techniques, repeatable tricks, common failure cases, or variations based on an empty dataset. This 'pattern' serves as an acknowledgment of the lack of input required to fulfill the task.",
+      "solving_technique": "N/A - The identification of a 'solving technique' requires concrete problems and their solutions to analyze common approaches. With no questions provided, no such technique can be extracted or generalized.",
+      "repeatable_trick": "N/A - 'Repeatable tricks' are derived from observed commonalities and shortcuts across a set of problems. The absence of any questions prevents the identification of such tricks.",
+      "failure_cases": "N/A - 'Failure cases' are typically identified by analyzing common mistakes, difficult conceptual hurdles, or tricky applications within actual problems. Without any problems, no failure cases can be articulated.",
+      "variations": "N/A - 'Variations' describe the different forms, contexts, or complexities in which a pattern might manifest. This necessitates the analysis of actual question examples, which are not present here.",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERAL_PATTERN_0000",
+      "description": "This pattern analysis indicates that no specific exam-approach pattern can be identified or generated because zero representative questions were provided for analysis. The system is unable to extract solving techniques, repeatable tricks, failure cases, or variations without any input data.",
+      "solving_technique": {
+        "core_method": "N/A (No questions provided for analysis)",
+        "repeatable_trick": "N/A",
+        "steps": [
+          "1. Problem analysis requires concrete examples.",
+          "2. Identification of common themes, problem structures, and solution paths is impossible without a corpus of questions.",
+          "3. Therefore, no 'steps' for solving a particular type of problem can be enumerated."
+        ],
+        "key_insights": [
+          "A pattern is derived from observable regularities in a set of problems.",
+          "The absence of problems precludes any empirical observation of such regularities.",
+          "Real exam patterns are discovered, not invented in a vacuum."
+        ]
+      },
+      "failure_cases": [
+        "Attempting to generate a problem-solving pattern from an empty set of questions will always result in a failure to produce meaningful content.",
+        "Any 'pattern' generated without data would be hypothetical and not represent 'REAL exam-approach' as requested.",
+        "It's impossible to identify common pitfalls or specific points of error without examples of problems that students might fail on."
+      ],
+      "variations": [
+        "No variations in question types, complexity, or required techniques can be discussed without an initial set of distinct problems to compare and contrast."
+      ],
+      "example_application": "N/A (No specific problems exist to demonstrate the application of a non-existent pattern).",
+      "meta_analysis": {
+        "cluster_size": 0,
+        "average_difficulty": "nan",
+        "subject": "general",
+        "notes": "The input explicitly specified 'Cluster Size: 0 questions' and provided no 'REPRESENTATIVE QUESTIONS'. Consequently, a meaningful and data-driven pattern analysis, focusing on solving techniques and repeatable tricks from actual examples, cannot be performed. This response serves to document the limitation imposed by the lack of input data while adhering to the requested JSON format."
+      },
+      "name": "Pattern 11",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GEN_PATTERN_NO_DATA_0001",
+      "solving_technique": null,
+      "repeatable_trick": null,
+      "failure_cases": [],
+      "variations": [],
+      "note": "No questions were provided for analysis. To generate a meaningful pattern, please provide at least one representative question.",
+      "name": "Pattern 12",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    },
+    {
+      "pattern_id": "NA_PATTERN_0000",
+      "solving_technique": "No specific solving technique can be identified as zero representative questions were provided.",
+      "repeatable_trick_method": "No repeatable trick or method can be derived from zero representative questions.",
+      "failure_cases": [],
+      "variations": [],
+      "notes": "The request explicitly states 'Analyze these 0 similar NEET/JEE questions'. With no questions provided, it is impossible to identify any specific exam-approach pattern, solving technique, repeatable trick, failure cases, or variations. The output reflects this limitation based on the provided input.",
+      "name": "Pattern 13",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": NaN,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": [
+          "No failure_cases specified"
+        ]
+      }
+    }
+  ],
+  "statistics": {
+    "avg_difficulty": NaN,
+    "avg_time_sec": 60.0,
+    "risk_distribution": {
+      "medium": 14
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "metadata": {
+    "generated_at": "2025-11-21T14:18:32.421077",
+    "total_patterns": 5,
+    "total_questions": 58,
+    "version": "3.0",
+    "embedding_model": "4-view (no diagrams)",
+    "embedding_weights": {
+      "semantic": 0.4,
+      "mechanism_signature": 0.35,
+      "formula": 0.15,
+      "solution_template": 0.1
+    },
+    "clustering_method": "HDBSCAN + Dynamic Splitting"
+  },
+  "patterns": [
+    {
+      "pattern_id": "PHYS_CALCULUS_KINEMATICS_0001",
+      "pattern_name": "Kinematic Quantities via Differential Calculus or Graphical Interpretation",
+      "description": "This pattern involves applying differential calculus (or its graphical equivalent, 'slope') to kinematic equations or graphs to determine instantaneous velocity, acceleration, or their ratios at specific time points. Questions typically provide a position function (x(t) or r(t)) or a velocity-time graph and ask for a related kinematic quantity or a comparison of quantities.",
+      "solving_technique": {
+        "core_method": "Sequential Differentiation of Polynomials and Evaluation at Specific Time",
+        "steps": [
+          "Identify the given kinematic quantity (position function, velocity function, or kinematic graph type) and the target quantity (velocity, acceleration, or a ratio thereof).",
+          "Recall/Apply the fundamental differential relationships: instantaneous velocity (v) is the first derivative of position (x) with respect to time (t) (v = dx/dt); instantaneous acceleration (a) is the first derivative of velocity (v) or the second derivative of position (x) with respect to time (a = dv/dt = d^2x/dt^2).",
+          "If the problem provides a graph (e.g., v-t graph for Question 1), interpret the slope of the relevant graph as the derivative (e.g., slope of v-t graph = instantaneous acceleration).",
+          "If analytical (functions given as polynomials, like in Questions 2 and 3), differentiate the provided function(s) with respect to time, term by term. Use the power rule (d/dt (c*t^n) = c*n*t^(n-1)) and remember that the derivative of a constant term is zero.",
+          "Substitute the specified time value (e.g., t=0 for initial conditions, or a given t, like t=1s in Question 2) into the derived expression(s) for velocity and/or acceleration.",
+          "Perform any required subsequent algebraic or vector operations, such as calculating ratios (Question 3), magnitudes (for 2D/3D vectors: |V| = sqrt(Vx^2 + Vy^2)), or directions (theta = arctan(Vy/Vx) for 2D vectors, as in Question 2)."
+        ],
+        "repeatable_trick": "The repeatable trick is the precise and swift application of the power rule of differentiation for polynomial terms (`t^n -> n*t^(n-1)`) coupled with correct evaluation at specified time points (often t=0) and understanding that 'slope' on a kinematic graph signifies a derivative."
+      },
+      "failure_cases": [
+        "**Incorrect Differentiation:** Common errors include mistakes in applying the power rule, differentiating constant terms incorrectly (e.g., leaving a constant 'δ' as part of the velocity), or confusing the order of differentiation (e.g., differentiating acceleration to get velocity).",
+        "**Misinterpretation of Initial Conditions:** Failing to correctly evaluate terms at t=0; for example, `αt^4` becomes 0, `βt^2` becomes 0, `γt` becomes 0, but a constant term `δ` would remain, though it vanishes after differentiation for velocity.",
+        "**Graphical Misinterpretation:** Incorrectly calculating the slope from a graph (e.g., sign errors in slope, misinterpreting a curved graph as having a constant slope, or confusing slope with area under the curve).",
+        "**Vectorial Mistakes:** Errors in calculating the magnitude or direction of a velocity vector for multi-dimensional motion (e.g., incorrect use of Pythagorean theorem or arctan function).",
+        "**Algebraic Errors:** Mistakes in calculating ratios or simplifying expressions after differentiation and substitution."
+      ],
+      "variations": [
+        "**Inverse Operation (Integration):** The problem might provide acceleration or velocity and ask for position or velocity, requiring integration instead of differentiation.",
+        "**Non-Polynomial Functions:** Position, velocity, or acceleration might be given as trigonometric (e.g., `sin(ωt)`) or exponential functions, requiring knowledge of their respective derivatives.",
+        "**Higher Order Derivatives:** Questions could extend to calculating 'jerk' (the rate of change of acceleration, `da/dt` or `d^3x/dt^3`).",
+        "**Multi-Dimensional Motion:** Extending to 3D motion where position vectors have `i`, `j`, and `k` components, requiring differentiation for each component.",
+        "**Different Time Points:** Evaluating quantities at any specified time, not just initial (`t=0`) or `t=1s`."
+      ],
+      "name": "Pattern 0",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.737,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYS_PATTERN_0001",
+      "name": "Net Effect from Component Behaviors (Kinematics & Relative Motion)",
+      "description": "This pattern addresses physics problems where a final state (e.g., total displacement, final velocity, net time) is the result of multiple contributing factors or sequential phases of motion. The core technique involves breaking down the scenario into manageable components or phases, defining parameters (with consistent sign conventions) for each, establishing physical relationships (kinematic equations, relative velocity), and then algebraically combining these to determine the overall or net effect.",
+      "solving_technique": [
+        "**Decomposition:** Break down the complex motion or scenario into distinct, simpler phases (e.g., two parts of penetration, initial upward motion and subsequent downward motion) or identify independent contributing factors (e.g., velocity of an object and velocity of its medium).",
+        "**Parameter Definition with Consistent Sign Convention:** For each component or phase, clearly define the initial/final velocities (u, v), displacement (s), time (t), and acceleration (a). Crucially, establish and *strictly maintain* a single sign convention for all vector quantities throughout the entire problem (e.g., upward/forward as positive, downward/backward as negative).",
+        "**Relationship Establishment:** Apply fundamental physical laws (e.g., kinematic equations like `v = u + at`, `s = ut + (1/2)at^2`, `v^2 = u^2 + 2as`; relative velocity formulas `v_net = v_A + v_B` or `v_A - v_B`; or rate equations like `Rate = Distance / Time`) to connect the defined parameters within and between the components/phases.",
+        "**Recomposition/Algebraic Combination:** Use the established relationships to solve for the unknown. This often involves substituting parameters from one phase as initial conditions for the next (e.g., final velocity of phase 1 becomes initial velocity of phase 2), identifying common linking parameters (e.g., constant acceleration across phases), or directly summing/subtracting component effects (e.g., adding velocities for relative motion in the same direction). The goal is often to solve symbolically first to cancel out intermediate unknowns."
+      ],
+      "repeatable_trick_method": [
+        "**Mastering Sign Conventions for the Entire Problem:** This is the most critical trick. By consistently applying one sign convention (e.g., upwards positive, downwards negative), complex multi-phase or multi-directional problems can often be solved with a single application of kinematic equations. Displacement `s` will naturally be negative if the final position is below the initial, avoiding unnecessary splitting of motion into 'up' and 'down' segments (as seen in Q2).",
+        "**Parameter Linking and Symbolic Elimination:** Identify quantities that remain constant across different phases (e.g., acceleration due to friction in Q1) or transition directly (final velocity of one phase becomes initial of the next). Often, expressing these linking parameters symbolically allows them to be cancelled out or directly solved for without needing their absolute numerical values, simplifying calculations.",
+        "**Direct Calculation of Net Displacement/Velocity/Rate:** For problems involving relative motion or a journey with changing directions, recognize that kinematic equations (e.g., `s = ut + (1/2)at^2`) directly calculate *net displacement* from start to end. Similarly, relative velocity problems involve directly summing or subtracting individual velocities to find the *net effective velocity* (as in Q3), which then determines the overall time.",
+        "**Ratio-Based Solving:** When symbolic variables are involved (like 'u' in Q1), often the problem can be solved by setting up ratios or proportionalities between different phases, eliminating the need to calculate the absolute value of the symbolic variable."
+      ],
+      "failure_cases": [
+        "**Inconsistent Sign Conventions:** Using different positive directions for velocity, displacement, or acceleration within the same problem, leading to incorrect algebraic sums or differences.",
+        "**Misinterpreting Initial/Final Conditions:** Incorrectly assigning `u` (initial) or `v` (final) velocities, especially when transitioning between phases of motion or when the object comes to rest (`v=0`).",
+        "**Ignoring or Miscalculating Net Displacement:** Forgetting that `s` in kinematic equations represents *net displacement* from the initial point, not total distance traveled. Failing to use a negative sign for displacement when the final position is below the initial position (as in Q2).",
+        "**Incorrectly Combining Relative Velocities/Rates:** Adding velocities when they should be subtracted, or vice-versa, when dealing with objects moving relative to each other or a medium.",
+        "**Algebraic Errors with Symbolic Variables:** Making mistakes when manipulating equations that contain symbolic variables (e.g., `u`, `a`) that are not given numerical values, often leading to incorrect ratios or expressions."
+      ],
+      "variations": [
+        "**2D Projectile Motion:** Decomposing initial velocity into independent horizontal (constant velocity) and vertical (constant acceleration under gravity) components, and applying kinematic equations separately to each to find overall trajectory or landing point.",
+        "**Work-Energy Theorem Application:** Problems where forces are involved and constant, allowing for the use of `W_net = ΔK` as an alternative or complementary approach to kinematics. This also involves calculating the net effect of forces.",
+        "**Momentum & Collision Problems:** Scenarios involving impacts where momentum conservation is applied to find post-collision velocities, which then become initial velocities for subsequent kinematic phases (e.g., a block sliding after being hit by a bullet).",
+        "**Fluid Resistance/Variable Acceleration:** Problems where acceleration is not constant but depends on velocity or position. While typically requiring calculus, the approach still involves analyzing motion over specific intervals or small changes.",
+        "**Multiple Moving Reference Frames:** More complex relative motion problems involving three or more objects or frames (e.g., `v_AC = v_AB + v_BC`).",
+        "**Pipes and Work-Rate Problems:** Analogue problems in other subjects (e.g., math or aptitude) where pipes filling/emptying a tank, or individuals completing a task, have individual rates that combine to a net rate."
+      ],
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.83,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHYS_PATTERN_0002",
+      "pattern_name": "KINEMATICS: Direct Formula/Calculus Application",
+      "description": "This pattern involves accurately analyzing a kinematics problem (motion in 1D or 2D), identifying the type of motion (constant acceleration, variable acceleration, etc.), and then directly applying the most appropriate fundamental kinematic equations (SUVAT equations) or calculus operations (differentiation for velocity/acceleration from displacement) to solve for an unknown quantity. The core 'trick' is the precise selection of the relevant formula or derivative/integral, correct substitution of values, and careful algebraic manipulation. This often requires understanding the physical definitions of displacement, velocity, and acceleration.",
+      "solving_technique": [
+        "**Step 1: Identify the Motion Type and Given/Required Quantities.** Determine if acceleration is constant, if velocity/position is given as a function of time, and what specific values (initial/final velocity, displacement, time, acceleration) are known and what needs to be found. Establish a consistent coordinate system and sign convention.",
+        "**Step 2: Select the Appropriate Mathematical Tool.**",
+        "   *   **For Constant Acceleration:** Choose from the standard SUVAT equations: `v = u + at`, `s = ut + (1/2)at^2`, `v^2 = u^2 + 2as`, `s = ((u+v)/2)t`. For vertical motion under gravity, `a` becomes `g` (usually -9.8 m/s² or -10 m/s²).",
+        "   *   **For Variable Acceleration (or position/velocity as a function of time):** Employ calculus. Velocity `v(t)` is `ds/dt`, and acceleration `a(t)` is `dv/dt` or `d^2s/dt^2`. Integration might be used to go from acceleration to velocity or velocity to displacement.",
+        "**Step 3: Substitute Values and Solve Algebraically.** Carefully substitute the known values into the chosen equation(s). Pay close attention to unit consistency (e.g., all in SI units like meters, seconds) and the signs (direction) of vector quantities. Solve the resulting equation(s) for the unknown variable(s).",
+        "**Step 4: (Optional) Multiple Steps/Scenarios.** For complex problems involving different phases of motion (e.g., acceleration followed by deceleration, or calculating distance in a specific second), break down the problem into simpler parts and apply the steps iteratively to each phase."
+      ],
+      "repeatable_trick": "The 'trick' is not a shortcut, but rather the systematic and precise application of foundational kinematic relationships. It relies on: \n1.  **Formula Recall & Selection:** Instantly recalling and choosing the correct kinematic equation or calculus definition that directly links the given and required variables for the specific context of the problem.\n2.  **Contextual Interpretation:** Correctly interpreting problem statements and subtle phrasing, such as understanding initial conditions ('starts from rest' implies u=0), maximum height (v=0 at peak), or calculating distance covered *during* a specific second (requires subtracting total distance covered in (N-1) seconds from total distance in N seconds).",
+      "failure_cases": [
+        "**Incorrect Formula Selection:** Applying constant acceleration formulas to scenarios with variable acceleration (or vice-versa), leading to fundamentally wrong calculations.",
+        "**Sign Convention Errors:** Misinterpreting directions for displacement, velocity, or acceleration, especially in vertical motion (e.g., assigning a positive sign to acceleration due to gravity when an upward direction is taken as positive).",
+        "**Unit Inconsistency:** Failing to convert all given quantities to a consistent set of units (e.g., mixing cm with m, or km/h with m/s), leading to numerical errors.",
+        "**Misinterpretation of Time Intervals:** Confusing total distance covered in 'N' seconds with the distance covered *during* the 'Nth' second (e.g., distance in the 3rd second vs. total distance in 3 seconds).",
+        "**Calculus Mistakes:** Errors in differentiation or integration when dealing with time-dependent functions for position, velocity, or acceleration, or misapplying derivatives/integrals.",
+        "**Algebraic Errors:** Simple arithmetic or rearrangement mistakes during the solution process, especially in multi-step problems."
+      ],
+      "variations": [
+        "**One-Dimensional Motion:** Problems involving linear motion along a straight line, including horizontal motion with friction/applied force, or vertical motion under gravity (free fall, objects thrown upwards/downwards).",
+        "**Relative Motion:** Scenarios involving the motion of one object relative to another, which often requires vector addition or subtraction of velocities and careful consideration of reference frames.",
+        "**Graphical Analysis:** Interpreting and extracting information from position-time (s-t), velocity-time (v-t), or acceleration-time (a-t) graphs, or sketching these graphs from given analytical data.",
+        "**Multi-Stage Motion:** Problems where the characteristics of motion change (e.g., an object accelerates for a period, then moves at constant velocity, then decelerates), requiring the problem to be broken down into sequential parts.",
+        "**Optimization Problems:** Using calculus (finding derivatives and setting to zero) to determine maximum or minimum values of displacement, velocity, or time under specific constraints.",
+        "**Motion with Air Resistance:** While often simplified at NEET/JEE level, more advanced problems may introduce non-constant resistive forces, requiring differential equations."
+      ],
+      "difficulty_level_notes": "The high average difficulty (0.85) for these questions, despite being based on foundational kinematics, often stems from several factors:\n1.  **Subtle Phrasing:** Questions might be phrased ambiguously, requiring careful interpretation of initial/final conditions, specific time intervals, or reference points.\n2.  **Multiple Steps:** Solutions frequently require breaking the problem into several stages, applying different kinematic equations at each stage, or solving simultaneous equations.\n3.  **Calculus Application:** Problems involving non-constant acceleration require comfort with differentiation and integration, which can be a common point of error.\n4.  **Careful Substitution and Algebra:** Precision in substituting values and avoiding algebraic mistakes is crucial, especially when dealing with squares, square roots, or fractions.\n5.  **Distractors:** Options might include answers resulting from common errors (e.g., confusing total distance with distance in the Nth second).",
+      "name": "Pattern 2",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.85,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "GENERAL_PATTERN_0003",
+      "pattern_name": "Direct Recall & Application of Standard Relationships/Formulas",
+      "description": "This pattern describes questions that primarily test the direct recall and application of fundamental mathematical relationships, common physical ratios, or standard kinematic formulas. The core solving technique involves identifying the underlying principle or specific scenario and immediately applying a known pattern, ratio, or formula without extensive derivation or complex multi-step calculations. Questions often involve sequences, algebraic ratios, or pairs of values (e.g., velocity and acceleration) that correspond to direct theoretical results or standard problem types in physics (especially kinematics and mechanics) or basic mathematics. The low average difficulty (0.30) reinforces this 'recognition and apply' approach.",
+      "solving_technique": "1.  **Identify the specific context or scenario:** Determine if the problem relates to free fall, projectile motion, specific geometric configurations, mathematical sequences, or a general kinematic situation where certain relationships are standardized.\n2.  **Recall the associated standard relationship, formula, or ratio:** This involves retrieving memorized fundamental principles, common ratios (e.g., from trigonometry, successive intervals in motion), or standard equations (e.g., kinematic equations like s = ut + 0.5at^2, v = u + at, or v^2 = u^2 + 2as). Also, recall common algebraic forms for specific nth-term scenarios.\n3.  **Direct Application or Substitution:** Once the correct relationship is identified, directly apply it to the given parameters or recognize the pattern/value directly in the provided options. This typically involves minimal calculation and no complex derivations.",
+      "repeatable_trick_method": "The 'trick' is primarily **pattern recognition and instant recall of fundamental principles, standard ratios, or common results**. For instance:\n*   Recognizing that '1:3:5:7' is the ratio of distances covered in successive seconds of free fall (Q1).\n*   Recalling standard trigonometric ratios like '1:√3' which might relate to tan 30° or tan 60° scenarios (Q2).\n*   Identifying common algebraic forms like '2n-1 / 2n+1' which appear in specific series or physics problems involving intervals (Q4).\n*   Knowing to apply standard physical constants (e.g., 'g = 10 m/s^2' for acceleration due to gravity) and using vector component knowledge (e.g., √2 for 45-degree resultants) (Q5).\n*   Directly applying a standard kinematic equation like `s = ut + 0.5at^2` for constant acceleration problems (Q6).",
+      "failure_cases": [
+        "**Misremembering the relationship/formula:** Incorrectly recalling standard ratios (e.g., confusing 1:3:5:7 with 1:2:3:4), using an incorrect trigonometric value, or a wrong algebraic expression.",
+        "**Incorrect formula selection:** Applying a formula meant for a different scenario (e.g., using a velocity formula when distance is required, or choosing the wrong kinematic equation for the given variables).",
+        "**Ignoring implicit values:** Failing to recall standard physical constants like 'g' (acceleration due to gravity) when not explicitly provided in the question text.",
+        "**Algebraic errors:** Simple calculation mistakes during the direct substitution step, even if the correct formula was identified.",
+        "**Not recognizing the standard scenario:** Overcomplicating a problem that could be solved by direct application of a known pattern or formula, leading to time wastage or incorrect derivations."
+      ],
+      "variations": [
+        "**Different sequences or ratios:** Questions might involve geometric progressions, ratios of total distances over time, or ratios involving different physical quantities (e.g., energy, power) that follow a standard pattern.",
+        "**Different kinematic quantities requested:** Instead of distance, the question might ask for time, initial velocity, or acceleration, requiring the selection of a different but still standard kinematic equation.",
+        "**Vector problems with varying angles:** Problems involving vector addition or components at angles other than 45 degrees (e.g., 30, 60 degrees), leading to different factors like √3/2, 1/2 in the options.",
+        "**Combined simple concepts:** A slightly more complex variation might require applying two simple, recalled relationships sequentially (e.g., first a ratio, then a direct formula application).",
+        "**Conceptual justification:** Asking for the underlying reason *why* a certain pattern or ratio holds, rather than just identifying it, still relying on recalled theoretical knowledge."
+      ],
+      "name": "Pattern 3",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.3,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    {
+      "pattern_id": "PHY_PATTERN_0004",
+      "pattern_name": "Direct Application of Specialized Kinematic Formulas & Scaling Laws",
+      "solving_technique": "This pattern involves recognizing archetypal one-dimensional kinematic scenarios and directly applying the corresponding specialized formulas, scaling laws, or derived relationships, rather than solving from first principles using fundamental equations of motion every time. The key is efficient identification of the specific problem type (e.g., motion from rest, average speed over equal distances) and recalling the pre-established mathematical relationship or shortcut.",
+      "repeatable_trick_method": [
+        "**1. Scenario Recognition:** Carefully read the problem to identify the specific kinematic setup and conditions. Look for keywords or implicit conditions that point to a common archetype:",
+        "    *   **Motion from rest with constant acceleration:** Problems involving distances covered in cumulative or successive equal time intervals often fall here. Key relationships include: `distance ∝ time²` for total distance covered from rest (`S = 1/2 at²`), and the `1:3:5...` ratio for distances covered in *successive* equal time intervals from rest (Galileo's law). (Example: Question 2, `S2 = 4S1`, strongly suggests `S ∝ T²`, where S1 is distance in T and S2 is distance in 2T from rest).",
+        "    *   **Average speed/velocity:** Distinguish between scenarios where *time intervals are equal* for different speeds (use arithmetic mean: `(v1+v2)/2`) versus *distances traveled are equal* at different speeds (use harmonic mean: `2v1v2/(v1+v2)`). (Example: Question 5's correct answer `2vd vu / (vd + vu)` directly corresponds to the harmonic mean, indicating equal distances traveled at `vu` and `vd`).",
+        "    *   **Relative motion:** Identify problems asking for relative velocity, position, or time to meet/pass between two moving objects. Apply `v_relative = v_A - v_B` (vectorially, or scalar subtraction/addition for 1D depending on direction). (Example: Question 3 explicitly mentions 'Relative velocity...').",
+        "    *   **Stopping distance/time:** Problems where an object decelerates to rest. Often a direct application of `v² = u² + 2as` (with final velocity `v=0`) or `v = u + at` (with `v=0`).",
+        "    *   **Distance in 'n-th' second:** Use the formula `s_n = u + a(n - 1/2)` for distance covered in the 'n-th' second, which is a specific derived relation.",
+        "**2. Direct Formula Application:** Once the specific kinematic scenario is recognized, apply the corresponding specialized formula, scaling law, or derived relationship immediately. This bypasses the need to set up and solve complex equations from fundamental principles, saving critical exam time.",
+        "**3. Ratio and Proportion:** For problems involving scaling laws, set up ratios based on the proportional relationships identified (e.g., `S_final / S_initial = (T_final / T_initial)²`). This is particularly useful for quickly comparing quantities under changed conditions."
+      ],
+      "failure_cases": [
+        "**Misidentification of Scenario Conditions:** Incorrectly applying a formula meant for equal time intervals to a problem with equal distances, or vice-versa (e.g., using the arithmetic mean for average speed when the distances traveled are equal).",
+        "**Ignoring or Misinterpreting Initial Conditions:** Assuming an object starts from rest (`u=0`) when it has an initial velocity, which would invalidate simplified scaling laws like `s ∝ t²` or `1:3:5...` ratios without appropriate modifications.",
+        "**Confusing Cumulative vs. Successive Intervals:** Applying the `s ∝ t²` scaling (for total distance over cumulative time) when the question asks for distance in *successive* equal time intervals (which follows the `1:3:5...` ratio when starting from rest).",
+        "**Incorrect Application of 'n-th Second' Formula:** Miscalculating distance covered in the `n`-th second by simply using total displacement up to `t=n` rather than `S_n - S_{n-1}` or the specific `s_n = u + a(n - 1/2)` formula.",
+        "**Ignoring Vector Nature in 1D:** Forgetting that direction matters even in 1D motion, leading to incorrect addition/subtraction for relative velocity or displacement if directions are opposite.",
+        "**Unit Inconsistencies:** Failing to convert all physical quantities (e.g., km/h to m/s, minutes to seconds) to a consistent system of units before applying any formula."
+      ],
+      "variations": [
+        "**Varying Initial Velocity (u ≠ 0):** The scenarios might start with an initial velocity, requiring slightly modified versions of the specialized formulas or careful use of general kinematic equations (e.g., `s_n = u + a(n - 1/2)` includes `u`).",
+        "**Multiple Stages of Motion:** Problems can involve sequences of different kinematic stages (e.g., acceleration, then constant velocity, then deceleration), where the specialized formulas apply to each individual stage, connected by final/initial velocities.",
+        "**Graphical Interpretation:** The same kinematic relationships can be tested indirectly through motion graphs (position-time, velocity-time, acceleration-time). Students must be able to extract slopes, areas, and intercepts to apply these proportionalities and formulas.",
+        "**Contextual Disguise:** The underlying mathematical relationships (e.g., harmonic mean, proportionality) appear in other physics domains (e.g., equivalent resistance in parallel circuits, average intensity in waves) or even abstract mathematical problems. Recognizing the mathematical structure beyond the physics context is a higher-level variation.",
+        "**Comparative Analysis:** Questions might ask for comparison of outcomes if one parameter is changed (e.g., 'how does stopping distance change if initial speed is doubled?'), directly testing the understanding of proportionalities (`S ∝ u²` for stopping distance)."
+      ],
+      "name": "Pattern 4",
+      "solver_template": [
+        "Step 1: Identify key components",
+        "Step 2: Apply solving method",
+        "Step 3: Verify answer"
+      ],
+      "tricks": [
+        "Key insight from analysis"
+      ],
+      "difficulty": 0.3,
+      "expected_time_sec": 60,
+      "risk_level": "medium",
+      "validation": {
+        "is_valid": true,
+        "issues": [],
+        "warnings": []
+      }
+    }
+  ],
+  "statistics": {
+    "avg_difficulty": 0.6033999999999999,
+    "avg_time_sec": 60.0,
+    "risk_distribution": {
+      "medium": 5
+    }
+  }
+}
