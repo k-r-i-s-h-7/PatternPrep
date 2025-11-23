@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { BlockMath, InlineMath } from "react-katex";
+
 import { Send, Sparkles, ChevronDown, CheckCircle, XCircle, Lightbulb, Trophy, Clock } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { MarkdownLaTeX } from "@/components/Chatbot/RenderWithLatex";
-import Link from "next/link";
 import Image from "next/image";
+import Navbar from "@/components/Navbar";
 import { updateStreakInProfile } from "@/lib/streakUtils";
-
+import { Question,Message } from "../lib/types";
 // Helper function to normalize answer format
 const normalizeAnswer = (answer: string, options: string[]): string => {
   if (!answer || !options || options.length === 0) return 'A';
@@ -42,32 +42,9 @@ const normalizeAnswer = (answer: string, options: string[]): string => {
   return /[A-D]/.test(firstChar) ? firstChar : 'A';
 };
 
-// Helper function to clean option text
 const cleanOptionText = (option: string): string => {
   return option.replace(/^[A-D]\s*[\)\.]?\s*/i, '').trim();
 };
-
-interface Question {
-    id: string;
-    question_text: string;
-    options: string[];
-    difficulty: number;
-    answer: string;
-    solution: string;
-    diagram_code: string;
-    diagram_image?: string;
-}
-
-interface Message {
-    id: string;
-    type: "user" | "question" | "feedback" | "chat";
-    content: Question | string;
-    showSolution?: boolean;
-    userAnswer?: string;
-    isCorrect?: boolean;
-    timeSpent?: number;
-    isComplete?: boolean;
-}
 
 export default function Home() {
     const [topic, setTopic] = useState("");
@@ -107,13 +84,11 @@ export default function Home() {
 
     useEffect(() => {
         const setupWS = async () => {
-            // 1. Get Supabase session token
             const { data } = await supabase.auth.getSession();
             const accessToken = data?.session?.access_token;
 
             const socket = new WebSocket("ws://127.0.0.1:8001/ws/question");
 
-            // 2. Authenticate immediately on open
             socket.onopen = () => {
                 setStatus("Connected & Authenticating...");
 
@@ -260,7 +235,6 @@ export default function Home() {
 
         setSelectedOption(optionLetter);
 
-        // Add feedback message immediately
         setMessages((prev) => [
             ...prev,
             {
@@ -273,10 +247,6 @@ export default function Home() {
                 isComplete: true,
             },
         ]);
-
-        // -------------------------------------------------
-        //  🔥 Send attempt directly to Supabase
-        // -------------------------------------------------
         try {
             const { data: userData } = await supabase.auth.getUser();
             const user = userData?.user;
@@ -288,9 +258,9 @@ export default function Home() {
 
             const attemptPayload = {
                 user_id: user.id,
-                question_id: question?.id, // depends on your question shape
-                is_pyq: false,                                  // or true if from PYQS
-                pyq_id: null,                                   // use if needed
+                question_id: question?.id, 
+                is_pyq: false,                                  
+                pyq_id: null,                                   
                 selected_option: optionLetter,
                 is_correct: isCorrect,
                 // time_spent: timer,
@@ -310,9 +280,6 @@ export default function Home() {
             console.error("Failed to send attempt:", err);
         }
 
-        // -------------------------------------------------
-        // If wrong, show solution after delay
-        // -------------------------------------------------
         if (!isCorrect) {
             setTimeout(() => {
                 setMessages((prev) =>
@@ -331,37 +298,6 @@ export default function Home() {
                 msg.id === messageId ? { ...msg, showSolution: !msg.showSolution } : msg
             )
         );
-    };
-
-    const renderWithLatex = (text: any) => {
-        // Handle non-string inputs
-        if (typeof text !== 'string') {
-            if (text === null || text === undefined) {
-                return null;
-            }
-            // Convert other types to string
-            text = String(text);
-        }
-        text = String(text)
-        if (!text.trim()) return null;
-
-        const blockParts = text.split(/(\$\$[^$]+\$\$)/g);
-
-        return blockParts.map((block: String, i: number) => {
-            if (block.startsWith("$$") && block.endsWith("$$")) {
-                const math = block.slice(2, -2);
-                return <BlockMath key={i} math={math} />;
-            }
-
-            const inlineParts = block.split(/(\$[^$]+\$)/g);
-            return inlineParts.map((part, j) => {
-                if (part.startsWith("$") && part.endsWith("$")) {
-                    const math = part.slice(1, -1);
-                    return <InlineMath key={`${i}-${j}`} math={math} />;
-                }
-                return <span key={`${i}-${j}`}>{part}</span>;
-            });
-        });
     };
 
     const getDifficultyColor = (difficulty: number) => {
@@ -385,61 +321,8 @@ export default function Home() {
     return (
         <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 flex flex-col">
             {/* Header */}
-            <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50">
-                <div className="max-w-4xl mx-auto px-4 py-2 flex justify-center">
-                    <div className="flex gap-1 bg-blue-50 rounded-xl p-1 border border-blue-200">
-                        <button className="px-4 py-2 rounded-lg bg-blue-500 text-white font-medium text-sm">
-                            Generate Questions
-                        </button>
-                        <a
-                            href="/search"
-                            className="px-4 py-2 rounded-lg text-gray-600 hover:text-gray-800 font-medium text-sm transition-colors"
-                        >
-                            Search Database
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div className="bg-white/80 backdrop-blur-sm border-b border-blue-200/50 shadow-sm sticky top-0 z-10">
-                <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-                    <Link href="/" className="flex items-center gap-3">
-                        <div className="w-12 h-12 flex items-center justify-center">
-                            <Image 
-                                src="/logo.svg" 
-                                alt="PatternPrep Logo" 
-                                width={48} 
-                                height={48}
-                                className="object-contain"
-                            />
-                        </div>
-                        <div>
-                            <h1 className="text-2xl font-bold bg-gradient-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                                PatternPrep
-                            </h1>
-                            <p className="text-xs text-gray-500 flex items-center gap-1">
-                                <Trophy className="w-3 h-3" />
-                                JEE/CET Preparation Platform
-                            </p>
-                        </div>
-                    </Link>
-                    <div className="flex items-center gap-4">
-                        {isTimerRunning && (
-                            <div className="flex items-center gap-2 bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
-                                <Clock className="w-4 h-4 text-blue-600" />
-                                <span className="text-sm font-mono text-blue-700">{formatTime(timer)}</span>
-                            </div>
-                        )}
-                        <div className="flex items-center gap-2">
-                            <div
-                                className={`w-3 h-3 rounded-full ${status === "Connected ✅" ? "bg-green-500" : "bg-red-500"
-                                    } animate-pulse shadow-sm`}
-                            ></div>
-                            <span className="text-sm text-gray-600 font-medium">{status}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            
+            <Navbar isTransparentCentered={false}/>
 
             {/* Messages Area */}
             <div className="flex-1 max-w-4xl mx-auto w-full px-4 py-6 overflow-y-auto">
@@ -649,8 +532,8 @@ export default function Home() {
                                                                 <CheckCircle className="w-6 h-6 text-green-500" />
                                                                 <span className="font-bold text-green-800 text-lg">
                                                                     Correct Answer: 
-                                                                    {/* {renderWithLatex((msg.content as Question).answer)} */}
-                                                                    <MarkdownLaTeX text={(msg.content as Question).solution} />
+                                                                    <MarkdownLaTeX text={(msg.content as Question).answer} />
+                          
 
                                                                 </span>
                                                             </div>
@@ -662,22 +545,12 @@ export default function Home() {
                                                                 Step-by-Step Solution
                                                             </h3>
                                                             <div className="bg-linear-to-br from-blue-50 to-indigo-50 p-5 rounded-xl border-2 border-blue-200 text-gray-800 leading-relaxed space-y-3">
-                                                                {renderWithLatex(
-                                                                    (msg.content as Question).solution
-                                                                )}
+                                                                <MarkdownLaTeX text={(msg.content as Question).solution}/>
+                                                                
                                                             </div>
                                                         </div>
 
-                                                        {(msg.content as Question).diagram_code && (
-                                                            <div>
-                                                                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-3">
-                                                                    Diagram Code (LaTeX)
-                                                                </h3>
-                                                                <pre className="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs overflow-x-auto border-2 border-gray-700">
-                                                                    {(msg.content as Question).diagram_code}
-                                                                </pre>
-                                                            </div>
-                                                        )}
+                                                        
                                                     </div>
                                                 )}
                                             </div>

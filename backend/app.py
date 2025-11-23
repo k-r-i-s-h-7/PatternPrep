@@ -152,6 +152,221 @@ async def question_websocket(websocket: WebSocket):
 async def generate():
     pass
 
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+from typing import List, Optional
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.prompts import PromptTemplate
+from datetime import datetime
+import json
+import os
+
+class EvidenceQuestion(BaseModel):
+    question_id: str
+    question_text: str
+    source: Optional[str] = ""
+    exam_type: Optional[str] = "JEE PYQ"
+    difficulty: Optional[str] = "Medium"
+
+
+class Variation(BaseModel):
+    variation_id: str
+    title: str
+    description: str
+    difference_from_main_pattern: str
+    additional_steps: List[str]
+    example_question: str
+
+
+class FailureCase(BaseModel):
+    case_id: str
+    mistake_description: str
+    why_it_happens: str
+    how_to_avoid: str
+
+
+class Trick(BaseModel):
+    trick_id: str
+    title: str
+    description: str
+    when_to_use: str
+    example: str
+    time_saved_sec: Optional[int] = None
+
+
+class SolvingStep(BaseModel):
+    step_number: int
+    title: str
+    description: str
+    substeps: List[str] = []
+    warnings: List[str] = []
+
+
+class SolvingTechnique(BaseModel):
+    core_method: dict
+    steps: List[SolvingStep]
+    common_approach: str
+    time_saving_tips: List[str]
+
+
+class Metadata(BaseModel):
+    pattern_id: str
+    chapter: str
+    subject: str
+    class_: str = Field(..., alias="class")
+    difficulty: str
+    risk_of_wrong_answer: str
+    expected_time_sec: int
+    validation_status: str
+    created_at: str
+    updated_at: str
+
+
+class Pattern(BaseModel):
+    metadata: Metadata
+    pattern_name: str
+    pattern_summary: str
+    solving_technique: SolvingTechnique
+    tricks: List[Trick]
+    failure_cases: List[FailureCase]
+    variations: List[Variation]
+    evidence_questions: List[EvidenceQuestion]
+    tags: List[str] = []
+    related_patterns: List[str] = []
+
+
+# --------------------------------------------------------------------
+# 2. GEMINI MODEL
+# --------------------------------------------------------------------
+
+model = ChatGoogleGenerativeAI(
+    model="gemini-1.5-pro",
+    temperature=0.15,
+    max_output_tokens=4096,
+)
+
+
+# --------------------------------------------------------------------
+# 3. KILLER PROMPT FOR PYQ → PATTERN GENERATION
+# --------------------------------------------------------------------
+
+KILLER_PROMPT = PromptTemplate.from_template("""
+You are an expert JEE Physics educator and pattern recognition analyst.
+
+Extract the underlying **solving pattern** from these JEE PYQs.  
+You must output a single pattern that generalizes all these questions.
+
+Follow the EXACT schema:
+
+{schema}
+
+---
+
+### PYQs TO ANALYZE:
+{questions}
+
+---
+
+### REQUIREMENTS
+1. Understand the repeated structure among all these PYQs.
+2. Identify the core principle, solving pipeline, and variations.
+3. Produce:
+   - A strong pattern name
+   - Summary
+   - Solving technique: core method + steps
+   - Tricks (time-saving)
+   - Failure cases
+   - Variations
+   - Evidence questions: use the PYQs themselves
+4. Deterministic IDs:
+   - pattern_id: "{class_number}_{chapter_slug}_pattern_001"
+   - trick ids: trick_1, trick_2, …
+   - failure ids: fail_1, fail_2, …
+   - variation ids: var_1, var_2, …
+   - evidence ids: evid_1, evid_2, …
+5. Output ONLY valid JSON per schema.
+
+Begin now.
+""")
+
+
+# --------------------------------------------------------------------
+# 4. INPUT MODEL — User only gives class, chapter, and file path
+# --------------------------------------------------------------------
+
+class PYQFileInput(BaseModel):
+    class_number: str
+    chapter_slug: str
+    json_file_path: str  # File containing PYQs
+
+
+# --------------------------------------------------------------------
+# 5. ENDPOINT — loads PYQs from JSON file
+# --------------------------------------------------------------------
+
+@app.post("/get_patterns")
+async def get_patterns(payload: PYQFileInput):
+    class_number = payload.class_number
+    chapter_slug = payload.chapter_slug
+    chapter_name = chapter_slug.replace("-", " ").title()
+
+    # ------------------------------
+    # Read PYQs from JSON file
+    # ------------------------------
+    if not os.path.exists(payload.json_file_path):
+        raise HTTPException(status_code=400, detail="JSON file does not exist")
+
+    try:
+        with open(payload.json_file_path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+
+        # Handle both formats:
+        # Format A: { "questions": [ {id, text}, ... ] }
+        # Format B: [ "question text", "..." ]
+        questions_list = []
+
+        if isinstance(raw, dict) and "questions" in raw:
+            for q in raw["questions"]:
+                if isinstance(q, dict):
+                    questions_list.append(q.get("text", ""))
+                else:
+                    questions_list.append(str(q))
+        elif isinstance(raw, list):
+            questions_list = [str(q) for q in raw]
+        else:
+            raise Exception("Invalid JSON format")
+
+        if len(questions_list) == 0:
+            raise Exception("No questions found in JSON")
+
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Error loading JSON: {e}")
+
+
+    # ------------------------------
+    # Build prompt
+    # ------------------------------
+    prompt = KILLER_PROMPT.format(
+        schema=Pattern.schema_json(indent=2),
+        class_number=class_number,
+        chapter_slug=chapter_slug,
+        chapter_name=chapter_name,
+        questions="\n".join(f"- {q}" for q in questions_list),
+    )
+
+    try:
+        # Call Gemini
+        response = model.invoke(prompt)
+
+        # Parse structured output
+        pattern_obj = Pattern.parse_raw(response.content)
+
+        return pattern_obj
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Model parsing error: {e}")
+
+
 # ----------- REST Endpoint to Get Questions -----------
 @app.get("/get_questions")
 async def get_questions(query: str):

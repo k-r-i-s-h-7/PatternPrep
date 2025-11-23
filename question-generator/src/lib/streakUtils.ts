@@ -4,13 +4,7 @@
 
 import { supabase } from '../app/lib/supabase';
 
-export interface StreakData {
-  currentStreak: number;
-  longestStreak: number;
-  lastActivityDate: string | null;
-  todayActive: boolean;
-}
-
+import { StreakData } from '@/types/Dashboard';
 /**
  * Calculate the current streak based on question attempts
  * A streak continues if the user solved at least one question each day
