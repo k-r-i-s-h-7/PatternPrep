@@ -52,97 +52,73 @@ export default function Dashboard() {
                 .order("solved_at", { ascending: false })
                 .limit(10);
 
-            // Load wrong questions
-            const { data: wrong } = await supabase
-                .from("question_attempts")
-                .select(`
-                    id, is_correct, solved_at, selected_option, question_id, pyq_id,
-                    questions:question_id (id, question_text, subject, chapter, topic, difficulty),
-                    PYQS:pyq_id (id, subject, chapter, topic, exam_name)
-                `)
+            // Load subject breakdown from database view
+            const { data: subjectBreakdown } = await supabase
+                .from("user_subject_performance")
+                .select("*")
                 .eq("user_id", user.id)
-                .eq("is_correct", false)
-                .limit(50);
+                .order("attempts", { ascending: false });
 
-            // Load all attempts for analytics
-            const { data: allAttempts } = await supabase
+            // Load topic breakdown from database view
+            const { data: topicBreakdown } = await supabase
+                .from("user_topic_performance")
+                .select("*")
+                .eq("user_id", user.id)
+                .order("accuracy", { ascending: true })
+                .limit(12);
+
+            // Convert to recommended topics format
+            const computedTopics = (topicBreakdown || []).map((topic) => {
+                let priority = "Low";
+                if (topic.accuracy < 50 && topic.attempts >= 3) {
+                    priority = "High";
+                } else if (topic.accuracy < 70 || topic.attempts < 3) {
+                    priority = "Medium";
+                }
+                
+                return {
+                    name: `${topic.subject}${topic.chapter ? " → " + topic.chapter : ""}${topic.topic ? " → " + topic.topic : ""}`,
+                    subject: topic.subject,
+                    chapter: topic.chapter,
+                    topic: topic.topic,
+                    progress: topic.accuracy,
+                    questions: topic.attempts,
+                    priority,
+                };
+            });
+
+            // Load past questions (simplified)
+            const { data: pastQuestions } = await supabase
                 .from("question_attempts")
                 .select(`
                     id, is_correct, solved_at, question_id, pyq_id,
                     questions (id, subject, chapter, topic),
-                    PYQS (id, subject, chapter, topic)
-                `)
-                .eq("user_id", user.id)
-                .limit(500);
-
-            // Process analytics data
-            const subjectData: Record<string, { attempts: number; correct: number }> = {};
-            const topicData: Record<string, any> = {};
-
-            (allAttempts || []).forEach((a: any) => {
-                const q = a.questions || a.PYQS;
-                if (!q) return;
-
-                // Subject breakdown
-                const subject = q.subject || "Unknown";
-                subjectData[subject] = subjectData[subject] || { attempts: 0, correct: 0 };
-                subjectData[subject].attempts += 1;
-                if (a.is_correct) subjectData[subject].correct += 1;
-
-                // Topic breakdown
-                const key = `${q.subject || "Unknown"}||${q.chapter || ""}||${q.topic || ""}`;
-                topicData[key] = topicData[key] || { subject: q.subject, chapter: q.chapter, topic: q.topic, attempts: 0, correct: 0 };
-                topicData[key].attempts += 1;
-                if (a.is_correct) topicData[key].correct += 1;
-            });
-
-            const subjectBreakdownArray = Object.entries(subjectData).map(([subject, data]) => ({
-                subject,
-                attempts: data.attempts,
-                correct: data.correct,
-                accuracy: data.attempts ? Math.round((data.correct / data.attempts) * 100) : 0,
-            }));
-
-            const computedTopics = Object.entries(topicData)
-                .map(([k, v]) => {
-                    const progress = v.attempts ? Math.round((v.correct / v.attempts) * 100) : 0;
-                    return {
-                        name: `${v.subject}${v.chapter ? " → " + v.chapter : ""}${v.topic ? " → " + v.topic : ""}`,
-                        subject: v.subject, chapter: v.chapter, topic: v.topic,
-                        progress, questions: v.attempts,
-                        priority: progress < 50 ? "High" : progress < 75 ? "Medium" : "Low",
-                    };
-                })
-                .sort((a, b) => a.progress - b.progress)
-                .slice(0, 12);
-
-            // Load past questions
-            const { data: recentForHistory } = await supabase
-                .from("question_attempts")
-                .select(`
-                    id, is_correct, solved_at, question_id, pyq_id,
-                    questions (id, question_text, subject, chapter, topic),
-                    PYQS (id, question_text, subject, chapter, topic, exam_name, exam_year)
+                    PYQS (id, subject, chapter, topic, exam_name, exam_year)
                 `)
                 .eq("user_id", user.id)
                 .order("solved_at", { ascending: false })
-                .limit(200);
+                .limit(30);
 
-            const seen = new Set<string>();
-            const history: any[] = [];
-            (recentForHistory || []).forEach((a: any) => {
-                const item = a.questions || a.PYQS;
-                const idKey = a.question_id ? `q:${item.id}` : `pyq:${item.id}`;
-                if (!seen.has(idKey) && history.length < 30) {
-                    seen.add(idKey);
-                    history.push({
-                        id: item.id, pyq: !!a.pyq_id,
-                        subject: item.subject, chapter: item.chapter, topic: item.topic,
-                        exam_name: item.exam_name, exam_year: item.exam_year,
-                        last_attempted: a.solved_at, is_correct: a.is_correct,
+            const uniqueHistory = (pastQuestions || []).reduce((acc: any[], attempt) => {
+                const item = attempt.questions || attempt.PYQS;
+                const idKey = attempt.question_id ? `q:${item.id}` : `pyq:${item.id}`;
+                
+                if (!acc.find(a => a.idKey === idKey)) {
+                    acc.push({
+                        id: item.id,
+                        idKey,
+                        pyq: !!attempt.pyq_id,
+                        subject: item.subject,
+                        chapter: item.chapter,
+                        topic: item.topic,
+                        exam_name: item.exam_name,
+                        exam_year: item.exam_year,
+                        last_attempted: attempt.solved_at,
+                        is_correct: attempt.is_correct,
                     });
                 }
-            });
+                return acc;
+            }, []).slice(0, 5);
 
             // Calculate streak
             const streak = await calculateStreak(user.id);
@@ -151,10 +127,10 @@ export default function Dashboard() {
                 setData({
                     profile: profileData,
                     recentAttempts: attempts || [],
-                    wrongQuestions: wrong || [],
+                    wrongQuestions: [], // You might want a similar view for wrong questions
                     recommendedTopics: computedTopics,
-                    pastQuestions: history,
-                    subjectBreakdown: subjectBreakdownArray,
+                    pastQuestions: uniqueHistory,
+                    subjectBreakdown: subjectBreakdown || [],
                     streakData: streak,
                 });
                 setLoading(false);
@@ -299,7 +275,7 @@ export default function Dashboard() {
                                 <h2 className="font-bold text-slate-900 flex items-center gap-2">
                                     <Target className="w-5 h-5 text-slate-400" /> 
                                     Focus Areas
-                                    <span className="text-xs font-normal text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Prioritized by AI</span>
+                                    <span className="text-xs font-normal text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Based on your performance</span>
                                 </h2>
                                 <Link href="/analytics" className="text-blue-600 text-sm font-medium hover:underline flex items-center gap-1">
                                     Analytics <ArrowRight className="w-4 h-4" />
@@ -319,9 +295,9 @@ export default function Dashboard() {
                                         </div>
                                         
                                         <h3 className="font-semibold text-slate-800 text-sm line-clamp-1 mb-1" title={t.name}>
-                                            {t.topic || t.chapter}
+                                            {t.topic || t.chapter || t.subject}
                                         </h3>
-                                        <p className="text-xs text-slate-500 mb-4">{t.subject}</p>
+                                        <p className="text-xs text-slate-500 mb-4">{t.subject} • {t.questions} questions</p>
                                         
                                         <Link 
                                             href={`/practice?focus=${encodeURIComponent(t.name)}`} 

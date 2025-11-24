@@ -16,7 +16,6 @@ import tempfile
 # from Agents import Question
 from database import generate_embedding,insert_question_db,check_existing_topic
 from Agents import Agents,graph
-
 # ----------- Supabase Setup -----------
 
 supabase: Client = create_client(config.SUPABASE_URL, config.SUPABASE_KEY)
@@ -243,6 +242,7 @@ model = ChatGoogleGenerativeAI(
     model="gemini-1.5-pro",
     temperature=0.15,
     max_output_tokens=4096,
+    api_key=config.GEMINI_API_KEY
 )
 
 
